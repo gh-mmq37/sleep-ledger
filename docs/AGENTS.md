@@ -76,6 +76,7 @@ build-tools `37.0.0`, Gradle 9.9.3, then `./gradlew :app:assembleDebug`. Run the
 | Change persistence | `data/JsonStore.kt` + `data/SleepRepository.kt` |
 | Add user-facing science text | `domain/ScienceContent.kt` |
 | See/guard the model's behaviour | `app/src/test/java/.../domain/*Test.kt` |
+| Cut a signed release | `docs/RELEASE.md` |
 | Understand why something is the way it is | `docs/DECISIONS.md` |
 | See what's planned (and what's forbidden) | `docs/ROADMAP.md` |
 

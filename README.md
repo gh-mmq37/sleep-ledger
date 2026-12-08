@@ -106,6 +106,7 @@ AI agent or a new maintainer picking this up, start with
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Why things are the way they are (decision log) |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Planned features, guardrails, ideas beyond the baseline |
 | [`docs/BUILD.md`](docs/BUILD.md) | Exact toolchain + build/release instructions |
+| [`docs/RELEASE.md`](docs/RELEASE.md) | Step-by-step signed-release checklist |
 | [`docs/STATE.md`](docs/STATE.md) | Current status, value alignment, known issues, changelog |
 | [`docs/AGENTS.md`](docs/AGENTS.md) | Orientation guide for AI agents / new maintainers |
 | [`docs/FDROID.md`](docs/FDROID.md) | F-Droid submission requirements + checklist |

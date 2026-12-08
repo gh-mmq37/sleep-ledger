@@ -23,7 +23,7 @@ of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
 | No silent backup (`allowBackup="false"`) | Done |
 | **Debug build** | **Verified working** — assembles clean; user-installed earlier |
 | **Unit tests** | **Passing** — 25 JVM tests (SleepMath 14, EnergyModel 6, SessionFactory 5) |
-| **Release build (signed)** | **Not done** — no signing config yet |
+| **Release build (signed)** | **Wired** — reads git-ignored `keystore.properties` (D-018); keystore not yet created |
 | **CI** | **None** |
 | F-Droid | Not started — see [`FDROID.md`](FDROID.md) |
 | GitHub repo | **Live** — `github.com/gh-mmq37/sleep-ledger` |
@@ -57,8 +57,9 @@ Do **not** silently fix these without reading the linked decision. Listed honest
 - **[to improve] No CSV export.** JSON only today; CSV is a roadmap item.
 - **[to improve] UI is untested.** Only `domain/` has unit tests, not Compose screens.
 - **[to improve] No CI.** Tests exist but nothing runs them automatically on push.
-- **[to fix before release] Release build unsigned.** `assembleRelease` yields an unsigned
-  APK; signing is not wired. Blocks GitHub Releases and F-Droid. See [`BUILD.md`](BUILD.md).
+- **[to do] Create the release keystore.** Signing is **wired** (D-018) but no keystore
+  exists yet — the maintainer must create `release.keystore` + `keystore.properties`. See
+  [`RELEASE.md`](RELEASE.md).
 - **[to improve] Research not live-verified.** References in `SCIENCE.md` are canonical but
   were added without live web access; re-confirm DOIs/pages before publication. (D-017)
 - **[known] Model simplifications.** Fixed circadian template (no chronotype), naps stored but
@@ -75,6 +76,8 @@ Do **not** silently fix these without reading the linked decision. Listed honest
 ## Changelog
 
 ### Unreleased (values-alignment pass)
+- **Release signing wired** to a git-ignored `keystore.properties`; missing file → unsigned
+  build (fails safe, no debug-key fallback). Release checklist in `docs/RELEASE.md`. (D-018)
 - **Verified 2026-12-08:** `./gradlew :app:testDebugUnitTest` → **BUILD SUCCESSFUL**, 25/25
   tests pass; `:app:assembleDebug` builds clean.
 - **Fixed:** `EnergyModel.dayCurve` now genuinely removes the pre-wake homeostatic penalty

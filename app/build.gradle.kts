@@ -1,7 +1,24 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
+
+// --- Release signing ---------------------------------------------------------
+// Credentials live OUTSIDE version control in `keystore.properties` (git-ignored).
+// Copy `keystore.properties.example` and fill it in. If the file is absent, the
+// release build is simply left UNSIGNED (an `app-release-unsigned.apk`), so a fresh
+// checkout, a fork, and CI can still configure and build without any secret.
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+val keystoreProperties = Properties().apply {
+    if (keystorePropertiesFile.exists()) {
+        keystorePropertiesFile.inputStream().use { load(it) }
+    }
+}
+val hasReleaseSigning = keystorePropertiesFile.exists() &&
+    listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
+        .all { !keystoreProperties.getProperty(it).isNullOrBlank() }
 
 android {
     namespace = "com.sleepledger.app"
@@ -12,9 +29,21 @@ android {
         applicationId = "com.sleepledger.app"
         minSdk = 26
         targetSdk = 36
+        // Bump BOTH on every public release. versionCode must increase monotonically.
         versionCode = 1
         versionName = "1.0"
         resourceConfigurations += listOf("en")
+    }
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = rootProject.file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
@@ -25,6 +54,10 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            // Only attach a signing config if keystore.properties was provided.
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 

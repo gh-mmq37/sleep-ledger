@@ -137,3 +137,15 @@ citations. If live verification was not possible, say so.
 works; some are marked *to verify* because they could not be confirmed live from the build
 sandbox. UX decisions made without live research are recorded here (D-015) rather than
 presented as evidence-based.
+
+## D-018: Release signing via a git-ignored `keystore.properties`
+**Context.** There was no `signingConfigs`, so `assembleRelease` produced an unsigned APK —
+blocking GitHub Releases and F-Droid. Signing secrets must never be committed.
+**Decision.** Read release credentials from a git-ignored `keystore.properties` at the repo
+root (a template, `keystore.properties.example`, is committed). When the file is absent the
+release build is left **unsigned** rather than falling back to the debug key.
+**Consequences.** A missing secret fails **safe**: no accidental build that is labelled
+"release" but signed with a debug key, and fresh checkouts / forks / CI still build.
+`assembleRelease` yields `app-release.apk` when configured, else `app-release-unsigned.apk`.
+The maintainer owns the keystore; losing it forfeits the ability to update the same
+`applicationId`. Documented end-to-end in [`RELEASE.md`](RELEASE.md).

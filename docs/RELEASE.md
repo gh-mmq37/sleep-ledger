@@ -1,0 +1,72 @@
+# Release Checklist
+
+How to cut a signed Sleep Ledger release. Keep it short and follow it every time.
+
+> **Secrets never enter the repo.** The keystore and `keystore.properties` are git-ignored
+> (`.gitignore`: `*.keystore`, `*.jks`, `keystore.properties`). Signing is wired in
+> `app/build.gradle.kts` (D-018); if `keystore.properties` is missing the build is left
+> **unsigned** rather than silently signed with the debug key.
+
+## One-time setup
+
+1. Create the release keystore — **once** (losing it means you can no longer ship updates to
+   the same `applicationId`):
+
+   ```bash
+   keytool -genkeypair -v -keystore release.keystore -alias sleepledger \
+     -keyalg RSA -keysize 2048 -validity 10000
+   ```
+
+2. Copy the template and fill it in:
+
+   ```bash
+   cp keystore.properties.example keystore.properties
+   ```
+
+3. Back up `release.keystore` **and** its passwords somewhere safe — **not** in git.
+
+## Before every release
+
+- [ ] All changes merged to `main`; working tree clean.
+- [ ] `./gradlew :app:testDebugUnitTest` → all green.
+- [ ] Bump `versionCode` (monotonic, never reused) and `versionName` in `app/build.gradle.kts`.
+- [ ] `CHANGELOG.md`: move `[Unreleased]` items under the new version + date.
+- [ ] `docs/STATE.md`: update status + changelog.
+- [ ] If the model changed: `docs/SCIENCE.md` and `domain/ScienceContent.kt` agree.
+
+## Build & verify
+
+```bash
+export ANDROID_HOME="$HOME/android-sdk"
+./gradlew :app:clean :app:testDebugUnitTest :app:assembleRelease
+
+# Signed? Expect a non-empty certificate block.
+"$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs \
+  app/build/outputs/apk/release/app-release.apk
+
+# Zero platform permissions (expect empty), and backup off.
+"$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest print \
+  app/build/outputs/apk/release/app-release.apk | grep -i "uses-permission\|allowBackup"
+```
+
+- [ ] Output is **`app-release.apk`** (signed) — not `app-release-unsigned.apk`.
+- [ ] No `INTERNET` permission; `android:allowBackup="false"`.
+- [ ] Install on a device/emulator and smoke-test: log a night, edit it, energy curve,
+      Learn tab, export/import.
+
+## Tag & publish
+
+```bash
+git tag -a v1.0 -m "Sleep Ledger 1.0"
+git push origin main --tags
+```
+
+- [ ] GitHub Release created for the tag; attach `app-release.apk`.
+- [ ] Release notes summarise `CHANGELOG.md`.
+- [ ] (Optional) F-Droid submission — see [`FDROID.md`](FDROID.md).
+
+## Versioning policy
+
+`MAJOR.MINOR`. `versionCode` increments by 1 for every published build and never decreases.
+Once a version is public its APK must stay installable/upgradable, so never reuse or lower a
+`versionCode`.

@@ -13,6 +13,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); this project use
   `docs/ROADMAP.md`, formalising progressive disclosure / minimalism. (D-015)
 - A References section in `docs/SCIENCE.md` with canonical sources. (D-017)
 - A "Value alignment" audit table in `docs/STATE.md` tracking project values vs. reality.
+- Release signing wired to a git-ignored `keystore.properties` (template:
+  `keystore.properties.example`); a missing file leaves the build **unsigned** instead of
+  silently using the debug key. End-to-end release checklist in `docs/RELEASE.md`. (D-018)
 
 ### Changed
 - **Privacy:** set `android:allowBackup="false"` and removed the cloud-backup rules XML.

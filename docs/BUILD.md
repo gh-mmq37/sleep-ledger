@@ -62,30 +62,38 @@ gradle :app:assembleDebug --no-daemon --max-workers=1 -Dorg.gradle.jvmargs=-Xmx7
 ## Verify the APK
 
 ```bash
-# Confirm zero platform permissions (expect empty output)
-"$ANDROID_HOME/build-tools/37.0.0/aapt2" dump permissions \
-  app/build/outputs/apk/debug/app-debug.apk
+# Confirm zero platform permissions (expect only the self-scoped AndroidX receiver
+# permission — no INTERNET) and that backup is off.
+"$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest print \
+  app/build/outputs/apk/debug/app-debug.apk | grep -i "uses-permission\|allowBackup"
 
-# Inspect the manifest
+# Inspect the whole manifest
 "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest print \
   app/build/outputs/apk/debug/app-debug.apk | head -40
 ```
 
+> Prefer **`apkanalyzer`** (Java-based, works anywhere the build works). `aapt2` is a native
+> binary and can fail to launch in restricted sandboxes (proot/termux): *"cannot execute:
+> required file not found"*.
+
 ## Release signing
 
-Release builds are **not yet signed** (there is no `signingConfigs` block). To ship:
+Signing is **wired** in `app/build.gradle.kts` (D-018): it reads credentials from a git-ignored
+`keystore.properties` at the repo root. If that file is absent, the release build is left
+**unsigned** (`app-release-unsigned.apk`) rather than silently signed with the debug key — so
+forks and CI still configure and build with no secret present. Full checklist: [`RELEASE.md`](RELEASE.md).
 
-1. Create a keystore (keep it secret, back it up):
+1. Create a keystore **once** (keep it secret; back it up — you cannot update the app without it):
    ```bash
    keytool -genkeypair -v -keystore release.keystore \
      -alias sleepledger -keyalg RSA -keysize 2048 -validity 10000
    ```
-2. Add a `signingConfigs { release { ... } }` block to `app/build.gradle.kts` reading the
-   keystore path/passwords from **environment variables or `keystore.properties`** (git-ignored).
-3. `./gradlew :app:assembleRelease`.
+2. `cp keystore.properties.example keystore.properties` and fill in `storeFile`,
+   `storePassword`, `keyAlias`, `keyPassword`.
+3. `./gradlew :app:assembleRelease` → signed `app/build/outputs/apk/release/app-release.apk`.
 
-> **Do not commit the keystore or its passwords.** Add `*.keystore` and `keystore.properties`
-> to `.gitignore`.
+> **Do not commit the keystore or `keystore.properties`.** Both are already in `.gitignore`
+> (`*.keystore`, `*.jks`, `keystore.properties`). Commit only `keystore.properties.example`.
 
 ## Notes for agents
 
