@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- No permissions: fully offline, data stays on device, export via the system file picker. -->
+    <!-- No permissions: fully offline, data stays on device, export via the system file picker.
+         allowBackup is DISABLED on purpose: sleep data must never be silently uploaded to
+         Android cloud backup. Transportability is explicit and user-controlled only, via the
+         JSON export/import feature. See docs/DECISIONS.md (D-014). -->
 
     <application
-        android:allowBackup="true"
-        android:dataExtractionRules="@xml/data_extraction_rules"
-        android:fullBackupContent="@xml/backup_rules"
+        android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"

@@ -22,38 +22,49 @@ Kotlin + Jetpack Compose, single module, no third-party deps beyond AndroidX/Com
 1. **No network. No permissions.** The manifest must stay free of `<uses-permission>`. If a
    feature needs a permission (e.g. notifications for reminders), it must be **opt-in** and
    recorded in [`DECISIONS.md`](DECISIONS.md).
-2. **No new third-party dependencies** without a strong reason and a decision entry.
-3. **Keep it explainable.** Any new derived number needs a formula documented in
+2. **No silent data egress.** `allowBackup="false"` stays. Data leaves only when the user
+   exports it. (D-014)
+3. **No new third-party dependencies** in the shipped app without a strong reason and a
+   decision entry. Test-only deps (JUnit) are fine — they don't ship. (D-003, D-016)
+4. **Keep it explainable.** Any new derived number needs a formula in
    [`SCIENCE.md`](SCIENCE.md) and, if user-facing, text in `domain/ScienceContent.kt`.
-4. **Clean-room.** Do not copy code, text, assets, or algorithm specifics from any commercial
-   sleep app. Build only on public science.
-5. **`domain/` stays pure.** No `android.*` imports there.
+5. **Clean-room.** Do not copy code, text, assets, or algorithm specifics from any commercial
+   sleep app. Build only on public science. Cite canonically, never invent sources. (D-017)
+6. **`domain/` stays pure.** No `android.*` imports there.
+7. **Minimalism / progressive disclosure.** Core value on the main screen; explanations behind
+   a tap; advanced/optional features opt-in, off by default. A new feature must earn its
+   surface or be hidden. (D-015)
+8. **Values win.** If a change conflicts with a value in `ARCHITECTURE.md`, record a decision
+   rather than quietly breaking it.
 
 ## How to build
 
 See [`BUILD.md`](BUILD.md). Short version: JDK 17, Android SDK platform `android-37.2`,
-build-tools `37.0.0`, Gradle 9.9.3, then `./gradlew :app:assembleDebug`.
+build-tools `37.0.0`, Gradle 9.9.3, then `./gradlew :app:assembleDebug`. Run the tests with
+`./gradlew :app:testDebugUnitTest`.
 
 ## How to make a change (checklist)
 
 - [ ] Read the relevant file(s) fully before editing.
 - [ ] Keep the layering (don't call `JsonStore` from `ui/`; go through `SleepRepository`).
-- [ ] If you change the model, update `SCIENCE.md` **and** `ScienceContent.kt`.
+- [ ] If you change the model, update `SCIENCE.md` **and** `ScienceContent.kt`, and update or
+      add a unit test in `app/src/test/`.
 - [ ] If you make an architectural choice, add a `D-0xx` entry to [`DECISIONS.md`](DECISIONS.md).
-- [ ] Update [`STATE.md`](STATE.md) (status + changelog).
-- [ ] Build it. If you can't run it, say so honestly — don't claim it works.
+- [ ] Update [`STATE.md`](STATE.md) (status + changelog) and [`CHANGELOG.md`](../CHANGELOG.md).
+- [ ] Build **and test** it. If you can't run it, say so honestly — don't claim it works.
 - [ ] Prefer small, reviewable commits with clear messages.
 
 ## Things that are easy to get wrong
 
 - **Day bucketing.** Sessions are keyed by the local date the sleep **ended** (the "wake
   date"), not started. See `SleepMath.dailyTotalsMinutes`.
-- **Cross-midnight times.** Bedtimes after midnight must be handled with modular arithmetic
+- **Cross-midnight times.** Bedtimes after midnight need modular arithmetic
   (`buildSessionOnDate`, `typicalBedtimeMinutes` circular mean).
 - **The energy curve's "hours awake".** `dayCurve` infers wake time from `now - hoursAwake`;
-  hours before wake should get *small* awake values. Don't regress this (see SCIENCE.md).
+  hours before wake should get *small* awake values. Guarded by a test; don't regress it.
 - **compileSdk vs compileSdkMinor.** AGP 9 splits them; they must move together with Compose.
 - **`local.properties`, keystores, APKs** are git-ignored. Don't commit them.
+- **`allowBackup`.** Keep it `false`. Re-enabling it silently uploads data and breaks a value.
 
 ## Where to look for what
 
@@ -64,8 +75,9 @@ build-tools `37.0.0`, Gradle 9.9.3, then `./gradlew :app:assembleDebug`.
 | Add a screen | `ui/AppRoot.kt` (nav) + a new `ui/XxxScreen.kt` |
 | Change persistence | `data/JsonStore.kt` + `data/SleepRepository.kt` |
 | Add user-facing science text | `domain/ScienceContent.kt` |
+| See/guard the model's behaviour | `app/src/test/java/.../domain/*Test.kt` |
 | Understand why something is the way it is | `docs/DECISIONS.md` |
-| See what's planned | `docs/ROADMAP.md` |
+| See what's planned (and what's forbidden) | `docs/ROADMAP.md` |
 
 ## Honesty contract
 

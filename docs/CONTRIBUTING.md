@@ -23,7 +23,7 @@ build-tools `37.0.0`, and Gradle 9.9.3.
 
 ```bash
 ./gradlew :app:assembleDebug     # build
-./gradlew :app:test              # run unit tests (once they exist)
+./gradlew :app:testDebugUnitTest # run the domain unit tests
 ```
 
 ## Project conventions

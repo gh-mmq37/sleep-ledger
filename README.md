@@ -28,6 +28,18 @@ takes a different, simpler, and more explainable angle:
 Every number is explained in-app (the **Learn** tab and inline "Why?" snippets), so you can
 see the reasoning rather than trust a black box.
 
+## Project values
+
+These shape every decision — see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and
+[`docs/DECISIONS.md`](docs/DECISIONS.md).
+
+- **Offline & private by construction** — no network, no permissions, no silent backup.
+- **Progressive disclosure** — simple by default; depth only when you ask for it.
+- **Explainability** — no black-box numbers; every value has a formula and a plain-language why.
+- **Data transportability** — your data is one readable JSON file you can export/import.
+- **KISS & timelessness** — boring, obvious code; zero shipped third-party dependencies.
+- **Research over assumption** — canonical sources, honestly labelled ([`docs/SCIENCE.md`](docs/SCIENCE.md)).
+
 ## Features
 
 - **Manual sleep logging** — bedtime + wake time, with a date, and full **edit/delete**.
@@ -62,14 +74,22 @@ live in [`docs/BUILD.md`](docs/BUILD.md). The short version:
 ```bash
 # JDK 17, Android SDK platform 37 + build-tools 37, Gradle 9.9.3
 ./gradlew :app:assembleDebug        # debug APK
+./gradlew :app:testDebugUnitTest    # run the domain unit tests
 ./gradlew :app:assembleRelease      # release APK (needs a signing config)
 ```
+
+## Testing
+
+The pure `domain/` layer (`SleepMath`, `EnergyModel`, `SessionFactory`) is covered by JVM
+unit tests under `app/src/test/`. Run them with `./gradlew :app:testDebugUnitTest`. The UI is
+not yet covered — see [`docs/STATE.md`](docs/STATE.md).
 
 ## Privacy
 
 Sleep Ledger has **no `INTERNET` permission** and makes **no network requests**. Your sleep
-data is stored in app-private storage and is only ever moved when *you* export it. See
-[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+data is stored in app-private storage and is **only ever moved when *you* export it** —
+automatic cloud backup is disabled (`android:allowBackup="false"`), so the app never uploads
+your data behind your back. See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Contributing
 
@@ -81,12 +101,12 @@ AI agent or a new maintainer picking this up, start with
 
 | Doc | What's in it |
 |---|---|
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Module layout, data flow, layers, key files |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Module layout, data flow, layers, values & principles |
 | [`docs/SCIENCE.md`](docs/SCIENCE.md) | The model, formulas, constants, sources, caveats |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Why things are the way they are (decision log) |
-| [`docs/ROADMAP.md`](docs/ROADMAP.md) | Planned and possible future features |
+| [`docs/ROADMAP.md`](docs/ROADMAP.md) | Planned features, guardrails, ideas beyond the baseline |
 | [`docs/BUILD.md`](docs/BUILD.md) | Exact toolchain + build/release instructions |
-| [`docs/STATE.md`](docs/STATE.md) | Current status, known issues, changelog |
+| [`docs/STATE.md`](docs/STATE.md) | Current status, value alignment, known issues, changelog |
 | [`docs/AGENTS.md`](docs/AGENTS.md) | Orientation guide for AI agents / new maintainers |
 | [`docs/FDROID.md`](docs/FDROID.md) | F-Droid submission requirements + checklist |
 

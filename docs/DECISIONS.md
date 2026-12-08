@@ -90,3 +90,50 @@ FOSS, which it is.)
 **Decision.** "Sleep Ledger" (package `com.sleepledger.app`).
 **Consequences.** Avoids implying affiliation with any commercial product. Package id is
 stable; changing it later is disruptive, so treat it as fixed unless there's a strong reason.
+
+## D-014: Disable Android Auto Backup (`allowBackup=false`)
+**Context.** The app previously set `allowBackup="true"` and included `sleep_ledger.json`
+in cloud-backup rules. That let Android's Auto Backup upload sleep data to the **user's
+Google Drive** without any explicit action — contradicting the README claim that data
+"is only ever moved when you export it."
+**Decision.** Set `android:allowBackup="false"` and remove the backup-rules XML. Sleep data is
+never silently uploaded. Transportability is **explicit and user-controlled only**, via the
+JSON export/import feature.
+**Consequences.** No automatic cloud or device-transfer backup; a lost device means lost data
+unless the user has exported. This is a deliberate trade in favour of the privacy value. Users
+who want a backup should export. A future *opt-in, user-initiated* encrypted export could
+address the convenience without reintroducing silent upload — see [`ROADMAP.md`](ROADMAP.md).
+
+## D-015: Progressive disclosure is a design principle (simple by default)
+**Context.** A stated project value is minimalism: don't bloat the app, don't show everything
+at once, and let users be as simple or complex as *they* choose. This was true in spirit but
+never written down, so nothing constrained future feature creep.
+**Decision.** Formalise progressive disclosure as a first-class principle. Core value
+(debt, energy, logging) is always visible; explanatory and advanced material lives behind a
+tap (Learn tab, inline "Why?" snippets, Settings overrides). New features must justify their
+place on the primary surface or be hidden by default.
+**Consequences.** A test for every proposed feature: *"Does this deserve to be on the main
+screen, or can it be opt-in / collapsed?"* See ARCHITECTURE.md ("Values & design principles")
+and the guardrail list in [`ROADMAP.md`](ROADMAP.md).
+
+## D-016: Test strategy — JVM unit tests for the pure `domain/` layer
+**Context.** The `domain/` layer was written to be trivially testable but had zero coverage,
+the biggest timelessness gap.
+**Decision.** Add a JVM unit-test source set (`app/src/test/`) covering `SleepMath`,
+`EnergyModel`, and `SessionFactory`. Use **JUnit 4** via `testImplementation` (test-only; it
+is **not** packaged in the APK, so the shipped dependency footprint stays at zero third-party
+libs). Tests lock the behaviour documented in [`SCIENCE.md`](SCIENCE.md).
+**Consequences.** Regressions in the model become visible. UI is still untested — that is a
+known gap (see [`STATE.md`](STATE.md)). CI is still absent.
+
+## D-017: Research & citation policy
+**Context.** A project value is to prefer *researched* alignment over defaulting to training
+data. In practice, live web access was unavailable during some working sessions.
+**Decision.** Cite only **canonical, publicly documented** sources (two-process model,
+duration guidance, DLMO timing, caffeine half-life). Where a value is this app's own design,
+label it **explicitly** as such rather than implying research backing. Do **not** invent
+citations. If live verification was not possible, say so.
+**Consequences.** [`SCIENCE.md`](SCIENCE.md) carries a References section with canonical
+works; some are marked *to verify* because they could not be confirmed live from the build
+sandbox. UX decisions made without live research are recorded here (D-015) rather than
+presented as evidence-based.

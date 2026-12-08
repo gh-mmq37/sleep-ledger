@@ -43,7 +43,7 @@ app/
         EnergyChart.kt           # interactive 24h curve (thumb-scrub)
         InfoSnippet.kt           # inline "Why?" expandable snippet
         theme/                   # Color, Theme (light/dark), Type
-    res/                         # strings, themes, launcher icon, backup rules
+    res/                         # strings, themes, launcher icon
 ```
 
 ## Layering (strict, one direction)
@@ -121,7 +121,46 @@ Export uses the same JSON (pretty-printed, indent=2). Import replaces the entire
 
 ## Testing
 
-There is currently **no test source set**. The `domain/` layer is pure and was written to be
-trivially unit-testable; adding `app/src/test/` with JVM tests for `SleepMath` and
-`EnergyModel` is the highest-value next engineering task. See
-[`ROADMAP.md`](ROADMAP.md).
+The pure `domain/` layer is covered by JVM unit tests under `app/src/test/` (JUnit 4,
+test-only — it is **not** packaged in the APK). Run them with:
+
+```bash
+./gradlew :app:testDebugUnitTest
+```
+
+Coverage today: `SleepMath` (need, recency-weighted debt, melatonin circular mean, labels),
+`EnergyModel` (bounds, debt penalty, curve shape, pre-wake behaviour) and `SessionFactory`
+(time parsing, cross-midnight sessions). The **UI / Compose layer is not yet covered**, and
+there is **no CI** — both are known gaps tracked in [`STATE.md`](STATE.md).
+
+## Values & design principles (the non-negotiables)
+
+These are the project's stated values, made concrete. Changes that conflict with them need a
+documented decision in [`DECISIONS.md`](DECISIONS.md).
+
+1. **Offline & private by construction.** No network code exists; the manifest has zero
+   permissions; `allowBackup="false"` so data is never silently uploaded. The app *cannot*
+   leak data, even if compromised. (D-004, D-014)
+2. **Progressive disclosure / minimalism.** Core value first (debt, energy, logging);
+   explanations and advanced controls live behind a tap (Learn tab, inline "Why?" snippets,
+   Settings overrides). Every new feature must justify a place on the primary surface or be
+   hidden/opt-in by default. (D-015)
+3. **Explainability.** Every derived number traces to a documented formula in `domain/` and a
+   plain-language entry in `ScienceContent.kt`. No black-box scores.
+4. **Data transportability, user-controlled.** One human-readable JSON file; export/import via
+   the system file picker. The user owns and can move their data — on their terms, explicitly.
+5. **KISS / timelessness.** No DI, no database, no coroutines, no reactive framework beyond
+   Compose state. Boring, obvious, readable code that a new reader understands in an afternoon.
+6. **Zero shipped third-party dependencies.** Only AndroidX + Compose in the APK. Test-only
+   deps (JUnit) are allowed because they never ship. (D-003, D-016)
+7. **Research over assumption.** Prefer canonical, cited sources to defaulting to habit; label
+   anything that is our own design honestly. (D-017)
+
+### How to apply the minimalism principle (D-015)
+
+When adding a feature, ask, in order:
+
+- Is this **core** (runs the loop: log sleep → see debt/energy)? → may live on the main screen.
+- Is it **explanatory**? → put it behind a tap (snippet or Learn), not in the user's face.
+- Is it **advanced/optional**? → hide behind an opt-in, off by default.
+- None of the above? → it probably shouldn't ship. Keep the roadmap as a *menu*, not a queue.

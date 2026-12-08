@@ -92,12 +92,15 @@ Source: the two-process model of sleep regulation (Borbely, 1982). The specific 
 `EnergyModel.dayCurve(hoursAwakeNow, nowHourFraction, debtHours)`:
 
 1. Infer the day's wake time-of-day: `wakeTod = now - hoursAwake (mod 24)`.
-2. For each hour `h` in 0..23: `awake = (h - wakeTod) mod 24`, then
-   `energy(h, awake, debt)`.
+2. For each hour `h` in 0..23:
+   - if `h < wakeTod` (before today's wake — you were asleep): `awake = 0`;
+   - otherwise: `awake = h - wakeTod`.
+   Then `energy(h, awake, debt)`.
 
-So hours **before** you woke get a small "hours awake" value (they're near the end of the
-previous wake cycle) rather than a large one. (This was fixed from an earlier bug where the
-whole 24h was treated as "awake".)
+So hours **before** you woke carry **no** homeostatic penalty — they show only the circadian
+shape (Process C) and the curve rises steadily once the day's wake time is reached. (Earlier
+builds applied a large "hours awake" value to the pre-wake hours, which wrongly flattened the
+early-morning part of the curve; a unit test now guards this.)
 
 `peakHour` searches 06:00-21:00 for the max; `dipHour` searches 11:00-17:00 for the min.
 
@@ -126,3 +129,41 @@ whole 24h was treated as "awake".)
 - Keep constants **named** and documented here.
 - Prefer transparent, explainable changes over "fitted" ones.
 - Update this file and the in-app `ScienceContent.kt` text together, so the app and docs agree.
+
+---
+
+## References
+
+Canonical works behind the model. These are standard, publicly documented sources — cite
+them, don't copy from them (clean-room). **Verification note:** live web access was not
+available in the build sandbox when this section was added, so these are recorded from
+established knowledge and should be re-confirmed (page/DOI) before any formal publication.
+Entries marked *(to verify)* are the ones worth double-checking first.
+
+**Two-process model**
+- Borbély, A. A. (1982). *A two process model of sleep regulation.* Human Neurobiology,
+  1(3), 195–204.
+- Borbély, A. A., Daan, S., Wirz-Justice, A., & Deboer, T. (2016). *The two-process model of
+  sleep regulation: a reappraisal.* Journal of Sleep Research, 25(2), 131–143.
+
+**Recommended sleep duration**
+- Hirshkowitz, M., et al. (2015). *National Sleep Foundation's sleep time duration
+  recommendations: methodology and results summary.* Sleep Health, 1(1), 40–43.
+- Watson, N. F., et al. (2015). *Recommended Amount of Sleep for a Healthy Adult* (AASM/SRS
+  consensus). Sleep, 38(6), 843–844.
+
+**Melatonin timing / DLMO**
+- Burgess, H. J., et al. (2019). *The Dim Light Melatonin Onset (DLMO) and its use (to
+  verify).* Chronobiology research on melatonin onset relative to habitual sleep.
+
+**Caffeine and sleep**
+- Drake, C., et al. (2013). *Caffeine effects on sleep taken 0, 3, or 6 hours before going to
+  bed.* Journal of Clinical Sleep Medicine, 9(11), 1195–1200.
+
+**Circadian alertness / dip**
+- Standard circadian alertness literature (early-morning trough, post-lunch dip, evening
+  second wind). *(to verify — exact source not pinned.)*
+
+> Reminder: the **specific constants** in this app (decay 0.9, 75th-percentile need, 120-min
+> melatonin window, energy coefficients) are **this project's own illustrative design**, not
+> values taken from the literature. See "Known simplifications & caveats" above.

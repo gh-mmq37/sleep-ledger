@@ -47,4 +47,7 @@ dependencies {
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
     debugImplementation(libs.androidx.ui.tooling)
+
+    // JVM unit tests for the pure domain layer. Test-only: not part of the shipped app.
+    testImplementation(libs.junit)
 }

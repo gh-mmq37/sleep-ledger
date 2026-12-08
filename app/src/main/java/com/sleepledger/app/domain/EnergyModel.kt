@@ -38,7 +38,9 @@ object EnergyModel {
         // Approximate wake time-of-day = now - hoursAwake (mod 24).
         val wakeTod = ((nowHourFraction - hoursAwakeNow) % 24.0 + 24.0) % 24.0
         return IntArray(24) { hour ->
-            val awake = ((hour - wakeTod) % 24.0 + 24.0) % 24.0
+            // Hours before today's wake happen while asleep: no homeostatic build-up,
+            // so the early morning shows only the circadian shape (Process C).
+            val awake = if (hour.toDouble() < wakeTod) 0.0 else hour.toDouble() - wakeTod
             energy(hour.toDouble(), awake, debtHours)
         }
     }

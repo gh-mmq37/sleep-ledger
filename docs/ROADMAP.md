@@ -9,9 +9,6 @@ Legend: **[S]** small, **[M]** medium, **[L]** large.
 
 ## Engineering health (do these first)
 
-- **[S] Unit tests for `domain/`.** `SleepMath` and `EnergyModel` are pure and untested. Add
-  `app/src/test/` (JVM) with cases for debt weighting, need estimation, melatonin circular
-  mean, and curve shape. Highest-value task.
 - **[S] CI.** GitHub Actions: build debug + run tests on push. (Keep it dependency-light.)
 - **[S] Release signing.** Wire `signingConfigs` + keystore so `assembleRelease` produces a
   shippable APK. See [`BUILD.md`](BUILD.md).
@@ -64,3 +61,27 @@ Legend: **[S]** small, **[M]** medium, **[L]** large.
 - **[S] GitHub repo + Releases.** Public repo, tagged releases with signed APKs.
 - **[M] F-Droid.** See [`FDROID.md`](FDROID.md) for requirements and checklist.
 - **[S] A simple project website / README badges** (license, build status, F-Droid).
+
+## Guardrails — what stays out, or hidden by default (D-015)
+
+Minimalism is a stated value, so this list is a check against bloat. Anything here is
+**deliberately excluded from the primary surface** unless it earns its place.
+
+- **Advanced maths** (percentiles, weights, formulas) → Learn tab only, never on Home.
+- **Sensor / auto-detect / Health Connect** → opt-in only; they break the zero-permission
+  guarantee and must be off by default with an explicit decision. (D-011)
+- **Reminders & alarms** → opt-in; require a notification/alarm permission. Must degrade
+  gracefully to the zero-permission experience. (see feature list above)
+- **Social / streaks / gamification** → **out.** No dark patterns, no engagement mechanics.
+- **Accounts, cloud, sync, analytics, ads** → **out, permanently.** (D-004)
+- **A pile of dashboard widgets** → at most one, only if it can't be guessed from the app.
+
+Rule of thumb: *if a new user can't understand the app in two minutes, something is too eager.*
+
+## Recently completed
+
+- [x] Unit tests for `domain/` (JVM, JUnit 4) — `SleepMath`, `EnergyModel`,
+      `SessionFactory`. (D-016)
+- [x] Formalised progressive disclosure / minimalism as a design principle. (D-015)
+- [x] Disabled Android Auto Backup; removed backup-rules XML. (D-014)
+- [x] References section added to `docs/SCIENCE.md`. (D-017)

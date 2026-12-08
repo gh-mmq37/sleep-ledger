@@ -12,38 +12,57 @@ of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
 
 | Area | State |
 |---|---|
-| Core sleep math (need, debt, melatonin) | Done, documented, **untested** |
-| Energy model + interactive curve | Done, documented, **untested** |
+| Core sleep math (need, debt, melatonin) | Done, documented, **unit-tested** |
+| Energy model + interactive curve | Done, documented, **unit-tested** |
 | Logging (add / **edit** / delete, with date) | Done |
 | History (grouped by date, edit/delete) | Done |
 | Learn tab + inline "Why?" snippets | Done |
 | Settings (need, target wake, export/import, erase) | Done |
 | Persistence (JSON, local-only) | Done |
 | Zero permissions / offline | Done, verified via `aapt2 dump permissions` (empty) |
-| **Debug build** | **Verified working** (user installed and tested) |
+| No silent backup (`allowBackup="false"`) | Done |
+| **Debug build** | **Verified working** — assembles clean; user-installed earlier |
+| **Unit tests** | **Passing** — 25 JVM tests (SleepMath 14, EnergyModel 6, SessionFactory 5) |
 | **Release build (signed)** | **Not done** — no signing config yet |
-| **Unit tests** | **None** |
 | **CI** | **None** |
 | F-Droid | Not started — see [`FDROID.md`](FDROID.md) |
-| GitHub repo | Not yet created |
+| GitHub repo | **Live** — `github.com/gh-mmq37/sleep-ledger` |
+
+## Value alignment (audit of project values vs. reality)
+
+Stated values (full text in [`ARCHITECTURE.md`](ARCHITECTURE.md) → "Values & design principles").
+This table records how reality measures up and what remains.
+
+| Value | Alignment | Remaining work |
+|---|---|---|
+| Offline & private by construction | **Strong** | None. Verified zero-permission + no network + no backup. |
+| Progressive disclosure / minimalism | **Good, now explicit** | Principle recorded (D-015); watch for feature creep. |
+| Explainability | **Strong** | Formulas + in-app text exist; keep them in sync. |
+| Data transportability | **Good** | JSON export/import works. Gaps: import **replaces** (no merge); **no CSV**; only schema v1 exercised. |
+| KISS / timelessness | **Good** | Tests now guard the model. No CI yet. |
+| Zero shipped third-party deps | **Strong** | JUnit is test-only and does not ship. |
+| Research over assumption | **Partial (honest)** | Canonical References added (D-017) but **not live-verified** from the sandbox; UX was built from training data, not fresh research (documented in D-015). |
 
 ## What works today (user-verified)
 
-The maintainer built the debug APK, installed it, and confirmed it runs. Confirmed working:
-logging a night, editing a logged night, the interactive energy curve, the Learn tab, and
-export/import.
+The maintainer built the debug APK, installed it, and confirmed it runs: logging a night,
+editing a logged night, the interactive energy curve, the Learn tab, and export/import.
 
-## Known issues / caveats
+## Known issues / gaps (labelled to fix or improve)
 
-- **No tests.** The `domain/` layer is pure and testable but has zero coverage.
-- **Release build unsigned.** `assembleRelease` will produce an unsigned APK; signing is not
-  wired up. See [`BUILD.md`](BUILD.md#release-signing).
-- **Gradle wrapper is committed** (`./gradlew`, Gradle 9.9.3). It downloads the distribution on first use.
-- **Model simplifications.** See the caveats list in [`SCIENCE.md`](SCIENCE.md). Notably: fixed
-  circadian template (no chronotype personalization), naps stored but not modeled, gaps in
-  logging are skipped rather than imputed.
-- **Stray files** in the working tree that should be cleaned/ignored: `build.log`,
-  `app/build.gradle.kts.bak`.
+Do **not** silently fix these without reading the linked decision. Listed honestly.
+
+- **[to improve] Import has no merge.** Import *replaces* all state (D-008). A merge/append
+  option is future work.
+- **[to improve] No CSV export.** JSON only today; CSV is a roadmap item.
+- **[to improve] UI is untested.** Only `domain/` has unit tests, not Compose screens.
+- **[to improve] No CI.** Tests exist but nothing runs them automatically on push.
+- **[to fix before release] Release build unsigned.** `assembleRelease` yields an unsigned
+  APK; signing is not wired. Blocks GitHub Releases and F-Droid. See [`BUILD.md`](BUILD.md).
+- **[to improve] Research not live-verified.** References in `SCIENCE.md` are canonical but
+  were added without live web access; re-confirm DOIs/pages before publication. (D-017)
+- **[known] Model simplifications.** Fixed circadian template (no chronotype), naps stored but
+  not modelled, un-logged nights skipped. See [`SCIENCE.md`](SCIENCE.md#known-simplifications--caveats).
 
 ## Environment notes (the machine this was built on)
 
@@ -54,6 +73,21 @@ export/import.
 ---
 
 ## Changelog
+
+### Unreleased (values-alignment pass)
+- **Verified 2026-12-08:** `./gradlew :app:testDebugUnitTest` → **BUILD SUCCESSFUL**, 25/25
+  tests pass; `:app:assembleDebug` builds clean.
+- **Fixed:** `EnergyModel.dayCurve` now genuinely removes the pre-wake homeostatic penalty
+  (docs previously claimed this; the code did not implement it). Guarded by a test.
+- **Fixed:** test helper dated early-morning bedtimes on the wrong day.
+- **Privacy fix:** `allowBackup="false"`; removed cloud-backup XML. Data is never silently
+  uploaded; README claim now literally true. (D-014)
+- **Tests:** JVM unit tests for `SleepMath`, `EnergyModel`, `SessionFactory` (JUnit 4,
+  test-only). (D-016)
+- **Principles:** progressive disclosure / minimalism formalised; guardrail list added to
+  ROADMAP. (D-015)
+- **Docs:** "Values & design principles" in ARCHITECTURE; References in SCIENCE; value-alignment
+  table here; README/CONTRIBUTING refreshed. (D-017)
 
 ### 1.0 — 2026-12-08 (unreleased)
 - Initial implementation: logging, sleep need, recency-weighted 14-night debt, two-process
