@@ -1,0 +1,196 @@
+package com.sleepledger.app.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.sleepledger.app.data.SleepRepository
+import com.sleepledger.app.data.SleepSession
+import com.sleepledger.app.domain.EnergyModel
+import com.sleepledger.app.domain.SleepMath
+import com.sleepledger.app.domain.buildSessionOnDate
+import com.sleepledger.app.domain.formatClock
+import com.sleepledger.app.domain.formatDuration
+import com.sleepledger.app.ui.theme.BadRed
+import com.sleepledger.app.ui.theme.GoodGreen
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+
+@Composable
+fun HomeScreen(repo: SleepRepository) {
+    val state = repo.state
+    val zone = ZoneId.systemDefault()
+    val now = System.currentTimeMillis()
+    val zdt = Instant.ofEpochMilli(now).atZone(zone)
+    val today = zdt.toLocalDate()
+    val nowHour = zdt.toLocalTime().let { it.hour + it.minute / 60.0 }
+
+    val need = SleepMath.effectiveNeedMinutes(state.sessions, state.settings, zone)
+    val manual = SleepMath.isNeedManual(state.settings)
+    val debtMin = SleepMath.sleepDebtMinutes(state.sessions, need, today, zone)
+    val debtHours = debtMin / 60.0
+    val hoursAwake = SleepMath.hoursAwake(state.sessions, now)
+    val curve = EnergyModel.dayCurve(hoursAwake, nowHour, debtHours)
+    val energyNow = EnergyModel.energy(nowHour, hoursAwake, debtHours)
+    val peak = EnergyModel.peakHour(curve)
+    val dip = EnergyModel.dipHour(curve)
+    val window = SleepMath.melatoninWindow(state.sessions, zone)
+    val recBed = SleepMath.recommendedBedtimeMinutes(need, state.settings)
+    val caffeine = SleepMath.caffeineCutoffMinutes(recBed)
+    val last = SleepMath.lastMainSleep(state.sessions)
+
+    var showLog by remember { mutableStateOf(false) }
+    var editTarget by remember { mutableStateOf<SleepSession?>(null) }
+    var scrubHour by remember { mutableStateOf<Int?>(null) }
+
+    val displayEnergy = scrubHour?.let { curve[it] } ?: energyNow
+    val displayWhen = scrubHour?.let { "at ${formatClock(it * 60)}" } ?: "now"
+
+    Column(
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Text(
+            today.format(DateTimeFormatter.ofPattern("EEEE, MMM d")),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+
+        // ---- Sleep debt ----
+        ElevatedCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("Sleep debt", style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    formatDuration(debtMin),
+                    style = MaterialTheme.typography.displayMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = if (debtMin <= (SleepMath.GOOD_DEBT_HOURS * 60).toInt()) GoodGreen else BadRed,
+                )
+                Text("${SleepMath.debtLabel(debtMin)} \u2022 aim under ${SleepMath.GOOD_DEBT_HOURS.toInt()}h",
+                    style = MaterialTheme.typography.bodyMedium)
+                Spacer(Modifier.height(2.dp))
+                Text("Sleep need: ${formatDuration(need)} (${if (manual) "manual" else "estimated"})",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                WhySnippet("sleep_debt")
+            }
+        }
+
+        // ---- Energy potential ----
+        ElevatedCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Energy potential $displayWhen", style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("$displayEnergy / 100", style = MaterialTheme.typography.displaySmall,
+                    fontWeight = FontWeight.Bold)
+                EnergyChart(curve, nowHour, onScrubHour = { scrubHour = it })
+                Text("Drag across the curve to read any hour.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Peak near ${formatClock(peak * 60)} \u2022 dip near ${formatClock(dip * 60)}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Melatonin window ${formatClock(window.first)}\u2013${formatClock(window.last)}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                WhySnippet("energy_potential")
+            }
+        }
+
+        // ---- Tonight ----
+        ElevatedCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Tonight", style = MaterialTheme.typography.titleMedium)
+                RecRow("Recommended bedtime", formatClock(recBed))
+                RecRow("Caffeine cutoff", formatClock(caffeine))
+                RecRow("Target wake", formatClock(state.settings.targetWakeMinutes))
+                WhySnippet("caffeine")
+            }
+        }
+
+        // ---- Last night ----
+        ElevatedCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text("Last night", style = MaterialTheme.typography.titleMedium)
+                    if (last != null) {
+                        TextButton(onClick = { editTarget = last }) { Text("Edit") }
+                    }
+                }
+                if (last == null) {
+                    Text("No sleep logged yet. Tap below to add it.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                } else {
+                    val bedTod = Instant.ofEpochMilli(last.startMillis).atZone(zone).toLocalTime().let { it.hour * 60 + it.minute }
+                    val wakeTod = Instant.ofEpochMilli(last.endMillis).atZone(zone).toLocalTime().let { it.hour * 60 + it.minute }
+                    Text("${formatClock(bedTod)} \u2192 ${formatClock(wakeTod)}",
+                        style = MaterialTheme.typography.bodyLarge)
+                    Text("Slept ${formatDuration(last.durationMinutes)} \u2022 need ${formatDuration(need)}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    WhySnippet("sleep_need")
+                }
+            }
+        }
+
+        Button(onClick = { showLog = true }, modifier = Modifier.fillMaxWidth()) { Text("Log sleep") }
+        Spacer(Modifier.height(8.dp))
+    }
+
+    if (showLog) {
+        LogSleepDialog(
+            zone = zone,
+            onDismiss = { showLog = false },
+            onSave = { d, b, w, nap ->
+                repo.addSession(buildSessionOnDate(d, b, w, zone, nap, System.currentTimeMillis()))
+                showLog = false
+            },
+        )
+    }
+
+    editTarget?.let { target ->
+        LogSleepDialog(
+            zone = zone,
+            initial = target,
+            onDismiss = { editTarget = null },
+            onSave = { d, b, w, nap ->
+                repo.updateSession(buildSessionOnDate(d, b, w, zone, nap, target.id))
+                editTarget = null
+            },
+            onDelete = {
+                repo.deleteSession(target.id)
+                editTarget = null
+            },
+        )
+    }
+}
+
+@Composable
+private fun RecRow(label: String, value: String) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Text(label)
+        Text(value, fontWeight = FontWeight.SemiBold)
+    }
+}

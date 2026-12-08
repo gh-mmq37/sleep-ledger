@@ -1,0 +1,128 @@
+# The Science (and the Model)
+
+This document describes **exactly** what Sleep Ledger computes, so the numbers are never a
+black box. Everything here is implemented in `domain/SleepMath.kt` and
+`domain/EnergyModel.kt`. Constants are named in code and are meant to be tuned.
+
+> **Clean-room note.** This is a transparent model built on *public, documented* sleep
+> science. It is **not** any commercial product's algorithm, and it will produce **different
+> numbers** than other apps. It is an educational guide, **not a medical device**.
+
+---
+
+## 1. Sleep need
+
+Your personal nightly target, in minutes.
+
+- **Auto (default):** take the nightly durations of up to the **30 most recent** main
+  (non-nap) sleeps, sort them, and pick the **75th percentile**. Rationale: on unrestricted
+  nights people drift toward their true need, so the upper end approximates it.
+- Requires **at least 7 nights** of history; otherwise falls back to **8h**.
+- Clamped to **6.5h – 10h** (`MIN_NEED_MIN` .. `MAX_NEED_MIN`).
+- **Manual override:** the user can set any value; this wins over the estimate.
+
+Constants: `DEFAULT_NEED_MIN = 480`, `MIN_NEED_MIN = 390`, `MAX_NEED_MIN = 600`.
+
+Source: duration guidance from the National Sleep Foundation / AASM (roughly 7-9h for
+adults). The *estimation method* is this app's own design.
+
+## 2. Sleep debt
+
+A rolling, **recency-weighted** total of missed sleep, in minutes.
+
+```
+debt = sum over n in 0..13 of  weight(n) * (need - sleptOnDay[n])
+weight(n) = 0.9 ^ n          # today's night weighs 1.0, 13 nights ago weighs ~0.25
+debt = max(debt, 0)          # no negative debt
+```
+
+- Window: **14 nights** (`DEBT_WINDOW_NIGHTS`).
+- Decay: **0.9** per night (`RECENCY_DECAY`) — recent nights count more.
+- Nights are keyed by the **local calendar date the sleep *ended*** (the "wake date").
+- **Un-logged nights are skipped**, not imputed. A gap neither adds nor subtracts debt.
+- Floored at 0 — surplus sleep reduces debt but never goes negative.
+
+Status labels (`debtLabel`): `<= 1h` "Rested", `<= 5h` "Low", `<= 8h` "Moderate", else "High".
+`GOOD_DEBT_HOURS = 5.0` is the "aim under" guidance shown in the UI.
+
+## 3. Melatonin window
+
+An estimate of the ~2h window before habitual sleep onset when sleep comes easiest — a proxy
+for **DLMO** (dim-light melatonin onset).
+
+- Take the **last 7** main bedtimes and compute their **circular mean** (so 11:30pm and
+  12:30am average correctly across midnight).
+- Window = `[bedtime - 120min, bedtime)`.
+- Falls back to a **23:00** bedtime if there is no history.
+
+Source: DLMO / melatonin timing research. Using habitual sleep onset as a DLMO proxy is a
+standard simplification.
+
+## 4. Recommended bedtime, caffeine cutoff
+
+- `recommendedBedtime = targetWake - sleepNeed` (mod 24h).
+- `caffeineCutoff = recommendedBedtime - 8h` (`CAFFEINE_LEAD_MIN = 480`).
+
+Source: caffeine half-life is roughly 5-6h, so an 8h lead keeps most of it out of sleep.
+
+## 5. Energy Potential (0-100) — the two-process model
+
+Combines three terms:
+
+```
+C        = circadian alertness at the current hour (0..1, interpolated from a 24-value table)
+base     = 30 + 70 * C
+homeo    = 25 * clamp(hoursAwake / 16, 0..1)      # Process S: sleep pressure grows while awake
+debtPen  = 30 * clamp(debtHours / 10, 0..1)       # debt lowers the whole curve
+energy   = clamp(base - homeo - debtPen, 0, 100)
+```
+
+- **Process C (circadian):** a fixed 24-value qualitative template with an early-morning
+  trough (~04:00), a late-morning peak (~10:00), a post-lunch dip (~14:00), and a second
+  wind (~17:00). It is **not personalized** to the user's chronotype.
+- **Process S (homeostatic):** grows linearly with hours awake, saturating at 16h.
+- **Debt penalty:** higher debt lowers overall energy and damps the peaks.
+
+Source: the two-process model of sleep regulation (Borbely, 1982). The specific constants
+(base 30, 70, 25, 30, saturations) are **illustrative** and chosen to produce sane-looking
+0-100 output, not fit to data.
+
+### The 24-hour curve
+
+`EnergyModel.dayCurve(hoursAwakeNow, nowHourFraction, debtHours)`:
+
+1. Infer the day's wake time-of-day: `wakeTod = now - hoursAwake (mod 24)`.
+2. For each hour `h` in 0..23: `awake = (h - wakeTod) mod 24`, then
+   `energy(h, awake, debt)`.
+
+So hours **before** you woke get a small "hours awake" value (they're near the end of the
+previous wake cycle) rather than a large one. (This was fixed from an earlier bug where the
+whole 24h was treated as "awake".)
+
+`peakHour` searches 06:00-21:00 for the max; `dipHour` searches 11:00-17:00 for the min.
+
+---
+
+## Known simplifications & caveats (read before trusting a number)
+
+1. **Fixed circadian template.** Everyone gets the same shape; real chronotypes differ
+   (morning larks vs night owls). A future version could shift the template by habitual
+   bedtime.
+2. **Homeostatic + debt double-count.** Time awake and debt both reduce energy, and they are
+   correlated, so the penalty is somewhat conservative.
+3. **No next-sleep modeling.** The curve assumes you stay awake; it does not show the energy
+   you'd have after a nap or a full night.
+4. **Debt ignores gaps.** Missing nights are skipped. A user who logs sporadically will see a
+   debt that reflects only the nights they logged.
+5. **Sleep need is a heuristic.** The 75th-percentile-of-30-nights rule is a reasonable proxy,
+   not a measurement.
+6. **Naps are stored but not yet modeled.** They are excluded from need estimation and do not
+   currently reduce debt or boost energy.
+7. **Timezone/DST.** Times are stored as epoch millis; day bucketing uses the device's current
+   zone. Traveling across zones can re-bucket old nights.
+
+## If you change the model
+
+- Keep constants **named** and documented here.
+- Prefer transparent, explainable changes over "fitted" ones.
+- Update this file and the in-app `ScienceContent.kt` text together, so the app and docs agree.
