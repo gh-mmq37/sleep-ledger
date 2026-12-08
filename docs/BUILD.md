@@ -32,8 +32,7 @@ export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
 yes | sdkmanager --licenses
 sdkmanager "platform-tools" "platforms;android-37.2" "build-tools;37.0.0"
 
-# 3. Gradle 9.9.3 (or use the wrapper once generated)
-#    e.g. download from https://services.gradle.org/distributions/
+# 3. Gradle — the repo ships a wrapper, so you can just use ./gradlew
 
 # 4. Point the project at the SDK
 echo "sdk.dir=$ANDROID_HOME" > local.properties
@@ -90,7 +89,7 @@ Release builds are **not yet signed** (there is no `signingConfigs` block). To s
 
 ## Notes for agents
 
-- The Gradle **wrapper jar is not committed** in this repo's current state. Either run
-  `gradle wrapper --gradle-version 9.9.3` once to generate it, or use a system Gradle 9.9.3.
+- The Gradle **wrapper is committed** (Gradle 9.9.3). Prefer `./gradlew`; it downloads the
+  distribution on first run. A system Gradle 9.9.3 also works.
 - If you change Compose/AndroidX versions, re-check the `compileSdk`/`compileSdkMinor` pair.
 - Prefer `--no-daemon` in constrained sandboxes.

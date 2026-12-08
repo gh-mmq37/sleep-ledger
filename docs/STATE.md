@@ -38,7 +38,7 @@ export/import.
 - **No tests.** The `domain/` layer is pure and testable but has zero coverage.
 - **Release build unsigned.** `assembleRelease` will produce an unsigned APK; signing is not
   wired up. See [`BUILD.md`](BUILD.md#release-signing).
-- **Gradle wrapper jar not committed.** Use system Gradle 9.9.3 or generate the wrapper.
+- **Gradle wrapper is committed** (`./gradlew`, Gradle 9.9.3). It downloads the distribution on first use.
 - **Model simplifications.** See the caveats list in [`SCIENCE.md`](SCIENCE.md). Notably: fixed
   circadian template (no chronotype personalization), naps stored but not modeled, gaps in
   logging are skipped rather than imputed.
