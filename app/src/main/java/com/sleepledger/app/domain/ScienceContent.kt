@@ -78,25 +78,26 @@ object Science {
     val threeProcess = ScienceTopic(
         id = "three_process",
         title = "Why you feel alert or sleepy",
-        short = "Your homeostatic alertness and your body clock shape your day — with a brief post-waking fog.",
+        short = "Your homeostatic alertness and your body clock shape how alert you feel through the day.",
         body = "Alertness is shaped by three processes. The first is a homeostatic drive: " +
             "alertness is topped up by sleep and tends to ease the longer you are awake. The " +
             "second is your circadian rhythm, a roughly 24-hour internal clock. The third is " +
             "sleep inertia, the brief grogginess around waking. Sleep Ledger's energy index uses " +
             "the first two; the post-waking fog is real but short-lived and is not modelled. " +
-            "Their combined push and pull is why you can feel alert mid-morning yet drowsy " +
-            "mid-afternoon, even after the same amount of sleep.",
+            "Their combined push and pull is why alertness climbs to an afternoon peak and " +
+            "then eases, even after the same amount of sleep.",
         source = "Three-process model of alertness (Åkerstedt & Folkard); two-process basis (Borbély, 1982).",
     )
 
     val circadian = ScienceTopic(
         id = "circadian",
         title = "Your body clock",
-        short = "A ~24-hour internal clock with predictable peaks and dips.",
+        short = "A ~24-hour internal clock with a predictable daily peak and low.",
         body = "Your circadian rhythm runs on about a 24-hour cycle. For most people there " +
-            "is an alertness peak in the late morning, a dip in the early afternoon, a " +
-            "second wind in the early evening, and the lowest point in the pre-dawn hours. " +
-            "Knowing your pattern helps you schedule demanding work for your peaks.",
+            "is an afternoon peak in alertness, then a gentle slide to the pre-dawn low. " +
+            "The early-afternoon dip many people notice is real, but this app keeps only the " +
+            "main 24-hour rhythm and does not model it separately. Knowing your pattern helps " +
+            "you schedule demanding work for your peaks.",
         source = "Circadian alertness research.",
     )
 
@@ -151,4 +152,67 @@ object Science {
     )
 
     fun byId(id: String): ScienceTopic? = all.firstOrNull { it.id == id }
+}
+
+/**
+ * How much to trust a given output — a coarse, three-level tag (SCIENCE_PLAN §5). It grades
+ * *our use of the evidence*, never the user, and is shown beside the value it qualifies.
+ */
+enum class Confidence(val label: String) {
+    HIGH("high"),
+    MEDIUM("medium"),
+    LOW("low"),
+}
+
+/**
+ * A contested term carried with a short, plain-language definition **and** its limitation
+ * (SCIENCE_PLAN §4). Rendered by the `NuanceNote` UI component; single-sourced here so the copy
+ * and its test cannot drift.
+ */
+data class NuanceNote(val key: String, val term: String, val body: String)
+
+/**
+ * The honesty layer (Phase 3): confidence tags per output, and nuance notes for contested terms.
+ * In `domain/` so it stays pure, testable, and in lockstep with the UI.
+ */
+object Honesty {
+
+    // --- Confidence tags (SCIENCE_PLAN §5): timing high, alertness medium, personal need low. ---
+    val timingConfidence: Confidence = Confidence.HIGH       // peak / circadian timing
+    val alertnessConfidence: Confidence = Confidence.MEDIUM  // the energy index (clock + sleep-wake)
+    val needConfidence: Confidence = Confidence.LOW          // personal sleep-need estimate
+
+    // --- Nuance notes for terms that must carry a definition + limitation (SCIENCE_PLAN §4). ---
+    val notes: List<NuanceNote> = listOf(
+        NuanceNote(
+            key = "energy_index",
+            term = "energy index",
+            body = "A relative reading of alertness, built from your body clock and your " +
+                "sleep\u2013wake cycle. It is an estimate, not a measurement, and it moves through " +
+                "the day — read the band rather than a single number.",
+        ),
+        NuanceNote(
+            key = "peak_time",
+            term = "peak",
+            body = "The time your alertness tends to be highest. That is a population-typical " +
+                "pattern, not a personal measurement, so it can shift by an hour or two. We show " +
+                "an approximate window, not a fixed minute.",
+        ),
+        NuanceNote(
+            key = "sleep_need",
+            term = "sleep need",
+            body = "Not a literal amount you owe. It is a rough range, estimated from your own " +
+                "nights; it moves with your life and cannot be measured directly. Treat it as a " +
+                "guide, not a target.",
+        ),
+        NuanceNote(
+            key = "chronotype",
+            term = "chronotype",
+            body = "Your lark-or-owl tendency. This app can only shift the clock by a typical " +
+                "population amount — a true chronotype needs a clinical marker or a " +
+                "questionnaire, so treat the setting as a nudge, not a fact.",
+        ),
+    )
+
+    fun note(key: String): NuanceNote? = notes.firstOrNull { it.key == key }
 }

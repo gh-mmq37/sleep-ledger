@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import com.sleepledger.app.data.SleepRepository
 import com.sleepledger.app.data.SleepSession
 import com.sleepledger.app.domain.EnergyModel
+import com.sleepledger.app.domain.Honesty
 import com.sleepledger.app.domain.Safety
 import com.sleepledger.app.domain.SleepMath
 import com.sleepledger.app.domain.buildSessionOnDate
@@ -89,6 +90,8 @@ fun HomeScreen(repo: SleepRepository) {
                 Text("A range, not a target \u2014 an estimate to guide, not a mark to hit.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
+                ConfidenceTag(Honesty.needConfidence)
+                NuanceNote("sleep_need")
                 WhySnippet("sleep_need")
             }
         }
@@ -112,13 +115,16 @@ fun HomeScreen(repo: SleepRepository) {
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                ConfidenceTag(Honesty.alertnessConfidence)
+                NuanceNote("energy_index")
                 EnergyChart(curve, nowHour, onScrubHour = { scrubHour = it })
                 Text("Drag across the curve to read any hour.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text("Peak near ${formatClock(peak * 60)}",
+                Text("Peak around ${formatClock((peak - 1) * 60)}\u2013${formatClock((peak + 1) * 60)} (approx.)",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
+                NuanceNote("peak_time")
                 Text("Melatonin window ${formatClock(window.first)}\u2013${formatClock(window.last)}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -132,6 +138,9 @@ fun HomeScreen(repo: SleepRepository) {
                 Text("Tonight", style = MaterialTheme.typography.titleMedium)
                 RecRow("Recommended bedtime", formatClock(recBed))
                 RecRow("Caffeine cutoff", formatClock(caffeine))
+                Text("Roughly 5\u20136 h on average, but 1.5\u20139.5 h depending on the person.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
                 RecRow("Target wake", formatClock(state.settings.targetWakeMinutes))
                 WhySnippet("caffeine")
             }
