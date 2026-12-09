@@ -86,6 +86,12 @@ two-process model (Borbély 1982; reappraisal Borbély et al. 2016) with a **thi
 
 **Predicted alertness = S + C** (arithmetic sum), with U and W modulating it. Scale **1–21**.
 
+> **Caveat on U (added 2026-12-09).** A validation study (Ingre et al. 2014, *PLoS ONE*
+> 9(10):e108679) found that once C is **adjusted for chronotype**, the 12 h ultradian **U term drops
+> out** — "questioning the validity of a 12 h-ultradian component." Because v2 *adds* chronotype
+> (D-022), **re-evaluate whether U earns its place**; if not, drop it rather than ship a component
+> the evidence no longer requires.
+
 ### 2.1 Verified constants (primary source)
 
 Extracted from **Åkerstedt T, Folkard S, Portin C. (2004). Predictions from the three-process
@@ -206,7 +212,7 @@ Bands everywhere the science is a range:
 An **Early / Intermediate / Late** setting that **phase-shifts the Process C acrophase** by a
 typical offset (~±1–2 h, verify magnitude) and, consequently, U's phase (which is tied 3 h off
 C). Honest caveat in UI: population-typical, **not measured** — true chronotype needs DLMO
-(canonical marker paper: **Burgess & Eastman 2005**, *J Sleep Res*) or the MEQ. (See **D-022**.)
+(canonical marker: **Lewy & Sack 1989**; practical estimation: **Burgess & Eastman 2005**, *J Sleep Res*) or the MEQ. (See **D-022**.)
 
 ---
 
@@ -286,9 +292,11 @@ recorded as a numbered decision.
 - Hirshkowitz, M., et al. (2015). *NSF sleep time duration recommendations.* Sleep Health, 1(1), 40–43.
 - Watson, N. F., et al. (2015). *Recommended Amount of Sleep for a Healthy Adult* (AASM/SRS). Sleep, 38(6), 843–844.
 - Van Dongen, H. P. A., et al. (2003). *Sleep debt: Theoretical and empirical issues.* Sleep and Biological Rhythms, 1, 5–13.
-- Fjell, A. M., & Walhovd, K. B. (2024). *Individual sleep need is flexible and dynamically related to neurocognitive function.* Nat Hum Behav, 8, 1476–1488.
+- Fjell, A. M., & Walhovd, K. B. (2024). *Individual sleep need is flexible and dynamically related to cognitive function.* Nat Hum Behav, 8(3), 422–430.
 - SONA theory (2025). *Sleep Opportunity, Need and Ability.* J Sleep Res. *(need "cannot currently be directly measured")*
-- Burgess, H. J., & Eastman, C. I. (2005). *The dim light melatonin onset as a marker for circadian phase position.* Chronobiol Int / J Sleep Res.
+- Lewy, A. J., & Sack, R. L. (1989). *The dim light melatonin onset (DLMO) as a marker for circadian phase position.* Chronobiol Int, 6(1), 93–102.
+- Burgess, H. J., & Eastman, C. I. (2005). *The dim light melatonin onset following fixed and free sleep schedules.* J Sleep Res, 14(3), 229–237.
+- Ingre, M., et al. (2014). *Validating and Extending the Three Process Model of Alertness in Airline Operations.* PLoS ONE, 9(10), e108679. *(U caveat, §2)*
 - Recovery-sleep review (2022). *Dynamics of recovery sleep from chronic sleep restriction.* Sleep Advances. *(recovery not 1:1)*
 - Monk, T. H. (2005). *The post-lunch dip in performance.* Clin Sports Med, 24(2), e15–e23. *(12 h harmonic)*
 - Hilditch, C. J., & McHill, A. W. (2019). *Sleep inertia: current insights.* Nat Sci Sleep, 11, 155–165.

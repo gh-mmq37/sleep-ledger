@@ -86,6 +86,13 @@ Do **not** silently fix these without reading the linked decision. Listed honest
 
 ## Changelog
 
+### Citation verification pass — 2026-12-09
+- Re-verified every load-bearing citation against primary records (PubMed/PMC/publisher).
+- **Corrected:** Etkin 2016 → 42(6):967–984; Fjell & Walhovd 2024 → 8(3):422–430.
+- **Fixed misattribution:** DLMO-marker paper is **Lewy & Sack 1989**, not Burgess & Eastman 2005.
+- **Added:** Jahrami 2024 (orthosomnia prevalence ≈3–8.6%); Ingre 2014 (TPMA validation —
+  also reopens the 12 h **U** component). Verification log in `PURPOSE.md` §6.4. (D-028)
+
 ### Purpose & philosophy reframe (acceptance) — 2026-12-09
 - **New doc [`PURPOSE.md`](PURPOSE.md).** Fixes *what problem we are solving*, the philosophy
   (presence, letting go, acceptance), the guardrails, the anti-features, and the evidence base.

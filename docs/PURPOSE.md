@@ -172,14 +172,24 @@ Transparency is a stated ask and a value. We commit to:
 
 Confidence is our assessment toward **this app's** use, not the study's own quality.
 Verification: `[V]` = primary source read/located this session; `[S]` = via search snippet /
-secondary. See §9 for the honesty note.
+secondary. See §5 for the honesty note.
+
+**How we assign confidence** (so the tag is not mysterious): it combines (a) **evidence type** —
+RCT/meta-analysis > longitudinal > cross-sectional survey > case series > mechanistic theory >
+commentary; (b) **directness** — does the study measure *sleep*, or something we extrapolate from;
+and (c) **replication**. We state the caveat even when confidence is high. All bibliographic
+details were **re-verified against primary records on 2026-12-09** (see §6.4).
+
+**Legend:** **High** = primary/multiple sources agree and it would change the design if wrong ·
+**Medium** = plausible but limited, indirect, or single-source · **Low** = uncertain (extrapolated
+or unverified). The tag grades *our* use of the evidence, not the researchers.
 
 | # | Source | Claim we rely on | What we take | Confidence | Caveat |
 |---|---|---|---|---|---|
-| 1 | **Baron et al. 2017**, *JCSM* 13(2):351–354 — "Orthosomnia" `[V]` | Fixation on tracker scores can **worsen** sleep | Justifies the anti-scoreboard stance | High (phenomenon); **Medium (prevalence — case series, not epidemiology)** | Small clinical sample |
+| 1 | **Baron et al. 2017**, *JCSM* 13(2):351–354 — "Orthosomnia" `[V]` | Fixation on tracker scores can **worsen** sleep | Justifies the anti-scoreboard stance | High (phenomenon); **Medium-High (prevalence — now has a cross-sectional estimate, #16)** | Originally a small case series |
 | 2 | **Espie et al. 2006**, *Sleep Med Rev* — attention–intention–effort `[V]` | *Trying* to sleep is a mechanism of psychophysiological insomnia | Sleep effort is the thing we must not amplify | High | Theoretical model, widely supported |
-| 3 | **Etkin 2016**, *J. Consumer Research* 42(6):967–980 `[V]` | Measurement **undermines intrinsic motivation**; shifts attention to output | Favour behaviour-support over scoring | High (mechanism) | Measured *enjoyment*, not sleep — extrapolated |
-| 4 | **Chinoy et al. 2021**, *Sleep* 44(4) `[V]` | Trackers detect sleep but **poorly detect wake** → **overestimate** sleep | Never present estimates as measurement | High | Lab validation |
+| 3 | **Etkin 2016**, *J. Consumer Research* 42(6):967–984 `[V]` | Measurement **undermines intrinsic motivation**; shifts attention to output | Favour behaviour-support over scoring | High (mechanism) | Measured *enjoyment*, not sleep — extrapolated |
+| 4 | **Chinoy et al. 2021**, *Sleep* 44(4):zsaa291 `[V]` | Trackers detect sleep but **poorly detect wake** → **overestimate** sleep | Never present estimates as measurement | High | Lab validation |
 | 5 | **Wrist-worn validation, PMC12038347** `[V]` | **>90% sensitivity but 29–52% specificity** | Same as above; concrete numbers | High | Device-dependent |
 | 6 | **Kabat-Zinn / MBSR** attitudinal foundations `[V]` | **Non-striving, acceptance, letting go** are explicit practice attitudes | The philosophy lens (§3) | High (as framework) | Secular-clinical adaptation |
 | 7 | **ACT-I trials & meta-analysis (2022–2026)** `[S]` | ACT for insomnia works; **CBT-I first-line** | Acceptance + committed action; signpost CBT-I | Medium-High | CBT-I outcomes still stronger |
@@ -189,8 +199,11 @@ secondary. See §9 for the honesty note.
 | 11 | **CBT-I sleep diaries** (standard practice) `[S]` | Self-monitoring is **core to first-line treatment** | Tracking-as-behaviour-support is legitimate | High | Clinician-guided |
 | 12 | **Sleep restriction therapy** (Spielman) `[S]` | Restricting *time in bed* consolidates sleep | Informs the "protect tonight" guidance | High | Clinical protocol, not our claim |
 | 13 | **Van Dongen et al. 2003** `[V]` | "Sleep debt" is **poorly defined** | Drop debt (D-020) | High | — |
-| 14 | **Fjell & Walhovd 2024**, *Nat Hum Behav* `[V]` | Sleep need is **flexible & dynamic** | Need as a range (D-021) | High | — |
+| 14 | **Fjell & Walhovd 2024**, *Nat Hum Behav* 8(3):422–430 `[V]` | Sleep need is **flexible & dynamic** | Need as a range (D-021) | High | — |
 | 15 | **HBR 2026**, "culture of sleep deprivation"; sleep-and-productivity commentary `[S]` | Rest is culturally **instrumentalised** as a productivity input | Refuse to make rest a performance metric | Medium (opinion/commentary) | Not empirical |
+| 16 | **Jahrami et al. 2024**, *Brain Sciences* 14(11):1123 — "Prevalence of Orthosomnia in a General Population Sample" `[V]` | Orthosomnia is **measurable in the general population** | Puts a number on the risk: **3.0% (95% CI 1.6–4.5%) to 8.6%** by screen threshold, **n = 523** | Medium-High (cross-sectional) | Single country (Bahrain); self-report screen (**APSQ** + GAD), not clinical diagnosis |
+| 17 | **Ingre et al. 2014**, *PLoS ONE* 9(10):e108679 — TPMA validation `[V]` | TPMA is **validated**, **but the 12 h ultradian (U) process dropped out once chronotype-adjusted C was used** | Supports S+C; **caveats our U component** (model plan §2) | High (validation); Medium (U caveat) | Airline-ops sample; parameterisation differs |
+| 18 | **Lewy & Sack 1989**, *Chronobiol Int* 6(1):93–102 — "DLMO as a marker for circadian phase position" `[V]` | DLMO is the **gold-standard** circadian phase marker | Grounds why true chronotype needs DLMO, not a toggle | High | Lab sampling in practice |
 
 ### 6.2 Aspects we considered
 
@@ -218,6 +231,33 @@ We did not only look for support — we tested the premise. Sub-questions evalua
 
 If (3) appears in use, the fix is tone and signposting — not abandoning awareness.
 
+### 6.4 Citation verification log (2026-12-09)
+
+Bibliographic details re-checked against primary records (PubMed / PMC / publisher pages).
+
+| Item | Before | After | Status |
+|---|---|---|---|
+| Etkin 2016 pages | 42(6):967–**980** | 42(6):**967–984**, doi:10.1093/jcr/ucv095 | **Corrected** |
+| Fjell & Walhovd 2024 | 8:1476–1488 | **8(3):422–430** | **Corrected** |
+| DLMO "marker" paper | credited to *Burgess & Eastman 2005* | actually **Lewy & Sack 1989**, Chronobiol Int 6(1):93–102 | **Misattribution fixed** |
+| Chinoy 2021 | 44(4) | 44(4):**zsaa291**, doi:10.1093/sleep/zsaa291 | **Completed** |
+| Baron 2017 | 13(2):351–354 | confirmed, doi:10.5664/jcsm.6472 | ✔ verified |
+| Espie 2006 | 10(4) | 10(4):215–245 | ✔ verified |
+| Hirshkowitz 2015 | 1(1):40–43 | confirmed, doi:10.1016/j.sleh.2014.12.010 | ✔ verified |
+| Watson 2015 | 38(6):843–844 | confirmed | ✔ verified |
+| Borbély 1982 | 1(3):195–204 | confirmed | ✔ verified |
+| Van Dongen 2003 | 1(1):5–13 | confirmed | ✔ verified |
+| Drake 2013 | 9(11):1195–1200 | confirmed | ✔ verified |
+| Hilditch & McHill 2019 | 11:155–165 | confirmed | ✔ verified |
+| Åkerstedt, Folkard & Portin 2004 | 75(3 Suppl):A75–83 | confirmed | ✔ verified |
+
+**Also completed this pass:** orthosomnia **prevalence figures** (n = 523; strict 3.0% → looser
+8.6%; APSQ + GAD instruments), corroborated across PubMed/MDPI/ScienceDirect; the Etkin and Fjell
+**page ranges were confirmed from publisher metadata** (Oxford Academic; PMC) — not merely snippets.
+
+Still `[verify]`: Kabat-Zinn MBSR edition; ACT-I meta-analysis pages; Monk 2005 post-lunch-dip
+pages; SONA 2025; Sleep Advances 2022. **No citation was invented**; anything unconfirmed is marked.
+
 ---
 
 ## 7. Open questions
@@ -241,9 +281,19 @@ Primary/secondary sources are listed with confidence in §6.1. Additional un-ver
   attention–intention–effort pathway in the development of psychophysiologic insomnia.* Sleep Med
   Rev, 10(4), 215–245.
 - Etkin, J. (2016). *The Hidden Cost of Personal Quantification.* J Consumer Research, 42(6),
-  967–980.
+  967–984. doi:10.1093/jcr/ucv095
 - Chinoy, E. D., et al. (2021). *Performance of seven consumer sleep-tracking devices compared with
-  polysomnography and actigraphy.* Sleep, 44(4). `[verify page]`
+  polysomnography and actigraphy.* Sleep, 44(4), zsaa291. doi:10.1093/sleep/zsaa291
+- Jahrami, H., et al. (2024). *Prevalence of Orthosomnia in a General Population Sample: A
+  Cross-Sectional Study.* Brain Sciences, 14(11), 1123. doi:10.3390/brainsci14111123
+- Ingre, M., et al. (2014). *Validating and Extending the Three Process Model of Alertness in
+  Airline Operations.* PLoS ONE, 9(10), e108679. doi:10.1371/journal.pone.0108679
+- Lewy, A. J., & Sack, R. L. (1989). *The dim light melatonin onset (DLMO) as a marker for
+  circadian phase position.* Chronobiol Int, 6(1), 93–102.
+- Burgess, H. J., & Eastman, C. I. (2005). *The dim light melatonin onset following fixed and free
+  sleep schedules.* J Sleep Res, 14(3), 229–237.
+- Fjell, A. M., & Walhovd, K. B. (2024). *Individual sleep need is flexible and dynamically related
+  to cognitive function.* Nat Hum Behav, 8(3), 422–430.
 - Kabat-Zinn, J. — MBSR attitudinal foundations (non-striving, acceptance, letting go).
   `[verify edition]`
 - Acceptance & Commitment Therapy for insomnia (ACT-I): pilot RCT (2022); updated meta-analysis

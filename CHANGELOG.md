@@ -23,6 +23,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); this project use
   §3.1 (defaults audit), and now defers to `PURPOSE.md` on framing. (D-020–D-027)
 
 ### Fixed
+- **Citations verified and corrected** against primary sources: Etkin 2016 pages (967–984),
+  Fjell & Walhovd 2024 (8(3):422–430), and the DLMO-marker misattribution (now Lewy & Sack 1989).
+  Added Jahrami 2024 + Ingre 2014. Verification log in `docs/PURPOSE.md` §6.4. (D-028)
 - CI: `android-actions/setup-android`'s `packages` input is now space-separated on a single
   line. A YAML block scalar (`|`) had injected newlines, collapsing the three SDK packages
   into one invalid argument and failing the "Set up Android SDK" step.

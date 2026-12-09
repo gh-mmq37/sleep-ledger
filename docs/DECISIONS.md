@@ -264,3 +264,23 @@ literature."* Publish the **aspects considered**, including evidence that argues
 direction (`PURPOSE.md` §6). Never invent citations — say "unverified" when it is.
 **Consequences.** `PURPOSE.md` becomes the public transparency ledger; `SCIENCE.md` gains a
 provenance table; docs are auditable. Slightly more doc overhead, materially more trust.
+
+## D-028: Citation verification pass — primary-source check
+**Context.** The purpose/evidence doc (D-027) leans on ~15 sources; several were added from search
+snippets without confirming bibliographic details. Trust requires the citations be *real and
+correct*, not merely plausible.
+**Decision.** Re-verify every load-bearing citation against primary records (PubMed / PMC /
+publisher pages) and keep a **verification log** (`PURPOSE.md` §6.4). Outcome:
+- **Corrected:** Etkin 2016 is **42(6):967–984** (not 967–980); Fjell & Walhovd 2024 is
+  **8(3):422–430** (not 8:1476–1488).
+- **Misattribution fixed:** *"The DLMO as a marker for circadian phase position"* is **Lewy & Sack
+  1989** (Chronobiol Int 6(1):93–102), **not** Burgess & Eastman 2005 — whose real paper is *"The
+  DLMO following fixed and free sleep schedules"* (J Sleep Res 14(3):229–237).
+- **Completed:** Chinoy 2021 = Sleep 44(4):zsaa291.
+- **Added:** Jahrami et al. 2024 (*Brain Sciences* 14(11):1123) — orthosomnia prevalence ≈3%–8.6%;
+  Ingre et al. 2014 (*PLoS ONE* 9(10):e108679) — TPMA validation.
+**Consequences.** Citations now survive scrutiny; orthosomnia's prevalence confidence rises from
+*unknown* (case series) to *one cross-sectional estimate*. The Ingre finding **reopens the model's
+U (12 h ultradian) component** — it dropped out once chronotype was modelled — so U must be
+re-evaluated before coding (`SCIENCE_PLAN.md` §2). Remaining unknowns are **named, not guessed**;
+no citation was invented.
