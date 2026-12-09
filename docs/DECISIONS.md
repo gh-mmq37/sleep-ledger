@@ -195,12 +195,14 @@ medium = pressure, low = personal need). Every ambiguous term gets a tappable `N
 moves from *weak* to *aligned*. Thresholds are unit-tested.
 
 ## D-022: Chronotype as a user setting that phase-shifts Process C
+**Status: shipped** (Phase 4, 2026-12-09) — `Chronotype` enum in `EnergyModel.kt`; Settings toggle.
 **Context.** The circadian template was fixed for everyone, so peaks/dips could be wrong by
 *hours* for genuine larks/owls (SCIENCE.md caveat #1).
 **Decision.** Add an **Early / Intermediate / Late** setting that **phase-shifts the Process C
-acrophase** (and, transitively, the U dip, which is tied 3 h off C — *superseded: U was later
-**retired**, **D-029**; C now carries a 12 h harmonic*). UI states plainly that this
-is **population-typical, not measured** — real chronotype needs DLMO or the MEQ.
+acrophase by ±1 h** (≈2 h between extremes). *(The original note also tied a U dip 3 h off C; U was
+later **retired** — **D-029** — and C's 12 h harmonic dropped — **D-037** — so only the acrophase
+shift remains.)* UI states plainly that this is **population-typical, not measured** — real
+chronotype needs DLMO or the MEQ.
 **Consequences.** Directly addresses the chronotype gap with minimal UX friction. A future MEQ
 questionnaire could replace the coarse toggle without changing the model interface.
 

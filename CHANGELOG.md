@@ -7,6 +7,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); this project use
 ## [Unreleased]
 
 ### Added
+- **Chronotype (Phase 4).** A coarse 3-way **Early / Intermediate / Late** body-clock setting that
+  **phase-shifts the circadian acrophase by ±1 h** (≈2 h between extremes; Mongrain et al. 2004 —
+  exact value a design choice). Additive to the stored schema (stays v1). Settings gets a 3-way
+  toggle plus the existing `NuanceNote("chronotype")` caveat. 3 new shift-math tests. (D-022)
 - **Honesty UI (Phase 3).** Visible **confidence tags** (timing *high*, alertness *medium*,
   personal need *low*) and a reusable **`NuanceNote`** component — a tappable definition +
   limitation for contested terms ("energy index", "peak", "sleep need", "chronotype") —
