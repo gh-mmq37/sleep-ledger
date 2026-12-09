@@ -335,3 +335,18 @@ deadline target, G1/G5); chronotype moves from maybe → **scheduled (Phase 4, D
 `SCIENCE_PLAN.md`. Docs are "shipped" or "planned" — never silently mixed.
 **Consequences.** README/SCIENCE/ROADMAP/CONTRIBUTING aligned; `ARCHITECTURE.md`, `BUILD.md`,
 `RELEASE.md`, `FDROID.md` already clean. Locks the pattern for the Phase 1–2 rewrite.
+
+## D-032: Phase 0 shipped — disclaimer + CBT-I signpost + provenance table
+**Context.** First implementation step of the reframe (D-026, D-024). **Safety & transparency
+only** — no model changes; `app/` still computes the v1.0 debt / two-process model.
+**Decision.** (1) Single-source the safety copy in `domain/ScienceContent.kt` (`Safety.DISCLAIMER`,
+`DISCLAIMER_SHORT`, `CBTI_SIGNPOST`) so the UI and tests cannot drift; add a *"When sleep problems
+persist"* Learn topic. (2) Surface it: full disclaimer + CBT-I signpost in **Settings → About**
+and on the **Learn** screen, plus a short always-visible line on **Today**. (3) Add a
+**provenance table** to `SCIENCE.md` (claim → source → confidence), deferring detail to `CITATIONS.md`.
+**Deliberately not done:** no first-run acknowledgement modal — a persistent, reachable disclaimer
+suffices for now; a one-time acknowledgement is optional later polish (would need a persisted flag).
+**Consequences.** The app declines to diagnose and signposts first-line care. New JVM tests lock the
+copy (key phrases present; no score/streak/grade words). No new permissions, no new deps, `domain/`
+stays pure.
+

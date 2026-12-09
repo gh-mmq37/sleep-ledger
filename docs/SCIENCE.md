@@ -132,6 +132,26 @@ early-morning part of the curve; a unit test now guards this.)
 7. **Timezone/DST.** Times are stored as epoch millis; day bucketing uses the device's current
    zone. Traveling across zones can re-bucket old nights.
 
+## Provenance (claim → source → confidence)
+
+What each shipped v1.0 output rests on, and how much to trust it. **Confidence grades our use of
+the evidence for *this app*** — it is not a grade of the underlying study quality. The full
+claim-by-claim ledger is [`CITATIONS.md`](CITATIONS.md); this is the reader's summary.
+
+| Output | Source | Confidence |
+|---|---|---|
+| Sleep-need estimate (75th pct of ~30 nights) | Duration guidance: NSF/AASM; *estimation method* = this app | **Design choice, not literature** |
+| "Sleep debt" (recency-weighted 14-night total) | "Sleep debt" is poorly defined (Van Dongen 2003) | Low (construct); model = **design choice** |
+| Melatonin window (bedtime − 2 h as a DLMO proxy) | Lewy & Sack 1989; Burgess & Eastman 2005 | Medium |
+| Caffeine cutoff (bedtime − 8 h) | Caffeine half-life ≈ 5–6 h | Medium |
+| Recommended bedtime (wake − need) | Arithmetic; no independent source | **Design choice** |
+| Energy Potential (two-process model + constants) | Borbély 1982; constants = this app | Model High; constants **design choice** |
+| Fixed circadian template (not personalised) | Simplification — see caveat #1 | **Design choice** |
+
+> **Phase 1–2 note:** the debt ledger and the two-process energy model will be replaced by the
+> three-process (TPMA) approach. This table will be rewritten at that point — see
+> [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md).
+
 ## If you change the model
 
 - Keep constants **named** and documented here.

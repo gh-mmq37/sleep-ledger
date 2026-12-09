@@ -32,13 +32,13 @@ of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
 
 ## Next task
 
-**Open Phase 0 of the science/purpose reframe** — planned; **nothing in `app/` has changed yet.**
-Phase 0 = **safety & transparency** (no model changes):
+**Phase 0 done — start Phases 1 + 2 together.** Phase 0 (safety & transparency) has shipped: the
+non-diagnostic disclaimer + CBT-I signpost, single-sourced in `ScienceContent.kt` (`Safety`) and
+shown in Settings → About, on Learn, and as a short line on Today; plus a **provenance table** in
+`SCIENCE.md`. **(D-026, D-032.)** **No model changes yet** — `app/` still computes the v1.0 debt /
+two-process model.
 
-- Add the **non-diagnostic disclaimer** + **CBT-I signpost** (D-026).
-- Add a **provenance table** to `SCIENCE.md` (claim → source → confidence; ledger: `CITATIONS.md`).
-
-Then **Phases 1 + 2 together** (rename debt→pressure, energy%→energy index; implement the TPMA core
+Next: **Phases 1 + 2 together** (rename debt→pressure, energy%→energy index; implement the TPMA core
 `S + C (+12 h harmonic) + W` in `domain/` under the no-scoreboard guardrails). Full plan:
 [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) §9. Decisions **D-020–D-031 are locked.**
 
@@ -99,6 +99,13 @@ Do **not** silently fix these without reading the linked decision. Listed honest
 ---
 
 ## Changelog
+
+### Phase 0 — safety & transparency shipped — 2026-12-09
+- Non-diagnostic **disclaimer** + **CBT-I signpost**, single-sourced in `ScienceContent.kt`
+  (`Safety` object); shown in Settings → About, on Learn, and as a short line on Today.
+- New Learn topic *"When sleep problems persist"*; new JVM test `SafetyContentTest` (key phrases +
+  no scoreboard words). **Provenance table** added to `SCIENCE.md`. (D-026, D-032)
+- No new permissions/deps; `domain/` stays pure; **no model changes** (still v1.0 debt/2-process).
 
 ### Documentation alignment pass — 2026-12-09
 - Audited every doc for stale framing. Aligned `SCIENCE.md` (shipped-v1.0 banner → `SCIENCE_PLAN.md`),

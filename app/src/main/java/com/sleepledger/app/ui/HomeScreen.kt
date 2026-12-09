@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import com.sleepledger.app.data.SleepRepository
 import com.sleepledger.app.data.SleepSession
 import com.sleepledger.app.domain.EnergyModel
+import com.sleepledger.app.domain.Safety
 import com.sleepledger.app.domain.SleepMath
 import com.sleepledger.app.domain.buildSessionOnDate
 import com.sleepledger.app.domain.formatClock
@@ -156,6 +157,13 @@ fun HomeScreen(repo: SleepRepository) {
         }
 
         Button(onClick = { showLog = true }, modifier = Modifier.fillMaxWidth()) { Text("Log sleep") }
+        Text(
+            Safety.DISCLAIMER_SHORT,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
         Spacer(Modifier.height(8.dp))
     }
 

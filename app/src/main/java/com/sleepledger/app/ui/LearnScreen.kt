@@ -23,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.sleepledger.app.domain.Safety
 import com.sleepledger.app.domain.Science
 
 @Composable
@@ -77,10 +78,12 @@ fun LearnScreen() {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("A note on honesty", style = MaterialTheme.typography.titleMedium)
                 Text(
-                    "Sleep Ledger is a transparent, open model built on public sleep science. " +
-                        "It is a guide to your patterns, not a medical device, and its numbers " +
-                        "are estimates \u2014 not diagnoses. If you have ongoing sleep problems, " +
-                        "talk to a clinician.",
+                    Safety.DISCLAIMER,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    Safety.CBTI_SIGNPOST,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

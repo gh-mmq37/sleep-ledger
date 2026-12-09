@@ -15,6 +15,29 @@ data class ScienceTopic(
     val source: String,  // attribution / where the idea comes from
 )
 
+/**
+ * The app's safety & transparency copy, **single-sourced** so the UI and the tests can never
+ * drift apart. Per D-026 Sleep Ledger is non-diagnostic and signposts first-line care (CBT-I);
+ * per D-024 it never presents a score. Keep this wording plain, honest, and non-alarming.
+ */
+object Safety {
+    /** Full disclaimer. Shown in Settings → About and on the Learn screen. */
+    const val DISCLAIMER: String =
+        "Sleep Ledger is an educational guide to your own sleep patterns. It is not a medical " +
+            "device, and its numbers are estimates — not measurements and not a diagnosis. " +
+            "They are not a substitute for advice from a clinician."
+
+    /** Short, always-visible line (Today screen footer). */
+    const val DISCLAIMER_SHORT: String =
+        "Estimates only — not a medical device or a diagnosis."
+
+    /** Shown wherever a persistent sleep problem might surface. Names first-line care. */
+    const val CBTI_SIGNPOST: String =
+        "If sleep problems persist and are affecting your days, the first-line treatment is " +
+            "CBT-I (cognitive behavioural therapy for insomnia). Ask a doctor or clinician about " +
+            "it. Sleep Ledger can support those habits, but it does not treat insomnia."
+}
+
 object Science {
 
     val sleepDebt = ScienceTopic(
@@ -114,9 +137,22 @@ object Science {
         source = "Recency-weighted rolling window. This app's own design choice.",
     )
 
+    val cbti = ScienceTopic(
+        id = "cbti",
+        title = "When sleep problems persist",
+        short = "For ongoing insomnia, CBT-I is the first-line treatment — talk to a clinician.",
+        body = "Trouble sleeping now and then is normal. But when it lasts for weeks and starts " +
+            "to affect your days, the first-line treatment is CBT-I — cognitive behavioural " +
+            "therapy for insomnia. It is a structured, evidence-based programme, usually " +
+            "delivered by a clinician, that helps you rebuild a healthy relationship with sleep. " +
+            "This app is an educational guide, not a treatment; if sleep is a persistent " +
+            "struggle, please talk to a doctor or clinician.",
+        source = "CBT-I is first-line for chronic insomnia (AASM). See CITATIONS.md, group F.",
+    )
+
     val all: List<ScienceTopic> = listOf(
         sleepDebt, energyPotential, sleepNeed, twoProcess, circadian,
-        melatonin, caffeine, recovery, recency,
+        melatonin, caffeine, recovery, recency, cbti,
     )
 
     fun byId(id: String): ScienceTopic? = all.firstOrNull { it.id == id }

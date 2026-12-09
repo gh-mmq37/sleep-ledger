@@ -17,7 +17,8 @@ Kotlin + Jetpack Compose, single module, no third-party deps beyond AndroidX/Com
 
 **v1.0 ships the *old* model** — a "sleep debt" ledger + "Energy Potential." The team has since
 locked a **reframe** from optimization/accounting toward **acceptance and physiology**: *"mirror,
-not scoreboard."* The reframe is **planned, not yet implemented** (Phase 0 is next). Concretely:
+not scoreboard."* **Phase 0 (safety & transparency) has shipped**; the *model* change
+(Phases 1–2) is **planned, not yet implemented**. Concretely:
 
 - **"Sleep debt" → "sleep pressure"** — Process S of the three-process model. **(D-020)**
 - **"Energy %" → "energy index"**, shown as **ranges/bands**, never a score. **(D-021)**

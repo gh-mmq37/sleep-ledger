@@ -7,6 +7,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); this project use
 ## [Unreleased]
 
 ### Added
+- **Safety & transparency (Phase 0).** A non-diagnostic disclaimer + a **CBT-I signpost**,
+  single-sourced in `ScienceContent.kt` (`Safety` object) and shown in Settings → About, on the
+  Learn screen, and as a short line on Today; a new *"When sleep problems persist"* Learn topic;
+  and a **provenance table** in `SCIENCE.md`. No new permissions/deps; no model changes.
+  (D-026, D-032)
 - **CI:** a GitHub Actions workflow (`.github/workflows/ci.yml`) that builds the debug APK,
   runs the 25 JVM unit tests, and verifies the offline posture on the built artifact (no
   `INTERNET`; `allowBackup="false"`). Dependency-light and secret-free, so forks and pull

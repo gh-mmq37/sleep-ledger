@@ -31,6 +31,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sleepledger.app.data.SleepRepository
+import com.sleepledger.app.domain.Safety
 import com.sleepledger.app.domain.SleepMath
 import com.sleepledger.app.domain.formatDuration
 import com.sleepledger.app.domain.parseHHMM
@@ -145,8 +146,12 @@ fun SettingsScreen(repo: SleepRepository) {
                 Text("Sleep Ledger \u2014 an open-source sleep-debt & energy tracker.",
                     style = MaterialTheme.typography.bodyMedium)
                 Text(
-                    "Calculations are a transparent clean-room model based on public sleep science " +
-                        "(sleep-debt accounting; the two-process model of alertness). Not a medical device.",
+                    Safety.DISCLAIMER,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    Safety.CBTI_SIGNPOST,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
