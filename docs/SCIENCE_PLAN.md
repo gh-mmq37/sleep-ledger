@@ -1,7 +1,9 @@
 # Science Plan — Framing, Model, and Implementation
 
-**Status:** Draft for review (decisions **D-020…D-035** locked; TPM constants re-verified vs Ingre et al. 2014 — **D-033**).
-**Supersedes:** the "sleep-debt" framing described in [`SCIENCE.md`](SCIENCE.md).
+**Status:** Shipped (Phase 1+2 merged to `main`); this file is now the **forward-looking plan** for
+Phases 3–5 and H. Decisions **D-020…D-037** locked; TPM constants re-verified vs Ingre et al. 2014
+— **D-033**.
+**Shipped model:** documented in [`SCIENCE.md`](SCIENCE.md), rewritten in Phase 1+2 (**`A = S + C`**).
 **Companion docs:** [`PURPOSE.md`](PURPOSE.md) (**why — problem, philosophy, guardrails; authoritative on framing**), [`SCIENCE.md`](SCIENCE.md) (model detail), [`DECISIONS.md`](DECISIONS.md) (rationale), [`ARCHITECTURE.md`](ARCHITECTURE.md) (values).
 
 > **Premise.** Make Sleep Ledger *accurate to the science* and *honest about its limits*, while
