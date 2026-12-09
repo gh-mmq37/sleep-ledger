@@ -1,6 +1,6 @@
 # Science Plan — Framing, Model, and Implementation
 
-**Status:** Draft for review (decisions **D-020…D-027** locked).
+**Status:** Draft for review (decisions **D-020…D-029** locked).
 **Supersedes:** the "sleep-debt" framing described in [`SCIENCE.md`](SCIENCE.md).
 **Companion docs:** [`PURPOSE.md`](PURPOSE.md) (**why — problem, philosophy, guardrails; authoritative on framing**), [`SCIENCE.md`](SCIENCE.md) (model detail), [`DECISIONS.md`](DECISIONS.md) (rationale), [`ARCHITECTURE.md`](ARCHITECTURE.md) (values).
 
@@ -82,15 +82,11 @@ two-process model (Borbély 1982; reappraisal Borbély et al. 2016) with a **thi
 | **C — Circadian** | body-clock modulation of alertness (24 h sinusoid) | the daily rhythm |
 | **S — Homeostatic** | sleep pressure / homeostatic alertness: **decays while awake, recovers while asleep** | **this *is* "sleep pressure"** — replaces the debt ledger |
 | **W — Sleep inertia** | post-awakening grogginess (exponential decay) | the "slow start" the app can't currently show |
-| *U — Ultradian* (TPMA extension) | 12 h harmonic | produces the **post-lunch dip** |
 
-**Predicted alertness = S + C** (arithmetic sum), with U and W modulating it. Scale **1–21**.
+*(A separate ultradian **U** process from published TPMA is **retired** — see §2.2a.)*
 
-> **Caveat on U (added 2026-12-09).** A validation study (Ingre et al. 2014, *PLoS ONE*
-> 9(10):e108679) found that once C is **adjusted for chronotype**, the 12 h ultradian **U term drops
-> out** — "questioning the validity of a 12 h-ultradian component." Because v2 *adds* chronotype
-> (D-022), **re-evaluate whether U earns its place**; if not, drop it rather than ship a component
-> the evidence no longer requires.
+**Alertness prediction = S + C** (arithmetic sum, as published — W is layered on near waking).
+Scale **1–21**.
 
 ### 2.1 Verified constants (primary source)
 
@@ -103,13 +99,32 @@ Default values shown in parentheses in the paper.
 | **C** (circadian) | `C = M · cos{ (t − p) · 2π/24 }` | M (amplitude) = **2.5**; p = acrophase, decimal h; t = time of day, decimal h |
 | **S** (wake decay) | `S = L + (Sa − L) · e^(−0.0353·t)` | Sa = **14** (at awakening); L (lower asymptote) = **2.4**; t = h since awakening |
 | **S′** (sleep recovery) | `S′ = U_a − (U_a − Sr) · e^(−0.381·t)` | Sr = **7.96** (at retiring); U_a (upper asymptote) = **14.3**; t = h since sleep onset |
-| **U** (ultradian dip) | `U = mesor − Mu · cos{ 2π/12 · [t − (p − pU)] }` | Mu = **0.5**; period **12 h**; phase set **3 h before** C's acrophase (pU = 3); mesor = *(default not captured — re-read print)* |
+| ~~**U**~~ *(retired)* | not implemented as a separate process — the dip is a **12 h harmonic of C** (§2.2a) | *(Åkerstedt's standalone U is dropped, so its mesor is moot)* |
 | **W** (sleep inertia) | `W = WInit · e^(−WDecay·t)` | WInit = **5.7**; WDecay = **0.65692** (τ ≈ **1.52 h**); t = h since awakening |
 | **A** (alertness) | `A = S + C` (excluding W) | scale **1–21**; 1 = extreme sleepiness, **7** = sleepiness threshold (EOG slow eye movements), 14 = high alertness |
 
 > **OCR caveat.** These were machine-extracted from the PDF; symbols (`+`/`−`, subscripts) are
 > reconstructed. **Re-read the printed table before coding** — especially the S wake-decay
-> constant (0.0353), the S-recovery constant (0.381), and the U mesor default.
+> constant (0.0353) and the S-recovery constant (0.381). *U is retired (§2.2a), so its mesor is moot.*
+
+### 2.2a Why U is retired — and how the post-lunch dip survives
+
+The early-afternoon **post-lunch dip** is real and salient, but the evidence attributes it to the
+**12 h harmonic of the circadian clock** — a *bi-circadian* feature of **C** — not to an independent
+ultradian oscillator, and **not** mainly to lunch:
+
+- **Monk (2005)**, the canonical review: the dip is "linked to the **size of the 12-hour harmonic
+  in the circadian system**."
+- A later study: "the post-lunch dip is **not completely explained by meal ingestion**, but rather
+  **reflects the 12-hour harmonic of the circadian clock**" (PLoS ONE, 2015).
+- **Ingre et al. (2014):** a *standalone* U term **drops out** once C is **chronotype-adjusted** —
+  which v2 does (D-022).
+
+So we **retire U as a process** and instead give **C** a **bi-circadian shape** (24 h fundamental
+plus a small **12 h harmonic**). The dip still appears; no second oscillator and no un-sourced mesor
+are introduced. The harmonic's amplitude is **our design parameter** (not a literature constant),
+tagged as such and **validated in Phase 2**: if it adds nothing over a plain chronotype-adjusted C,
+it is dropped too (KISS + D-027). Decision: **D-029**.
 
 ### 2.2 How the debt ledger disappears (elegantly)
 
@@ -242,7 +257,7 @@ C). Honest caveat in UI: population-typical, **not measured** — true chronotyp
 | Phase | Work | Files | Tests |
 |---|---|---|---|
 | **1 · Reframe** | Rename debt→pressure, energy→index, need→range; new copy | `SleepMath`, `EnergyModel`, `ScienceContent`, `HomeScreen` | rename + band logic |
-| **2 · TPMA core** | Implement S (wake decay / sleep recovery), C (24 h), U (12 h dip), W (inertia); carry S across nights; remove debt term | `EnergyModel`, `SleepMath` | C/S/U/W unit tests; dip presence; inertia decay; S carry-over |
+| **2 · TPMA core** | Implement S (wake decay / sleep recovery), C (24 h + 12 h harmonic), W (inertia); carry S across nights; remove debt term | `EnergyModel`, `SleepMath` | C/S/W unit tests; dip presence (via C harmonic); inertia decay; S carry-over |
 | **3 · Honesty UI** | Bands, confidence tags, `NuanceNote` component | `ui/*`, `Format`, `InfoSnippet` | band thresholds; note triggers |
 | **4 · Chronotype** | Setting + phase shift of C | `SettingsScreen`, `EnergyModel`, `SleepRepository` | shift math |
 | **5 · Method** | Gap handling (carry S with unknown flag) | `SleepMath`, `SleepRepository` | edge cases |
@@ -279,6 +294,8 @@ recorded as a numbered decision.
    logged long nights, each labelled for what it is. *(D-021)*
 4. **Chronotype input → 3-way toggle now** (Early / Intermediate / Late), MEQ questionnaire
    later if wanted. *(D-022)*
+5. **Ultradian (U) process → retired.** The post-lunch dip is the **12 h harmonic of C**
+   (bi-circadian), not a separate oscillator; no invented mesor. *(D-029)*
 
 ---
 
@@ -298,7 +315,8 @@ recorded as a numbered decision.
 - Burgess, H. J., & Eastman, C. I. (2005). *The dim light melatonin onset following fixed and free sleep schedules.* J Sleep Res, 14(3), 229–237.
 - Ingre, M., et al. (2014). *Validating and Extending the Three Process Model of Alertness in Airline Operations.* PLoS ONE, 9(10), e108679. *(U caveat, §2)*
 - Recovery-sleep review (2022). *Dynamics of recovery sleep from chronic sleep restriction.* Sleep Advances. *(recovery not 1:1)*
-- Monk, T. H. (2005). *The post-lunch dip in performance.* Clin Sports Med, 24(2), e15–e23. *(12 h harmonic)*
+- Monk, T. H. (2005). *The post-lunch dip in performance.* Clin Sports Med, 24(2), e15–e23. *(dip = 12 h harmonic of the circadian system)*
+- PLoS ONE (2015). *Afternoon nap and bright light exposure improve cognitive flexibility post lunch*, 10(5):e0125359. *(corroborates: dip reflects the 12 h harmonic, not meal)* `[verify author]`
 - Hilditch, C. J., & McHill, A. W. (2019). *Sleep inertia: current insights.* Nat Sci Sleep, 11, 155–165.
 - Kitamura, S., et al. (2016). *Sci Rep.* *(need-estimation concept)*
 

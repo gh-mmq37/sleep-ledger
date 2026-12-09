@@ -284,3 +284,21 @@ publisher pages) and keep a **verification log** (`PURPOSE.md` §6.4). Outcome:
 U (12 h ultradian) component** — it dropped out once chronotype was modelled — so U must be
 re-evaluated before coding (`SCIENCE_PLAN.md` §2). Remaining unknowns are **named, not guessed**;
 no citation was invented.
+
+## D-029: Retire the separate Ultradian (U) process — the dip is the 12 h harmonic of C
+**Context.** The science plan (§2) adopted published TPMA, which includes a standalone 12 h
+ultradian process **U** (the post-lunch dip). Two problems surfaced: (a) its **mesor default was
+never captured** from the primary source, so we would have to invent it; (b) **Ingre et al. (2014)**
+found the standalone U term **drops out** once C is chronotype-adjusted — which v2 *adds* (D-022).
+Follow-up research settled the physiology: the post-lunch dip is **"the 12-hour harmonic of the
+circadian clock"** — a *bi-circadian* property of **C** — **not** an independent oscillator and
+**not** mainly a meal effect (Monk 2005; corroborated 2015).
+**Decision.** **Do not ship U as a separate process.** The model is **A = S + C + W**. The
+mid-afternoon dip is rendered by giving **C** a **bi-circadian shape** (24 h fundamental + a small
+**12 h harmonic**). The harmonic's amplitude is **our design parameter** (tagged "design choice, not
+literature", D-027), and is **validated in Phase 2**: if it adds nothing over a plain
+chronotype-adjusted C, it is dropped too.
+**Consequences.** One fewer process and no invented constant; the salient dip survives with a
+defensible lineage (harmonic of C, per the evidence). `SCIENCE_PLAN.md` §2/§2.1/§2.2a/§9/§11
+updated; the constants table now marks U retired. Closes the "U earns its place?" question raised by
+the D-028 verification pass.

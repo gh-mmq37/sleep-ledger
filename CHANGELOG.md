@@ -15,6 +15,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); this project use
   anti-features, and the evidence base (studies + confidence + caveats). (D-024–D-027)
 
 ### Changed
+- **Retired the separate Ultradian (U) process.** The post-lunch dip is modelled as the 12 h
+  **harmonic of C** (bi-circadian), not a standalone oscillator — removes an invented constant and
+  aligns with chronotype-adjusted C. Model is now A = S + C + W. (D-029)
 - **Reframed the product around acceptance** — a mirror, not a scoreboard. New value 8 +
   guardrails G1–G10 (no scores/streaks/grades/social comparison; ranges not targets). (D-024)
 - **Revised problem statement & north star** to *"curiosity, not control"*; defaults audit so the

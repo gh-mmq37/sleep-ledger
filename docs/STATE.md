@@ -86,6 +86,12 @@ Do **not** silently fix these without reading the linked decision. Listed honest
 
 ## Changelog
 
+### Resolved: Ultradian (U) process retired — 2026-12-09
+- The post-lunch dip is the **12 h harmonic of the circadian clock** (C), not a separate
+  oscillator (Monk 2005; Ingre 2014: standalone U drops out under chronotype-adjusted C).
+- Model is now **A = S + C + W**; the dip is rendered as a **bi-circadian shape in C** — no
+  invented mesor. `SCIENCE_PLAN.md` §2.2a added; table/phase/decisions updated. (D-029)
+
 ### Citation verification pass — 2026-12-09
 - Re-verified every load-bearing citation against primary records (PubMed/PMC/publisher).
 - **Corrected:** Etkin 2016 → 42(6):967–984; Fjell & Walhovd 2024 → 8(3):422–430.
