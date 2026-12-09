@@ -46,10 +46,11 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4.0.4
         with:
-          packages: |
-            platform-tools
-            platforms;android-37.2
-            build-tools;37.0.0
+          # MUST be one space-separated line. android-actions/setup-android splits
+          # this input on single spaces (src/main.ts: `.split(' ')`), so a YAML block
+          # scalar (`|`) collapses all three into one newline-containing argument and
+          # sdkmanager fails with "Failed to find package". Keep it inline/space-separated.
+          packages: 'platform-tools platforms;android-37.2 build-tools;37.0.0'
 
       # Caches ~/.gradle (Gradle distribution, resolved deps, build cache) between runs.
       # Prefer this over setup-java's `cache: gradle` — running both double-caches.
