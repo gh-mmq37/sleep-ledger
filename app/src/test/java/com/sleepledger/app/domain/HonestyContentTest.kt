@@ -18,7 +18,7 @@ class HonestyContentTest {
     )
 
     @Test fun nuanceNotesExistForContestedTerms() {
-        for (key in listOf("energy_index", "peak_time", "sleep_need", "chronotype")) {
+        for (key in listOf("energy_index", "peak_time", "sleep_need", "chronotype", "estimated_readout")) {
             assertNotNull("missing nuance note: $key", Honesty.note(key))
         }
     }

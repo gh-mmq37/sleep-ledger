@@ -116,4 +116,17 @@ class EnergyModelTest {
         assertEquals(listOf("Early", "Intermediate", "Late"), Chronotype.values().map { it.label })
         assertEquals(2.0, Chronotype.LATE.shiftHours - Chronotype.EARLY.shiftHours, 1e-9)
     }
+
+    @Test fun readingAt_flagsEstimatedWithNoHistory() {
+        val r = EnergyModel.readingAt(emptyList(), 0L, zone)
+        assertTrue(r.estimated)
+        assertEquals(EnergyModel.energyBand(r.index), r.band)
+    }
+
+    @Test fun readingAt_notEstimatedJustAfterALoggedWake() {
+        val d = LocalDate.of(2026, 1, 10)
+        val s = overnight(d, 23, 7) // wake 07:00
+        val r = EnergyModel.readingAt(listOf(s), at(d, 9), zone)
+        assertEquals(false, r.estimated)
+    }
 }

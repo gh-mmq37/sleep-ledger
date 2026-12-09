@@ -137,8 +137,9 @@ a DLMO proxy is a standard simplification.
 3. **No sleep inertia.** W is dropped (D-036); the app does not model the post-waking fog.
 4. **No next-sleep modelling.** The curve assumes you stay awake; it does not show the energy you'd
    have after a nap or a full night.
-5. **Gaps are skipped.** Un-logged nights are skipped, not imputed, so S is replayed from whatever
-   was logged. (Imputation is Phase 5.)
+5. **Gaps are carried, not skipped.** An un-logged wake gap longer than **20 h** is treated as
+   implausible: S is held at that cap (not decayed toward the floor) and the reading is flagged
+   **estimated** on Today. Derived only — no state is stored. (D-038)
 6. **Sleep need is a heuristic.** The 75th-percentile-of-30-nights rule is a reasonable proxy, not a
    measurement; the ± 30 min band is a design choice.
 7. **Naps stored but not modelled.** Excluded from need estimation; do not affect S or the curve.

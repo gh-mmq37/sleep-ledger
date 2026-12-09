@@ -47,7 +47,8 @@ fun HomeScreen(repo: SleepRepository) {
 
     val needRange = SleepMath.needRangeMinutes(state.sessions, state.settings, zone)
     val curve = EnergyModel.dayCurve(state.sessions, now, zone, state.settings.chronotype)
-    val energyNow = EnergyModel.indexAt(state.sessions, now, zone, state.settings.chronotype)
+    val energyReading = EnergyModel.readingAt(state.sessions, now, zone, state.settings.chronotype)
+    val energyNow = energyReading.index
     val peak = EnergyModel.peakHour(curve)
     val window = SleepMath.melatoninWindow(state.sessions, zone)
     val recBed = SleepMath.recommendedBedtimeMinutes(needRange.lowMinutes, state.settings)
@@ -115,6 +116,12 @@ fun HomeScreen(repo: SleepRepository) {
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                if (energyReading.estimated) {
+                    Text("Estimated — no recent logged night to anchor this yet.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    NuanceNote("estimated_readout")
+                }
                 ConfidenceTag(Honesty.alertnessConfidence)
                 NuanceNote("energy_index")
                 EnergyChart(curve, nowHour, onScrubHour = { scrubHour = it })

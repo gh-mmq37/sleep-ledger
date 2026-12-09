@@ -276,7 +276,7 @@ D-032's "Phase 0"; not repeated here.)*
 | **1 + 2 · Rename + TPMA core** | Rename debt→**homeostatic alertness**, energy%→index, need→range; implement **S** (wake easing / sleep repair, carried across nights by replay), **C** (24 h cosine, no harmonic — D-037); **no W — D-036**; **delete the debt term**; **merge `SCIENCE_PLAN` → `SCIENCE.md`** | `EnergyModel`, `SleepMath`, `ScienceContent`, `HomeScreen`, `SCIENCE.md` | S/C unit tests; **shape test (no wake peak) — D-036**; C pure-cosine — D-037; S carry-over; **re-baseline the 25 tests** |
 | **3 · Honesty UI** | ✅ **Done.** Bands, confidence tags, `NuanceNote` component; approximate peak window; caffeine spread; circadian copy corrected to the shipped model | `ui/*`, `InfoSnippet`, `ScienceContent`, tests | band thresholds; note triggers |
 | **4 · Chronotype** | ✅ **Done.** `Chronotype` (Early/Intermediate/Late) phase-shifts C ±1 h; persisted in `AppSettings`/`JsonStore`; Settings toggle + `NuanceNote("chronotype")` | `AppSettings`, `JsonStore`, `SettingsScreen`, `EnergyModel` | shift math (3 tests) |
-| **5 · Gap handling** | Impute un-logged nights; carry a derived "estimated / unknown" **display** flag (no stored state) | `SleepMath`, `SleepRepository` | edge cases |
+| **5 · Gap handling** | ✅ **Done.** Un-logged wake gaps capped at `MAX_RELIABLE_WAKE_HOURS` (20 h) so **S is carried** instead of decaying; derives an **`estimated`** display flag (no stored state), shown on Today | `Homeostat`, `EnergyModel`, `ScienceContent`, `HomeScreen` | gap clamp + flag tests (D-038) |
 | **H · Hygiene** *(ongoing)* | Fold provenance; de-duplicate docs; add a doc-map + precedence block to `AGENTS.md` | `*.md` | — |
 
 ---

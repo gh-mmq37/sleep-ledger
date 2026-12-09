@@ -62,5 +62,25 @@ class HomeostatTest {
         val snap = Homeostat.snapshotAt(emptyList(), at(LocalDate.of(2026, 1, 10), 12))
         assertEquals(Homeostat.SR, snap.s, 1e-9)
         assertEquals(null, snap.hoursSinceWake)
+        assertTrue(snap.estimated)
+    }
+
+    @Test fun snapshotAt_shortWakeGapIsNotEstimated() {
+        val d = LocalDate.of(2026, 1, 10)
+        val s = overnight(d, 23, 7) // wake 07:00
+        val snap = Homeostat.snapshotAt(listOf(s), at(d, 20)) // 13 h awake, under the cap
+        assertEquals(false, snap.estimated)
+    }
+
+    @Test fun snapshotAt_unloggedGapClampsAndFlagsEstimated() {
+        val d = LocalDate.of(2026, 1, 10)
+        val g = LocalDate.of(2026, 1, 12)
+        val s = overnight(d, 23, 7) // last logged wake 07:00 on d
+        // ~53 h later: implausible as one wake episode, so an un-logged night is assumed.
+        val snap = Homeostat.snapshotAt(listOf(s), at(g, 12))
+        assertTrue(snap.estimated)
+        assertEquals(53.0, snap.hoursSinceWake!!, 1e-9)
+        // S is carried at the reliable cap, NOT decayed toward L.
+        assertEquals(Homeostat.whileAwake(Homeostat.MAX_RELIABLE_WAKE_HOURS), snap.s, 1e-9)
     }
 }

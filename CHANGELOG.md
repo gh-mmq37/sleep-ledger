@@ -7,6 +7,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); this project use
 ## [Unreleased]
 
 ### Added
+- **Gap handling (Phase 5).** Un-logged nights no longer silently vanish: a wake gap longer than
+  **20 h** is treated as implausible, so the homeostatic level **S is carried at that cap** (not
+  decayed toward the floor) and the reading is flagged **estimated** on Today. Removes the bias that
+  made a forgotten log look like exhaustion. Derived flag only — no stored state. (D-038)
 - **Chronotype (Phase 4).** A coarse 3-way **Early / Intermediate / Late** body-clock setting that
   **phase-shifts the circadian acrophase by ±1 h** (≈2 h between extremes; Mongrain et al. 2004 —
   exact value a design choice). Additive to the stored schema (stays v1). Settings gets a 3-way
