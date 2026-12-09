@@ -7,6 +7,14 @@ Sleep Ledger helps you understand two things about your sleep that most trackers
 today** (a circadian energy forecast). It is built on published sleep science, runs entirely
 on your device, and asks for no permissions at all.
 
+> **⚠ Status — the model is being reframed (planned, not yet shipped).** The v1.0 app implements a
+> *sleep-debt* ledger + *Energy Potential*. We've locked a reframe toward **acceptance and
+> physiology** — *"mirror, not scoreboard"* (no scores, streaks, or grades; **ranges, not
+> targets**). Watch for **debt → sleep pressure** and **Energy % → energy index**, and a
+> three-process (TPMA) model. The plan lives in [`docs/SCIENCE_PLAN.md`](docs/SCIENCE_PLAN.md) and
+> [`docs/PURPOSE.md`](docs/PURPOSE.md); decisions **D-020–D-030 are locked**. The description below
+> still reflects **v1.0**.
+
 > **Clean-room & honest by design.** Sleep Ledger reimplements *public, documented* sleep
 > science — sleep-debt accounting and the two-process model of alertness (Borbely). It is
 > **not** a clone of any commercial app: no proprietary algorithms, no copied text, no

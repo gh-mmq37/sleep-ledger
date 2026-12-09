@@ -1,13 +1,36 @@
 # Orientation for AI Agents & New Maintainers
 
 You are (probably) an AI agent picking up this project with no memory of how it was built.
-This file is your map. Read it, then [`STATE.md`](STATE.md), then
-[`ARCHITECTURE.md`](ARCHITECTURE.md). That's enough to start making changes safely.
+This file is your map.
+
+**Read in this order:** this file → [`STATE.md`](STATE.md) ("where we are now" + the next task) →
+[`ARCHITECTURE.md`](ARCHITECTURE.md) (layers & values) → then the **plan**:
+[`SCIENCE_PLAN.md`](SCIENCE_PLAN.md), [`PURPOSE.md`](PURPOSE.md), [`DECISIONS.md`](DECISIONS.md),
+[`CITATIONS.md`](CITATIONS.md). That's enough to start making changes safely.
 
 ## What this project is
 
 **Sleep Ledger** — an offline, zero-permission Android sleep-debt + circadian-energy tracker.
 Kotlin + Jetpack Compose, single module, no third-party deps beyond AndroidX/Compose.
+
+## ⚠ Status: the product is mid-reframe (read before touching the model)
+
+**v1.0 ships the *old* model** — a "sleep debt" ledger + "Energy Potential." The team has since
+locked a **reframe** from optimization/accounting toward **acceptance and physiology**: *"mirror,
+not scoreboard."* The reframe is **planned, not yet implemented** (Phase 0 is next). Concretely:
+
+- **"Sleep debt" → "sleep pressure"** — Process S of the three-process model. **(D-020)**
+- **"Energy %" → "energy index"**, shown as **ranges/bands**, never a score. **(D-021)**
+- Model = **TPMA** alertness `S + C` (+ a 12 h harmonic folded into C) `+ W`; the separate
+  ultradian **U** process is **retired**. **(D-029)**
+- **No scores, streaks, grades, or social comparison; ranges not targets.** **(D-024–D-027)**
+- Provenance discipline: every claim = claim → source → confidence. **(D-027, D-030)**
+
+So while the code still implements debt-vs-need, **do not extend or "improve" the debt framing** —
+treat the plan docs as the spec. Sources of truth: [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md),
+[`PURPOSE.md`](PURPOSE.md), [`CITATIONS.md`](CITATIONS.md).
+
+> **Decisions D-020–D-030 are LOCKED.** Do not reopen them without an explicit instruction.
 
 ## The 60-second mental model
 
@@ -70,7 +93,10 @@ build-tools `37.0.0`, Gradle 9.9.3, then `./gradlew :app:assembleDebug`. Run the
 
 | I want to... | Look at |
 |---|---|
-| Change how debt is computed | `domain/SleepMath.kt` + `docs/SCIENCE.md` |
+| Change how "debt" is computed (→ *pressure*, D-020) | `domain/SleepMath.kt` + `docs/SCIENCE.md` |
+| Understand the **planned** model (TPMA: S/C/W) | `docs/SCIENCE_PLAN.md` |
+| Understand the philosophy / product guardrails | `docs/PURPOSE.md` |
+| Check a source or its confidence | `docs/CITATIONS.md` |
 | Change the energy curve | `domain/EnergyModel.kt` + `docs/SCIENCE.md` |
 | Add a screen | `ui/AppRoot.kt` (nav) + a new `ui/XxxScreen.kt` |
 | Change persistence | `data/JsonStore.kt` + `data/SleepRepository.kt` |
