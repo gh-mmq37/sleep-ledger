@@ -13,34 +13,37 @@ This file is your map.
 **Sleep Ledger** — an offline, zero-permission Android sleep-debt + circadian-energy tracker.
 Kotlin + Jetpack Compose, single module, no third-party deps beyond AndroidX/Compose.
 
-## ⚠ Status: the product is mid-reframe (read before touching the model)
+## ✅ Status: the reframe is SHIPPED (the model in code matches the plan)
 
-**v1.0 ships the *old* model** — a "sleep debt" ledger + "Energy Potential." The team has since
-locked a **reframe** from optimization/accounting toward **acceptance and physiology**: *"mirror,
-not scoreboard."* **Phase 0 (safety & transparency) has shipped**; the *model* change
-(Phases 1–2) is **planned, not yet implemented**. Concretely:
+**The code implements the reframe.** Phases **0, 0.5b, 1+2, 3, 4, 5** have shipped (PRs #1–#7):
+the **TPMA core** (`A = S + C`), the **honesty UI**, the **chronotype** phase-shift, and
+**gap handling**. What ships now:
 
 - **"Sleep debt" → "homeostatic alertness"** — Process S of the three-process model; *not*
   "sleep pressure", which *rises* during wake. **(D-020, D-036)**
-- **"Energy %" → "energy index"**, shown as **ranges/bands**, never a score. **(D-021)**
-- Model = **TPMA** alertness **`S + C`** (plain 24 h cosine — D-037). Processes **W** (sleep
-  inertia) and **U** (ultradian) are **not** modelled. **(D-029, D-036)**
+- **"Energy %" → "energy index"**, shown as **bands** (Lower / Steady / Higher), never a score.
+  **(D-021, D-034)**
+- Model = **TPMA** alertness **`A = S + C`** — S recomputed from history (D-035), C a plain
+  24 h cosine (D-037). Processes **W** (sleep inertia) and **U** (ultradian) are **not** modelled
+  (D-036, D-037). The **chronotype** setting phase-shifts C by ±1 h (D-022).
+- **Un-logged nights are handled**, not skipped: a wake gap is carried and the reading is flagged
+  *estimated* (D-038). Naps are stored but not modelled.
 - **No scores, streaks, grades, or social comparison; ranges not targets.** **(D-024–D-027)**
-- Provenance discipline: every claim = claim → source → confidence. **(D-027, D-030)**
+- Provenance discipline: every claim = claim → source → confidence; the ledger is
+  [`CITATIONS.md`](CITATIONS.md). **(D-027, D-030)**
 
-So while the code still implements debt-vs-need, **do not extend or "improve" the debt framing** —
-treat the plan docs as the spec. Sources of truth: [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md),
-[`PURPOSE.md`](PURPOSE.md), [`CITATIONS.md`](CITATIONS.md).
+Do **not** reintroduce the debt/score framing. Model changes must follow
+[`SCIENCE_PLAN.md`](SCIENCE_PLAN.md), update [`SCIENCE.md`](SCIENCE.md), and be recorded in
+[`DECISIONS.md`](DECISIONS.md).
 
-> **Decisions D-020–D-031 are LOCKED.** Do not reopen them without an explicit instruction.
+> **Decisions D-020–D-038 are LOCKED.** Do not reopen them without an explicit instruction.
 
 ## The 60-second mental model
 
 - **`data/`** = state + persistence. `SleepRepository` is the single source of truth.
-- **`domain/`** = pure math. `SleepMath` (need/debt/bedtime/melatonin), `EnergyModel`
-  (the 0-100 curve). No Android imports. This is where the "science" lives. *(The reframe adds a
-  TPMA model (S/C/W), a chronotype input, and renames debt→pressure / energy→index — see
-  [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md).)*
+- **`domain/`** = pure math. `SleepMath` (need range, bedtime, melatonin), `Homeostat` (Process S),
+  `EnergyModel` (the `A = S + C` curve, index + bands), `ScienceContent` (user-facing copy). No
+  Android imports. This is where the "science" lives.
 - **`ui/`** = Compose screens. They read `repo.state` and call `domain/` functions.
 - Data flows one way: `ui -> data -> (json file)`, and `ui -> domain` for computation.
 
@@ -91,8 +94,10 @@ build-tools `37.0.0`, Gradle 9.9.3, then `./gradlew :app:assembleDebug`. Run the
   date"), not started. See `SleepMath.dailyTotalsMinutes`.
 - **Cross-midnight times.** Bedtimes after midnight need modular arithmetic
   (`buildSessionOnDate`, `typicalBedtimeMinutes` circular mean).
-- **The energy curve's "hours awake".** `dayCurve` infers wake time from `now - hoursAwake`;
-  hours before wake should get *small* awake values. Guarded by a test; don't regress it.
+- **Process S is recomputed, not stored.** `EnergyModel.dayCurve` recomputes S per hour from
+  logged history via `Homeostat.snapshotAt` (D-035), with a documented neutral fallback when there
+  is no history. Its shape is guarded by a test (alertness rises into the afternoon, no wake peak) —
+  don't regress it.
 - **compileSdk vs compileSdkMinor.** AGP 9 splits them; they must move together with Compose.
 - **`local.properties`, keystores, APKs** are git-ignored. Don't commit them.
 - **`allowBackup`.** Keep it `false`. Re-enabling it silently uploads data and breaks a value.
@@ -101,8 +106,9 @@ build-tools `37.0.0`, Gradle 9.9.3, then `./gradlew :app:assembleDebug`. Run the
 
 | I want to... | Look at |
 |---|---|
-| Change how "debt" is computed (→ *pressure*, D-020) | `domain/SleepMath.kt` + `docs/SCIENCE.md` |
-| Understand the **planned** model (TPMA: S/C/W) | `docs/SCIENCE_PLAN.md` |
+| Change how **homeostatic alertness** (S) is computed | `domain/Homeostat.kt` + `docs/SCIENCE.md` |
+| Change **sleep need / bedtime / melatonin** | `domain/SleepMath.kt` + `docs/SCIENCE.md` |
+| Understand the **shipped** model (TPMA: S, C) | `docs/SCIENCE.md` |
 | Understand the philosophy / product guardrails | `docs/PURPOSE.md` |
 | Check a source or its confidence | `docs/CITATIONS.md` |
 | Change the energy curve | `domain/EnergyModel.kt` + `docs/SCIENCE.md` |
@@ -113,6 +119,32 @@ build-tools `37.0.0`, Gradle 9.9.3, then `./gradlew :app:assembleDebug`. Run the
 | Cut a signed release | `docs/RELEASE.md` |
 | Understand why something is the way it is | `docs/DECISIONS.md` |
 | See what's planned (and what's forbidden) | `docs/ROADMAP.md` |
+
+## Documentation map & precedence
+
+Each doc has **one job**. When two disagree, the higher-precedence one wins and the lower is a
+bug — fix it. Precedence, highest first:
+
+1. **`DECISIONS.md`** — the *why*; locked once numbered. Authoritative for **intent**.
+2. **`SCIENCE.md`** — the model **as shipped in code**. Authoritative for **formulas/constants**.
+3. **`STATE.md`** — current status + next task. Authoritative for **"where we are."**
+4. **`SCIENCE_PLAN.md`** — **forward-looking only** (phases that have *not* shipped).
+5. **`CITATIONS.md`** — the single **provenance ledger** (claim → source → confidence).
+6. **`PURPOSE.md`** — philosophy, guardrails (G1–G10), anti-features.
+7. **`ARCHITECTURE.md`** — layers, data flow, values.
+8. **`README.md`** / **`CHANGELOG.md`** / **`ROADMAP.md`** — outward-facing summaries.
+
+| Doc | Authoritative for | Do NOT use it for |
+|---|---|---|
+| `DECISIONS.md` | intent, locked decisions | current status |
+| `SCIENCE.md` | shipped formulas & constants | future plans |
+| `SCIENCE_PLAN.md` | unshipped phases only | what the code does today |
+| `STATE.md` | status, next task, changelog | the model |
+| `CITATIONS.md` | sources + confidence | code layout |
+| `PURPOSE.md` | philosophy, guardrails | formulas |
+
+**De-duplication rule:** each fact lives in **one** place (per the table) and is **linked**, not
+restated. Found the same fact twice? Keep the higher-precedence copy and link from the other.
 
 ## Honesty contract
 

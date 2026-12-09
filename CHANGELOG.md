@@ -6,6 +6,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); this project use
 
 ## [Unreleased]
 
+### Changed
+- **Docs hygiene (Phase H).** `AGENTS.md` was materially stale (it still claimed the model was
+  "planned, not yet implemented" and locked "D-020–D-031"); it now reflects the shipped model and
+  carries a **documentation map + precedence block** (which doc wins on conflict). Refreshed
+  `README.md` (test count **36 → 47**; status through Phase 5), `ROADMAP.md`, and the `SCIENCE.md`
+  banner. Provenance stays single-sourced in `CITATIONS.md`.
+
 ### Added
 - **Gap handling (Phase 5).** Un-logged nights no longer silently vanish: a wake gap longer than
   **20 h** is treated as implausible, so the homeostatic level **S is carried at that cap** (not

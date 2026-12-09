@@ -5,11 +5,11 @@ grouped by theme and marked with a rough effort/impact sense.
 
 Legend: **[S]** small, **[M]** medium, **[L]** large.
 
-> **⚠ Re-baselined to the reframe (D-020–D-037).** The **TPMA core shipped** in Phase 1+2
-> (`A = S + C` — [`SCIENCE.md`](SCIENCE.md)). Anything that implies a **score, streak, grade, or
-> target** is **out of scope** (guardrails G1–G10, [`PURPOSE.md`](PURPOSE.md) §4). Remaining model
-> phases: **chronotype** (Phase 4, D-022), **gap handling** (Phase 5), and the **honesty UI**
-> (Phase 3) — plan in [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md).
+> **⚠ Re-baselined to the reframe (D-020–D-038).** The TPMA model is **shipped** (`A = S + C` —
+> [`SCIENCE.md`](SCIENCE.md)), along with the **honesty UI** (Phase 3), **chronotype** (Phase 4),
+> and **gap handling** (Phase 5). Anything that implies a **score, streak, grade, or target** is
+> **out of scope** (guardrails G1–G10, [`PURPOSE.md`](PURPOSE.md) §4). Only the ongoing **docs
+> hygiene** pass remains — plan in [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md).
 
 ---
 
@@ -43,8 +43,9 @@ Legend: **[S]** small, **[M]** medium, **[L]** large.
   This is where the **three-process (TPMA)** model gets genuinely interesting.
 - **[M] Social jetlag.** Quantify weekday-vs-weekend bedtime drift (a real, published metric,
   Roenneberg/Wittmann) and show it as a **pattern/range — not a score** (guardrail G8).
-- **[M] Chronotype personalization.** Shift the circadian template by the user's chronotype, so
-  larks and owls get different curves. **Now scheduled — Phase 4, D-022** (addresses SCIENCE.md caveat #1).
+- **[M] Chronotype personalization (finer-grained).** A **3-way** chronotype shipped (Phase 4,
+  D-022; addresses SCIENCE.md caveat #1). Future: a *measured* chronotype (DLMO/MEQ) instead of the
+  coarse 3-step nudge.
 - **[M] Widgets.** Home-screen widget for "energy now" and **homeostatic alertness**.
 - **[L] Sleep staging.** Deliberately out of scope so far (needs sensors + validated models);
   only revisit with a clear, honest method.
@@ -83,6 +84,12 @@ Rule of thumb: *if a new user can't understand the app in two minutes, something
 
 ## Recently completed
 
+- [x] **Gap handling** (Phase 5): an un-logged wake gap is capped and the reading flagged
+      *estimated* — no silent skew toward only-logged nights (D-038).
+- [x] **Chronotype** (Phase 4): a coarse 3-way Early / Intermediate / Late setting that
+      phase-shifts C by ±1 h (D-022).
+- [x] **Honesty UI** (Phase 3): confidence tags, the `NuanceNote` component, an approximate peak
+      window, and the caffeine spread (D-021).
 - [x] **TPMA core** (Phase 1+2): `A = S + C` — homeostatic alertness replaces the debt ledger;
       energy index shown as bands; Process W and the 12 h harmonic dropped (D-020, D-034, D-036, D-037).
 - [x] CI: GitHub Actions builds the debug APK + runs the domain unit tests on push/PR, and
