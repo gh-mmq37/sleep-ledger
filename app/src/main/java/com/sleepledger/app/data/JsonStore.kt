@@ -2,6 +2,7 @@ package com.sleepledger.app.data
 
 import android.content.Context
 import org.json.JSONArray
+import com.sleepledger.app.domain.Chronotype
 import org.json.JSONObject
 import java.io.File
 
@@ -41,6 +42,9 @@ class JsonStore(context: Context) {
                 if (it.has("sleepNeedOverrideMinutes")) it.getInt("sleepNeedOverrideMinutes") else null
             },
             targetWakeMinutes = so?.optInt("targetWakeMinutes", 7 * 60) ?: 7 * 60,
+            chronotype = so?.optString("chronotype", "")
+                ?.let { name -> Chronotype.values().firstOrNull { it.name.equals(name, ignoreCase = true) } }
+                ?: Chronotype.INTERMEDIATE,
         )
         return AppState(sessions = sessions.sortedBy { it.startMillis }, settings = settings)
     }
@@ -61,6 +65,7 @@ class JsonStore(context: Context) {
         root.put("settings", JSONObject().apply {
             state.settings.sleepNeedOverrideMinutes?.let { put("sleepNeedOverrideMinutes", it) }
             put("targetWakeMinutes", state.settings.targetWakeMinutes)
+            put("chronotype", state.settings.chronotype.name.lowercase())
         })
         return root
     }

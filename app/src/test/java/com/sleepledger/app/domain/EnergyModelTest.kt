@@ -96,4 +96,24 @@ class EnergyModelTest {
         assertEquals("Higher", EnergyModel.energyBand(67))
         assertEquals("Higher", EnergyModel.energyBand(100))
     }
+
+    @Test fun chronotypeShiftsAcrophaseByOneHour() {
+        assertEquals(EnergyModel.C_ACROPHASE - 1.0, EnergyModel.acrophaseFor(Chronotype.EARLY), 1e-9)
+        assertEquals(EnergyModel.C_ACROPHASE, EnergyModel.acrophaseFor(Chronotype.INTERMEDIATE), 1e-9)
+        assertEquals(EnergyModel.C_ACROPHASE + 1.0, EnergyModel.acrophaseFor(Chronotype.LATE), 1e-9)
+    }
+
+    @Test fun chronotypeMovesTheCircadianPeakInStep() {
+        fun peakOf(acrophase: Double): Int =
+            (0..23).maxByOrNull { EnergyModel.circadian(it.toDouble(), acrophase) }!!
+        val inter = peakOf(EnergyModel.acrophaseFor(Chronotype.INTERMEDIATE))
+        assertEquals(inter - 1, peakOf(EnergyModel.acrophaseFor(Chronotype.EARLY)))
+        assertEquals(inter + 1, peakOf(EnergyModel.acrophaseFor(Chronotype.LATE)))
+    }
+
+    @Test fun chronotypeIsThreeWayWithTwoHourSpread() {
+        assertEquals(3, Chronotype.values().size)
+        assertEquals(listOf("Early", "Intermediate", "Late"), Chronotype.values().map { it.label })
+        assertEquals(2.0, Chronotype.LATE.shiftHours - Chronotype.EARLY.shiftHours, 1e-9)
+    }
 }

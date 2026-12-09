@@ -46,8 +46,8 @@ fun HomeScreen(repo: SleepRepository) {
     val nowHour = zdt.toLocalTime().let { it.hour + it.minute / 60.0 }
 
     val needRange = SleepMath.needRangeMinutes(state.sessions, state.settings, zone)
-    val curve = EnergyModel.dayCurve(state.sessions, now, zone)
-    val energyNow = EnergyModel.indexAt(state.sessions, now, zone)
+    val curve = EnergyModel.dayCurve(state.sessions, now, zone, state.settings.chronotype)
+    val energyNow = EnergyModel.indexAt(state.sessions, now, zone, state.settings.chronotype)
     val peak = EnergyModel.peakHour(curve)
     val window = SleepMath.melatoninWindow(state.sessions, zone)
     val recBed = SleepMath.recommendedBedtimeMinutes(needRange.lowMinutes, state.settings)

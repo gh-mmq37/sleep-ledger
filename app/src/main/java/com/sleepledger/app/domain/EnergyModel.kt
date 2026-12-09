@@ -37,13 +37,16 @@ object EnergyModel {
     const val INDEX_MIN_A = 1.0
     const val INDEX_SPAN = 20.0
 
+    /** Circadian acrophase for a [Chronotype]: the default [C_ACROPHASE] shifted by its offset. */
+    fun acrophaseFor(chronotype: Chronotype): Double = C_ACROPHASE + chronotype.shiftHours
+
     /** Circadian alertness C at [hourFraction] (0..24, may be fractional). One peak per day. */
-    fun circadian(hourFraction: Double): Double =
-        C_AMP * cos((hourFraction - C_ACROPHASE) * 2 * PI / 24.0)
+    fun circadian(hourFraction: Double, acrophase: Double = C_ACROPHASE): Double =
+        C_AMP * cos((hourFraction - acrophase) * 2 * PI / 24.0)
 
     /** Alertness A = S + C. */
-    fun alertness(s: Double, hourFraction: Double): Double =
-        s + circadian(hourFraction)
+    fun alertness(s: Double, hourFraction: Double, acrophase: Double = C_ACROPHASE): Double =
+        s + circadian(hourFraction, acrophase)
 
     /** Map an alertness value to the 0..100 energy index. */
     fun index(a: Double): Int =
@@ -57,26 +60,54 @@ object EnergyModel {
     }
 
     /** The energy index right now, given logged [sessions]. */
-    fun indexAt(sessions: List<SleepSession>, nowMillis: Long, zone: ZoneId): Int {
+    fun indexAt(
+        sessions: List<SleepSession>,
+        nowMillis: Long,
+        zone: ZoneId,
+        chronotype: Chronotype = Chronotype.INTERMEDIATE,
+    ): Int {
         val lt = Instant.ofEpochMilli(nowMillis).atZone(zone).toLocalTime()
-        return indexForHour(sessions, nowMillis, lt.hour + lt.minute / 60.0)
+        return indexForHour(sessions, nowMillis, lt.hour + lt.minute / 60.0, acrophaseFor(chronotype))
     }
 
-    private fun indexForHour(sessions: List<SleepSession>, millis: Long, hourFraction: Double): Int {
+    private fun indexForHour(
+        sessions: List<SleepSession>,
+        millis: Long,
+        hourFraction: Double,
+        acrophase: Double,
+    ): Int {
         val snap = Homeostat.snapshotAt(sessions, millis)
-        return index(alertness(snap.s, hourFraction))
+        return index(alertness(snap.s, hourFraction, acrophase))
     }
 
     /**
      * The 24-point energy-index curve for the local day containing [nowMillis] — a *pattern*
      * (used for peak/scrubbing), not a score. Each hour recomputes S from history.
      */
-    fun dayCurve(sessions: List<SleepSession>, nowMillis: Long, zone: ZoneId): IntArray {
+    fun dayCurve(
+        sessions: List<SleepSession>,
+        nowMillis: Long,
+        zone: ZoneId,
+        chronotype: Chronotype = Chronotype.INTERMEDIATE,
+    ): IntArray {
         val midnight = Instant.ofEpochMilli(nowMillis).atZone(zone).toLocalDate()
             .atStartOfDay(zone).toInstant().toEpochMilli()
-        return IntArray(24) { h -> indexForHour(sessions, midnight + h * 3_600_000L, h.toDouble()) }
+        val acrophase = acrophaseFor(chronotype)
+        return IntArray(24) { h -> indexForHour(sessions, midnight + h * 3_600_000L, h.toDouble(), acrophase) }
     }
 
     fun peakHour(curve: IntArray, from: Int = 6, to: Int = 21): Int =
         (from..to).maxByOrNull { curve[it] } ?: 10
+}
+
+/**
+ * A coarse, three-way **chronotype** (D-022) that phase-shifts the circadian acrophase, C, by a
+ * population-typical offset. Early and Late sit ~2 h apart (Mongrain et al. 2004, *J Biol Rhythms*
+ * 19(3):248-257; the exact magnitude is our design choice within that range). It is a *nudge*, not
+ * a measurement — a true chronotype needs DLMO or the MEQ, so the UI carries that caveat.
+ */
+enum class Chronotype(val label: String, val shiftHours: Double) {
+    EARLY("Early", -1.0),
+    INTERMEDIATE("Intermediate", 0.0),
+    LATE("Late", 1.0),
 }
