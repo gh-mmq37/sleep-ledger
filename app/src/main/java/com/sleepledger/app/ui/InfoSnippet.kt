@@ -21,6 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.sleepledger.app.domain.Confidence
+import com.sleepledger.app.domain.Honesty
 import com.sleepledger.app.domain.Science
 
 /**
@@ -57,6 +59,61 @@ fun WhySnippet(topicId: String, modifier: Modifier = Modifier) {
             ) {
                 Text(
                     topic.short,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                )
+            }
+        }
+    }
+}
+
+/**
+ * A small, non-judgemental confidence tag for an output (SCIENCE_PLAN §5). Neutral wording only;
+ * it grades our use of the evidence, never the user.
+ */
+@Composable
+fun ConfidenceTag(confidence: Confidence, modifier: Modifier = Modifier) {
+    Text(
+        "Confidence: ${confidence.label}",
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = modifier.semantics { contentDescription = "Confidence ${confidence.label}" },
+    )
+}
+
+/**
+ * A tappable definition **and** limitation for a contested term (SCIENCE_PLAN §4). Extends the
+ * `WhySnippet` pattern so contested words stay honest wherever they surface.
+ */
+@Composable
+fun NuanceNote(key: String, modifier: Modifier = Modifier) {
+    val note = Honesty.note(key) ?: return
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    Column(modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier
+                .clickable { expanded = !expanded }
+                .semantics { contentDescription = "What we mean by ${note.term}" }
+                .padding(vertical = 2.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("\u24D8", style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary)
+            Text(
+                if (expanded) "  Hide" else "  What we mean by \"${note.term}\"",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+        AnimatedVisibility(visible = expanded) {
+            Surface(
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                shape = RoundedCornerShape(10.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+            ) {
+                Text(
+                    note.body,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),

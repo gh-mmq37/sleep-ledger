@@ -49,6 +49,9 @@ class SafetyContentTest {
             for (t in Science.all) {
                 add(t.title); add(t.short); add(t.body); add(t.source)
             }
+            for (n in Honesty.notes) {
+                add(n.term); add(n.body)
+            }
         }
         for (text in texts) {
             val lower = text.lowercase()
