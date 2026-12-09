@@ -162,3 +162,52 @@ only ever checked by hand.
 later. CI only ever builds *debug* (+ tests) — a release build would be unsigned here anyway
 (D-018), so no signing secret is needed and forks/PRs run the same job. Closes the "no CI" gap
 previously recorded in STATE.md / ROADMAP.md.
+
+## D-020: Reframe from "sleep debt" to sleep pressure (adopt the three-process model)
+**Context.** v1 modelled a recency-weighted 14-night **sleep-debt ledger** and justified the
+energy curve with the **two-process model**. Review (see [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md))
+found three problems: (a) the two-process model describes sleep *regulation*, not *alertness*
+prediction; (b) "sleep debt" is **"poorly defined"** in the literature (Van Dongen et al. 2003)
+and is effectively a duplicate of homeostatic pressure; (c) debt framing invites guilt/anxiety
+and feeds **orthosomnia** (Baron et al. 2017).
+**Decision.** Drop "debt" as the organizing metaphor and implement the **three-process model of
+alertness** (Åkerstedt & Folkard) properly in `domain/`. Process **S** (homeostatic) carries
+cumulative sleep pressure across nights as a **state variable**; there is **no separate owed-
+hours ledger**. Re-label "sleep debt" → **"sleep pressure"** and "energy %" → **"energy index."**
+The word "debt" may appear only behind an explicit `NuanceNote` (Learn/Science screens).
+Constants come from the primary literature — Åkerstedt, Folkard & Portin (2004), Aviat Space
+Environ Med 75(3 Suppl):A75–A83.
+**Consequences.** A more defensible, mental-health-safe model; the homeo/debt double-count is
+resolved. `SCIENCE.md`, `ScienceContent.kt`, and the domain unit tests must be updated together
+and re-baselined in one release. "Research over assumption" (D-017) moves from *partial* to
+*aligned*.
+
+## D-021: Honest uncertainty — ranges, bands, and confidence tags
+**Context.** A stated value is honest uncertainty, yet v1 showed debt to the minute, energy to
+the integer, and a single "peak at 10:00." The literature is explicitly ranges (need 7–9 h;
+caffeine half-life 1.5–9.5 h). This was the clearest value/implementation gap.
+**Decision.** Present uncertain quantities as **bands, not points**: sleep need as a **range**
+(population anchor 7–9 h *and* a personalised band from logged long nights, each labelled);
+sleep pressure as **low / moderate / high + trend** on a **relative index (0–100)**, not hours;
+caffeine with its real spread. Add a visible **confidence** concept (high = timing,
+medium = pressure, low = personal need). Every ambiguous term gets a tappable `NuanceNote`.
+**Consequences.** Bands replace false precision; the "Honest uncertainty" value (ARCHITECTURE)
+moves from *weak* to *aligned*. Thresholds are unit-tested.
+
+## D-022: Chronotype as a user setting that phase-shifts Process C
+**Context.** The circadian template was fixed for everyone, so peaks/dips could be wrong by
+*hours* for genuine larks/owls (SCIENCE.md caveat #1).
+**Decision.** Add an **Early / Intermediate / Late** setting that **phase-shifts the Process C
+acrophase** (and, transitively, the U dip, which is tied 3 h off C). UI states plainly that this
+is **population-typical, not measured** — real chronotype needs DLMO or the MEQ.
+**Consequences.** Directly addresses the chronotype gap with minimal UX friction. A future MEQ
+questionnaire could replace the coarse toggle without changing the model interface.
+
+## D-023: Sleep inertia (Process W) shown contextually
+**Context.** TPMA includes a wake-up process **W (sleep inertia)** — a transient post-awakening
+alertness dip (default WInit 5.7, WDecay 0.65692 ⇒ τ ≈ 1.5 h). v1 had no way to represent it.
+**Decision.** Add Process W to the model, but surface it **contextually** — near/after waking,
+where it actually matters — rather than as a permanent headline. Caveat in UI: without sleep-
+stage sensing the inertia magnitude is a rough estimate.
+**Consequences.** The model gains a real third process; the UI stays simple (per the
+progressive-disclosure principle, D-015).

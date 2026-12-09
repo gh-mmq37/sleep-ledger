@@ -1,0 +1,270 @@
+# Science Plan — Framing, Model, and Implementation
+
+**Status:** Draft for review (decisions D-020…D-023 locked).
+**Supersedes:** the "sleep-debt" framing described in [`SCIENCE.md`](SCIENCE.md).
+**Companion docs:** [`SCIENCE.md`](SCIENCE.md) (model detail), [`DECISIONS.md`](DECISIONS.md) (rationale), [`ARCHITECTURE.md`](ARCHITECTURE.md) (values).
+
+> **Premise.** Make Sleep Ledger *accurate to the science* and *honest about its limits*, while
+> keeping the **end-user experience** simple. KISS applies to the **interface**, not the
+> **science**: implement the best-supported model fully in `domain/`, then present it plainly.
+
+**Guardrails honoured:** no new shipped deps · `domain/` stays pure (no Android imports) ·
+zero-permission / offline / `allowBackup=false` intact · `SCIENCE.md` + `ScienceContent.kt` +
+tests updated together · every decision logged.
+
+---
+
+## 0. Purpose
+
+The app used to compute a **sleep-debt ledger** and justify it with the **two-process model**.
+This plan replaces both with the **three-process model of alertness (TPMA)** and reframes the
+whole app around **energy**, not obligation.
+
+---
+
+## 1. Why the old framing was wrong
+
+| The app said | The literature says | Source |
+|---|---|---|
+| Sleep "need" is a knowable personal target you meet or miss | Need is **individual, flexible, dynamic, and not directly measurable** | Fjell & Walhovd 2024 (*Nat Hum Behav* 8:1476–1488); SONA theory 2025 (*J Sleep Res*) |
+| "Sleep debt" is a ledger of owed hours you repay | The construct is **"poorly defined"**; "basal sleep need" lacks strong empirical basis | Van Dongen et al. 2003 (*Sleep & Biol Rhythms*) |
+| The two-process model predicts alertness | Two-process models **sleep *regulation***; alertness needs the **three-process model** | Åkerstedt & Folkard (TPMA) |
+
+None of these are citation *errors* — the app cited real papers. The error was **borrowing the
+wrong model's authority** for what it computed (a sleep-*regulation* model used to justify an
+*alertness* output), and dressing a heuristic ("your need is 8 h") up as a measurement.
+
+**The reframe: accounting → physiology.** Two — now three — **real** physiological processes
+drive alertness, and the app shows how they move through the day. It stops presenting a
+heuristic as a bill.
+
+**North star:** *"See your sleep pressure and your body clock — and how they shape your energy."*
+
+---
+
+## 2. The model we adopt: the Three-Process Model of Alertness (TPMA)
+
+We implement TPMA **properly** in `domain/`, and surface it simply. TPMA extends the
+two-process model (Borbély 1982; reappraisal Borbély et al. 2016) with a **third process**.
+
+| Process | Meaning | Role in the app |
+|---|---|---|
+| **C — Circadian** | body-clock modulation of alertness (24 h sinusoid) | the daily rhythm |
+| **S — Homeostatic** | sleep pressure / homeostatic alertness: **decays while awake, recovers while asleep** | **this *is* "sleep pressure"** — replaces the debt ledger |
+| **W — Sleep inertia** | post-awakening grogginess (exponential decay) | the "slow start" the app can't currently show |
+| *U — Ultradian* (TPMA extension) | 12 h harmonic | produces the **post-lunch dip** |
+
+**Predicted alertness = S + C** (arithmetic sum), with U and W modulating it. Scale **1–21**.
+
+### 2.1 Verified constants (primary source)
+
+Extracted from **Åkerstedt T, Folkard S, Portin C. (2004). Predictions from the three-process
+model of alertness.** *Aviation, Space, and Environmental Medicine*, 75(3, Suppl.), A75–A83.
+Default values shown in parentheses in the paper.
+
+| Component | Equation (as published) | Defaults |
+|---|---|---|
+| **C** (circadian) | `C = M · cos{ (t − p) · 2π/24 }` | M (amplitude) = **2.5**; p = acrophase, decimal h; t = time of day, decimal h |
+| **S** (wake decay) | `S = L + (Sa − L) · e^(−0.0353·t)` | Sa = **14** (at awakening); L (lower asymptote) = **2.4**; t = h since awakening |
+| **S′** (sleep recovery) | `S′ = U_a − (U_a − Sr) · e^(−0.381·t)` | Sr = **7.96** (at retiring); U_a (upper asymptote) = **14.3**; t = h since sleep onset |
+| **U** (ultradian dip) | `U = mesor − Mu · cos{ 2π/12 · [t − (p − pU)] }` | Mu = **0.5**; period **12 h**; phase set **3 h before** C's acrophase (pU = 3); mesor = *(default not captured — re-read print)* |
+| **W** (sleep inertia) | `W = WInit · e^(−WDecay·t)` | WInit = **5.7**; WDecay = **0.65692** (τ ≈ **1.52 h**); t = h since awakening |
+| **A** (alertness) | `A = S + C` (excluding W) | scale **1–21**; 1 = extreme sleepiness, **7** = sleepiness threshold (EOG slow eye movements), 14 = high alertness |
+
+> **OCR caveat.** These were machine-extracted from the PDF; symbols (`+`/`−`, subscripts) are
+> reconstructed. **Re-read the printed table before coding** — especially the S wake-decay
+> constant (0.0353), the S-recovery constant (0.381), and the U mesor default.
+
+### 2.2 How the debt ledger disappears (elegantly)
+
+Process **S is a state variable that carries across nights.** If a night is short, S does not
+fully recover, so the next day starts with lower S (more sleepiness). **Cumulative sleep
+pressure is then an emergent property of the model itself** — not a separate 14-night formula.
+This is the honest, model-native replacement for "debt," and it removes the homeo/debt
+double-count flagged in the critique (debt *was* a duplicate of S).
+
+### 2.3 Display mapping
+
+TPMA outputs a 1–21 alertness score. Present the app's **0–100 "energy index"** as a linear
+map of that score, clamped, and **labelled "relative index — a simplified TPMA estimate,"** not
+absolute alertness:
+
+```
+energy% = clamp( (A − 1) / (21 − 1) · 100 , 0, 100 )
+```
+
+The app keeps its **own transparent coefficients only where TPMA leaves them unspecified**
+(e.g. the chain mapping S/C/U/W to a display curve). Every such choice is named and documented
+as *"our design,"* never attributed to the literature.
+
+---
+
+## 3. Concept map (old → new)
+
+| Old label | New label | Unit / form | Grounding |
+|---|---|---|---|
+| Sleep need (point) | **Personal need range** + population anchor | band (≈7–9 h) | NSF/AASM (Hirshkowitz 2015; Watson 2015) |
+| Sleep debt | **Sleep pressure** | low / moderate / high + trend | Borbély Process S |
+| Energy % | **Energy index** | 0–100 relative curve | TPMA Process C |
+| Peak time (point) | **Chronotype-shifted window** | range, user-adjustable | chronotype literature (§6) |
+| "Repay debt" | **"Ease pressure / protect tonight"** | guidance, not arithmetic | recovery asymmetry (Sleep Advances 2022) |
+
+The math is largely reused; **labels, units, and framing** change from accounting to physiology.
+
+---
+
+## 4. Removing the debt metaphor — and the nuance policy
+
+**Decision: remove "debt" as the organizing metaphor** from the model, the model code, the
+primary UI, and the README/Science copy. (See **D-020**.)
+
+Rationale:
+- **Accuracy:** the construct is poorly defined (Van Dongen 2003); recovery is not 1:1
+  (Sleep Advances 2022).
+- **Mental health:** debt framing invites guilt/anxiety and feeds **orthosomnia** —
+  preoccupation with a "perfect" sleep number (Baron et al. 2017, *JCSM* 13(2):351–354).
+  Pressure language is deliberately neutral and non-judgmental.
+
+**Where it may still appear** (Learn / Science screens only), always behind a **clarification
+callout**. Introduce a reusable **`NuanceNote`** component that extends the existing
+`InfoSnippet` / `WhySnippet` pattern, so any contested term carries a consistent, tappable
+definition + limitation. Template:
+
+> **"Sleep debt" — what people mean, and what we mean.**
+> "Sleep debt" isn't a literal amount you owe. What's real is **homeostatic sleep pressure** — a
+> rising drive to sleep that builds while you're awake and eases as you rest. It's *relative*,
+> not a bill, and one good night doesn't "pay it back" in full. We show it as pressure, not
+> debt, on purpose.
+
+**Terms that must trigger a `NuanceNote`:** "sleep debt," "sleep need," "energy index," "peak
+time," "chronotype." One short definition + limitation each.
+
+---
+
+## 5. Honest uncertainty (weakest value → the spine)
+
+Bands everywhere the science is a range:
+
+- **Need** → a **range**, never a point target.
+- **Caffeine** → surface the real spread: "~5–6 h mean, but **1.5–9.5 h** depending on the
+  person" (Drake 2013 recommends a **≥6 h** lead — conservative; the app's 8 h is a choice).
+- **Energy index** → an integer is fine **only** when labelled "*relative index*," not
+  "alertness level."
+- **Confidence tags** (visible): **high** (timing), **medium** (pressure), **low** (personal need).
+
+---
+
+## 6. Chronotype (fixes the "peak can be hours wrong" gap)
+
+An **Early / Intermediate / Late** setting that **phase-shifts the Process C acrophase** by a
+typical offset (~±1–2 h, verify magnitude) and, consequently, U's phase (which is tied 3 h off
+C). Honest caveat in UI: population-typical, **not measured** — true chronotype needs DLMO
+(canonical marker paper: **Burgess & Eastman 2005**, *J Sleep Res*) or the MEQ. (See **D-022**.)
+
+---
+
+## 7. Reference hygiene
+
+- Replace the vague "Burgess et al. 2019" entry with **Burgess & Eastman 2005**.
+- Pin the "circadian alertness literature (to verify)" entry to **Åkerstedt & Folkard**.
+- Add **page numbers**; tag every app-invented constant (display coefficients) explicitly as
+  **"design choice, not literature."**
+- Add a **provenance table** to `SCIENCE.md`: claim → source → verified? → confidence.
+
+---
+
+## 8. Data & gap handling
+
+- **Un-logged nights:** don't silently vanish. Carry Process S with a flagged
+  "estimated / unknown" state rather than skipping (removes the current bias toward only-logged
+  nights).
+- **Recovery asymmetry:** TPMA's exponential recovery already encodes non-1:1 recovery; keep the
+  0.381 recovery constant, don't invent a separate repayment cap.
+- **Import** still *replaces* (no merge) — unchanged, out of scope here.
+
+---
+
+## 9. Implementation phases
+
+| Phase | Work | Files | Tests |
+|---|---|---|---|
+| **1 · Reframe** | Rename debt→pressure, energy→index, need→range; new copy | `SleepMath`, `EnergyModel`, `ScienceContent`, `HomeScreen` | rename + band logic |
+| **2 · TPMA core** | Implement S (wake decay / sleep recovery), C (24 h), U (12 h dip), W (inertia); carry S across nights; remove debt term | `EnergyModel`, `SleepMath` | C/S/U/W unit tests; dip presence; inertia decay; S carry-over |
+| **3 · Honesty UI** | Bands, confidence tags, `NuanceNote` component | `ui/*`, `Format`, `InfoSnippet` | band thresholds; note triggers |
+| **4 · Chronotype** | Setting + phase shift of C | `SettingsScreen`, `EnergyModel`, `SleepRepository` | shift math |
+| **5 · Method** | Gap handling (carry S with unknown flag) | `SleepMath`, `SleepRepository` | edge cases |
+| **6 · Hygiene** | Refs, provenance table, tag invented constants | `SCIENCE.md`, `ScienceContent` | — |
+
+**Order note:** Phase 2 (TPMA core) changes the numbers, so Phase 1's rename and Phase 2 should
+land together in one release that re-baselines the tests and updates `SCIENCE.md` in lockstep.
+
+---
+
+## 10. Values scorecard
+
+| Value | Before | After |
+|---|---|---|
+| Research over assumption | Partial (right papers, wrong model) | ✅ correct model (TPMA), honest lineage |
+| Explainability | Strong | ✅ stronger (physiology, not bookkeeping) |
+| **Honest uncertainty** | **Weak** | ✅ bands + confidence |
+| Mental-health safety | Unaddressed | ✅ pressure framing + nuance notes |
+| KISS (end user) | ✅ | ✅ preserved — complexity lives in `domain/` |
+
+---
+
+## 11. Locked decisions (see DECISIONS.md)
+
+The four open questions from review were decided in favour of the recommended option; each is
+recorded as a numbered decision.
+
+1. **Pressure display unit → relative index (0–100 + band), not hours.** Honest (a bounded
+   relative state, not false-precise owed hours). *(D-021)*
+2. **Sleep inertia visibility → contextual.** Shown near/after waking (where the model's W
+   term actually matters), not as a permanent headline. *(D-023)*
+3. **Need range source → both.** Population band (7–9 h) **and** a personalised band from
+   logged long nights, each labelled for what it is. *(D-021)*
+4. **Chronotype input → 3-way toggle now** (Early / Intermediate / Late), MEQ questionnaire
+   later if wanted. *(D-022)*
+
+---
+
+## 12. References
+
+**Verified this session** (deep-linked or primary-extracted):
+- Borbély, A. A. (1982). *A two process model of sleep regulation.* Human Neurobiology, 1(3), 195–204.
+- Borbély, A. A., Daan, S., Wirz-Justice, A., & Deboer, T. (2016). *The two-process model of sleep regulation: a reappraisal.* J Sleep Res, 25(2), 131–143.
+- **Åkerstedt, T., Folkard, S., & Portin, C. (2004).** *Predictions from the three-process model of alertness.* Aviat Space Environ Med, 75(3 Suppl), A75–A83. *(constants extracted)*
+- Drake, C., et al. (2013). *Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed.* J Clin Sleep Med, 9(11), 1195–1200.
+- Hirshkowitz, M., et al. (2015). *NSF sleep time duration recommendations.* Sleep Health, 1(1), 40–43.
+- Watson, N. F., et al. (2015). *Recommended Amount of Sleep for a Healthy Adult* (AASM/SRS). Sleep, 38(6), 843–844.
+- Van Dongen, H. P. A., et al. (2003). *Sleep debt: Theoretical and empirical issues.* Sleep and Biological Rhythms, 1, 5–13.
+- Fjell, A. M., & Walhovd, K. B. (2024). *Individual sleep need is flexible and dynamically related to neurocognitive function.* Nat Hum Behav, 8, 1476–1488.
+- SONA theory (2025). *Sleep Opportunity, Need and Ability.* J Sleep Res. *(need "cannot currently be directly measured")*
+- Burgess, H. J., & Eastman, C. I. (2005). *The dim light melatonin onset as a marker for circadian phase position.* Chronobiol Int / J Sleep Res.
+- Recovery-sleep review (2022). *Dynamics of recovery sleep from chronic sleep restriction.* Sleep Advances. *(recovery not 1:1)*
+- Monk, T. H. (2005). *The post-lunch dip in performance.* Clin Sports Med, 24(2), e15–e23. *(12 h harmonic)*
+- Hilditch, C. J., & McHill, A. W. (2019). *Sleep inertia: current insights.* Nat Sci Sleep, 11, 155–165.
+- Kitamura, S., et al. (2016). *Sci Rep.* *(need-estimation concept)*
+
+**To verify before coding:** Åkerstedt & Folkard (1990 / 1995) exact TPMA formulations;
+chronotype phase-offset magnitude; Baron et al. (2017) orthosomnia page range; exact page
+ranges throughout; the OCR caveat in §2.1.
+
+---
+
+## Appendix A — TPMA equations, verbatim extract
+
+From Åkerstedt, Folkard & Portin (2004), "The parameters of the model are as follow (default
+values within parentheses)":
+
+- `S = [Sa − L·e^(−0.0353t) + L]` — Sa = value of S (14) at awakening; L = lower asymptote
+  (2.4); t = time since awakening.
+- `S′ = U_a − (U_a − Sr)·e^(−0.381t)` — Sr = value of S at retiring (7.96); U_a = upper
+  asymptote (14.3); t = time since falling asleep.
+- `C = M·cos((t − p) · 2π/24)` — M = amplitude (2.5); p = acrophase (decimal hours);
+  t = time of day (decimal hours). **S + C = the alertness prediction (excluding W).**
+- `U = mesor − Mu·cos{ 2π/period · [t − (p − pU)] }` — period = 12 h; Mu = 0.5; phase set 3 h
+  before the acrophase of C.
+- `W = WInit·e^(−WDecay·t)` — WInit = 5.7; WDecay = 0.65692; t = time since awakening.
+- Scale: 1 = extreme sleepiness, 7 = sleepiness threshold (EOG slow eye movements),
+  14 = high alertness.
