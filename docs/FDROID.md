@@ -1,7 +1,8 @@
 # F-Droid Submission
 
 Goal: publish Sleep Ledger on [F-Droid](https://f-droid.org). This is a checklist and a map of
-requirements, based on F-Droid's Inclusion Policy. **Nothing here is started yet.**
+requirements, based on F-Droid's Inclusion Policy. **Release signing is wired (D-018); the
+remaining items below are not started.**
 
 ## Why this app is a good fit
 
@@ -12,9 +13,9 @@ requirements, based on F-Droid's Inclusion Policy. **Nothing here is started yet
 
 ## Hard requirements (must be true at submission)
 
-- [ ] **Signed release builds.** F-Droid requires the app to be buildable as a signed release.
-      Currently there is **no `signingConfigs` block** — this is the first blocker.
-      See [`BUILD.md`](BUILD.md#release-signing).
+- [x] **Signed release builds.** F-Droid requires the app to be buildable as a signed release.
+      **Done:** `signingConfigs` is wired via a git-ignored `keystore.properties` (D-018), and a
+      signed `app-release.apk` has been produced. See [`RELEASE.md`](RELEASE.md).
 - [ ] **Reproducible-ish build.** Document exact toolchain versions (already in
       [`BUILD.md`](BUILD.md)). F-Droid runs its own build; versions must be pinned and
       available.
@@ -26,8 +27,8 @@ requirements, based on F-Droid's Inclusion Policy. **Nothing here is started yet
       512x512 is used for the store listing).
 - [ ] **A `LICENSE`** in the repo root (present: MIT).
 - [ ] **No Google Play Services / Firebase / proprietary SDKs** (none present).
-- [ ] **`allowBackup` / data extraction rules** reviewed — currently `allowBackup="true"`.
-      Decide whether that's intended (it is fine, just be deliberate).
+- [x] **`allowBackup` / data extraction rules** reviewed — set to `allowBackup="false"` and the
+      backup-rules XML removed; data leaves the device only via explicit export. (D-014)
 
 ## Metadata to prepare
 
@@ -49,8 +50,9 @@ requirements, based on F-Droid's Inclusion Policy. **Nothing here is started yet
 
 ## Suggested order
 
-1. Wire up **release signing** and produce a signed APK.
-2. Publish a **GitHub Release** (tag `v1.0`) with the signed APK + source.
+1. ~~Wire up release signing and produce a signed APK.~~ **Done** — signed `app-release.apk`
+   built (D-018).
+2. Publish a **GitHub Release** for tag `v1.0` *(tag already pushed)* with the signed APK + source.
 3. Add **Fastlane metadata** + screenshots.
 4. File the **fdroiddata MR** (or RFP).
 

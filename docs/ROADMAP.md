@@ -9,10 +9,7 @@ Legend: **[S]** small, **[M]** medium, **[L]** large.
 
 ## Engineering health (do these first)
 
-- **[S] CI.** GitHub Actions: build debug + run tests on push. (Keep it dependency-light.)
-- **[S] Release signing.** Wire `signingConfigs` + keystore so `assembleRelease` produces a
-  shippable APK. See [`BUILD.md`](BUILD.md).
-- **[S] Screenshots** in `docs/screenshots/` for the README.
+- **[S] Screenshots** in `docs/screenshots/` for the README. *(Directory exists; still empty.)*
 
 ## Near-term features (fit the current architecture)
 
@@ -80,6 +77,10 @@ Rule of thumb: *if a new user can't understand the app in two minutes, something
 
 ## Recently completed
 
+- [x] CI: GitHub Actions builds the debug APK + runs the domain unit tests on push/PR, and
+      asserts the offline posture (no `INTERNET`, `allowBackup="false"`) on the built APK. (D-019)
+- [x] Release signing wired via a git-ignored `keystore.properties`; a missing file leaves the
+      build **unsigned** rather than using the debug key. (D-018)
 - [x] Unit tests for `domain/` (JVM, JUnit 4) — `SleepMath`, `EnergyModel`,
       `SessionFactory`. (D-016)
 - [x] Formalised progressive disclosure / minimalism as a design principle. (D-015)

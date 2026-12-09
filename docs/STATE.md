@@ -1,7 +1,7 @@
 # Project State
 
-**Last updated:** 2026-12-08
-**Version:** 1.0 (versionCode 1) — **signed release built & verified** (2026-12-08); git tag pending.
+**Last updated:** 2026-12-09
+**Version:** 1.0 (versionCode 1) — **signed release built & verified** (2026-12-08); tagged `v1.0` and pushed to `origin`.
 
 This is the "where are we right now" file. Update it whenever you finish a meaningful chunk
 of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
@@ -24,7 +24,7 @@ of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
 | **Debug build** | **Verified working** — assembles clean; user-installed earlier |
 | **Unit tests** | **Passing** — 25 JVM tests (SleepMath 14, EnergyModel 6, SessionFactory 5) |
 | **Release build (signed)** | **Built & verified** — `app-release.apk` (1.4 MB), v2-signed (D-018); cert SHA-256 `85da1fc6…a069e0` |
-| **CI** | **None** |
+| **CI** | **GitHub Actions** — debug APK + 25 JVM tests + offline-posture check on push/PR (D-019) |
 | F-Droid | Not started — see [`FDROID.md`](FDROID.md) |
 | GitHub repo | **Live** — `github.com/gh-mmq37/sleep-ledger` |
 
@@ -39,7 +39,7 @@ This table records how reality measures up and what remains.
 | Progressive disclosure / minimalism | **Good, now explicit** | Principle recorded (D-015); watch for feature creep. |
 | Explainability | **Strong** | Formulas + in-app text exist; keep them in sync. |
 | Data transportability | **Good** | JSON export/import works. Gaps: import **replaces** (no merge); **no CSV**; only schema v1 exercised. |
-| KISS / timelessness | **Good** | Tests now guard the model. No CI yet. |
+| KISS / timelessness | **Good** | Tests guard the model, and CI runs them on every push/PR (D-019). |
 | Zero shipped third-party deps | **Strong** | JUnit is test-only and does not ship. |
 | Research over assumption | **Partial (honest)** | Canonical References added (D-017) but **not live-verified** from the sandbox; UX was built from training data, not fresh research (documented in D-015). |
 
@@ -56,7 +56,9 @@ Do **not** silently fix these without reading the linked decision. Listed honest
   option is future work.
 - **[to improve] No CSV export.** JSON only today; CSV is a roadmap item.
 - **[to improve] UI is untested.** Only `domain/` has unit tests, not Compose screens.
-- **[to improve] No CI.** Tests exist but nothing runs them automatically on push.
+- **[done] CI added** (2026-12-09). GitHub Actions builds the debug APK, runs the 25 JVM tests,
+  and asserts the offline posture (no `INTERNET`, `allowBackup="false"`) on the built artifact.
+  Dependency-light and secret-free. (D-019)
 - **[to improve] Two build warnings.** `JsonStore.kt:18` unused `runCatching` result;
   `SettingsScreen.kt:90` deprecated Material 3 `Slider(value:…)` overload — migrate to the
   `SliderState` variant. Non-blocking; surfaced by `:app:assembleRelease`.
@@ -77,6 +79,14 @@ Do **not** silently fix these without reading the linked decision. Listed honest
 ---
 
 ## Changelog
+
+### CI & docs sync — 2026-12-09
+- **CI added:** `.github/workflows/ci.yml` — on push to `main` and on pull requests, GitHub
+  Actions builds the debug APK, runs the 25 JVM unit tests, and verifies the offline posture
+  on the built artifact (fails if `INTERNET` appears or `allowBackup` is not `false`).
+  No signing secret required. (D-019)
+- **Docs synced to reality:** STATE (tag pushed, not pending; CI now present) and FDROID
+  (signing wired; `allowBackup=false`) and ROADMAP (CI + release signing moved to completed).
 
 ### 1.0 (signed release built) — 2026-12-08
 - **Signed release built & verified:** `:app:clean :app:testDebugUnitTest :app:assembleRelease`
