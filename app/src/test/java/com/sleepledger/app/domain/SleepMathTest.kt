@@ -5,6 +5,7 @@ import com.sleepledger.app.data.SleepSession
 import java.time.LocalDate
 import java.time.ZoneId
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -69,31 +70,26 @@ class SleepMathTest {
         assertEquals(450, SleepMath.effectiveNeedMinutes(emptyList(), settings, zone))
     }
 
-    // ---- sleep debt ------------------------------------------------------
+    // ---- need range ------------------------------------------------------
 
-    @Test fun debt_isZeroWithNoHistory() {
-        assertEquals(0, SleepMath.sleepDebtMinutes(emptyList(), 480, LocalDate.of(2026, 1, 10), zone))
+    @Test fun needRange_isBandAroundEstimate() {
+        val sessions = (1..7).map { overnight(LocalDate.of(2026, 1, it), 23, 7, id = it.toLong()) }
+        val r = SleepMath.needRangeMinutes(sessions, AppSettings(), zone)
+        assertEquals(480 - SleepMath.NEED_BAND_HALF_WIDTH_MIN, r.lowMinutes)
+        assertEquals(480 + SleepMath.NEED_BAND_HALF_WIDTH_MIN, r.highMinutes)
+        assertFalse(r.manual)
     }
 
-    @Test fun debt_countsShortNight() {
-        val today = LocalDate.of(2026, 1, 10)
-        val short = overnight(today, 1, 7) // 6h vs 8h need -> 120 min today (weight 1.0)
-        assertEquals(120, SleepMath.sleepDebtMinutes(listOf(short), 480, today, zone))
-    }
+    @Test fun needRange_clampsToLimitsAndFlagsManual() {
+        // 12h nights -> personal estimate clamps to the 10h ceiling; band must not exceed it.
+        val sessions = (1..7).map { overnight(LocalDate.of(2026, 1, it), 19, 7, id = it.toLong()) }
+        val r = SleepMath.needRangeMinutes(sessions, AppSettings(), zone)
+        assertEquals(SleepMath.MAX_NEED_MIN, r.highMinutes)
 
-    @Test fun debt_floorsAtZeroOnSurplus() {
-        val today = LocalDate.of(2026, 1, 10)
-        val long = overnight(today, 21, 7) // 10h vs 8h need -> surplus, floored at 0
-        assertEquals(0, SleepMath.sleepDebtMinutes(listOf(long), 480, today, zone))
-    }
-
-    @Test fun debt_isRecencyWeighted() {
-        val today = LocalDate.of(2026, 1, 10)
-        // 6h tonight (weight 1.0 -> 120) and 6h ten nights ago (0.9^10 -> ~42). Total ~162.
-        val recent = overnight(today, 1, 7, id = 1)
-        val old = overnight(today.minusDays(10), 1, 7, id = 2)
-        val debt = SleepMath.sleepDebtMinutes(listOf(recent, old), 480, today, zone)
-        assertEquals(162.0, debt.toDouble(), 2.0)
+        val manual = SleepMath.needRangeMinutes(emptyList(), AppSettings(sleepNeedOverrideMinutes = 450), zone)
+        assertTrue(manual.manual)
+        assertEquals(450 - SleepMath.NEED_BAND_HALF_WIDTH_MIN, manual.lowMinutes)
+        assertEquals(450 + SleepMath.NEED_BAND_HALF_WIDTH_MIN, manual.highMinutes)
     }
 
     // ---- circadian helpers ----------------------------------------------
@@ -117,17 +113,5 @@ class SleepMathTest {
         val bed = SleepMath.recommendedBedtimeMinutes(480, settings)
         assertEquals(23 * 60, bed)                       // 07:00 - 8h = 23:00
         assertEquals(15 * 60, SleepMath.caffeineCutoffMinutes(bed)) // 8h before 23:00
-    }
-
-    // ---- labels ----------------------------------------------------------
-
-    @Test fun debtLabel_thresholds() {
-        assertEquals("Rested", SleepMath.debtLabel(0))
-        assertEquals("Rested", SleepMath.debtLabel(60))
-        assertEquals("Low", SleepMath.debtLabel(61))
-        assertEquals("Low", SleepMath.debtLabel(300))
-        assertEquals("Moderate", SleepMath.debtLabel(301))
-        assertEquals("Moderate", SleepMath.debtLabel(480))
-        assertEquals("High", SleepMath.debtLabel(481))
     }
 }

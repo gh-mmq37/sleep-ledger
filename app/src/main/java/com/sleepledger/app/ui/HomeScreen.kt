@@ -44,17 +44,13 @@ fun HomeScreen(repo: SleepRepository) {
     val today = zdt.toLocalDate()
     val nowHour = zdt.toLocalTime().let { it.hour + it.minute / 60.0 }
 
-    val need = SleepMath.effectiveNeedMinutes(state.sessions, state.settings, zone)
-    val manual = SleepMath.isNeedManual(state.settings)
-    val debtMin = SleepMath.sleepDebtMinutes(state.sessions, need, today, zone)
-    val debtHours = debtMin / 60.0
-    val hoursAwake = SleepMath.hoursAwake(state.sessions, now)
-    val curve = EnergyModel.dayCurve(hoursAwake, nowHour, debtHours)
-    val energyNow = EnergyModel.energy(nowHour, hoursAwake, debtHours)
+    val needRange = SleepMath.needRangeMinutes(state.sessions, state.settings, zone)
+    val curve = EnergyModel.dayCurve(state.sessions, now, zone)
+    val energyNow = EnergyModel.indexAt(state.sessions, now, zone)
     val peak = EnergyModel.peakHour(curve)
     val dip = EnergyModel.dipHour(curve)
     val window = SleepMath.melatoninWindow(state.sessions, zone)
-    val recBed = SleepMath.recommendedBedtimeMinutes(need, state.settings)
+    val recBed = SleepMath.recommendedBedtimeMinutes(needRange.lowMinutes, state.settings)
     val caffeine = SleepMath.caffeineCutoffMinutes(recBed)
     val last = SleepMath.lastMainSleep(state.sessions)
 
@@ -75,31 +71,33 @@ fun HomeScreen(repo: SleepRepository) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
 
-        // ---- Sleep debt ----
+        // ---- Sleep need (a range, not a target) ----
         ElevatedCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Sleep debt", style = MaterialTheme.typography.labelLarge,
+                Text("Sleep need", style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(
-                    formatDuration(debtMin),
+                    "${formatDuration(needRange.lowMinutes)}\u2013${formatDuration(needRange.highMinutes)}",
                     style = MaterialTheme.typography.displayMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
-                Text("${SleepMath.debtLabel(debtMin)} \u2022 an estimate, not a target",
-                    style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    "typical adults 7\u20139 h \u2022 ${if (needRange.manual) "set by you" else "estimated from your history"}",
+                    style = MaterialTheme.typography.bodyMedium,
+                )
                 Spacer(Modifier.height(2.dp))
-                Text("Sleep need: ${formatDuration(need)} (${if (manual) "manual" else "estimated"})",
+                Text("A range, not a target \u2014 an estimate to guide, not a mark to hit.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-                WhySnippet("sleep_debt")
+                WhySnippet("sleep_need")
             }
         }
 
-        // ---- Energy potential ----
+        // ---- Energy index ----
         ElevatedCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Energy potential $displayWhen", style = MaterialTheme.typography.labelLarge,
+                Text("Energy index $displayWhen", style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(
                     EnergyModel.energyBand(displayEnergy),
@@ -125,7 +123,7 @@ fun HomeScreen(repo: SleepRepository) {
                 Text("Melatonin window ${formatClock(window.first)}\u2013${formatClock(window.last)}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-                WhySnippet("energy_potential")
+                WhySnippet("energy_index")
             }
         }
 
@@ -158,7 +156,7 @@ fun HomeScreen(repo: SleepRepository) {
                     val wakeTod = Instant.ofEpochMilli(last.endMillis).atZone(zone).toLocalTime().let { it.hour * 60 + it.minute }
                     Text("${formatClock(bedTod)} \u2192 ${formatClock(wakeTod)}",
                         style = MaterialTheme.typography.bodyLarge)
-                    Text("Slept ${formatDuration(last.durationMinutes)} \u2022 need ${formatDuration(need)}",
+                    Text("Slept ${formatDuration(last.durationMinutes)} \u2022 need ${formatDuration(needRange.lowMinutes)}\u2013${formatDuration(needRange.highMinutes)}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                     WhySnippet("sleep_need")

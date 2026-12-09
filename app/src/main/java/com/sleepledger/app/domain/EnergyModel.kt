@@ -1,55 +1,85 @@
 package com.sleepledger.app.domain
 
+import com.sleepledger.app.data.SleepSession
+import java.time.Instant
+import java.time.ZoneId
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.exp
 import kotlin.math.roundToInt
 
 /**
- * Approximate "Energy Potential" (0..100) using a simplified two-process model:
- *   - Process S: homeostatic sleep pressure that grows with time awake.
- *   - Process C: ~24h circadian alertness with an early-morning trough,
- *     a post-lunch dip and a late-afternoon peak.
- *   - A sleep-debt penalty that lowers overall energy and damps the peaks.
+ * The three-process model of alertness (TPMA): **A = S + C + W** (SCIENCE_PLAN §2; D-021).
  *
- * The circadian template is a fixed qualitative curve (published alertness
- * patterns), not a proprietary learned model. Constants are illustrative.
+ *  - S — homeostatic sleep pressure / alertness level ([SleepPressure]); recomputed from history.
+ *  - C — circadian alertness: a 24 h cosine plus a 12 h harmonic, so the mid-afternoon dip is a
+ *        property of C (D-029; the standalone U process is retired).
+ *  - W — sleep inertia near waking: WInit·e^(-WDecay·t).
+ *
+ * The alertness sum is mapped to a 0..100 **energy index** and shown only as a coarse band
+ * (D-034). Constants are Åkerstedt/Ingre values (D-033) except where tagged [design].
  */
 object EnergyModel {
 
-    // Relative alertness by hour of day (index 0..23), range 0..1.
-    private val CIRCADIAN = doubleArrayOf(
-        0.30, 0.22, 0.15, 0.10, 0.12, 0.20, 0.35, 0.55,
-        0.75, 0.88, 0.95, 0.90, 0.78, 0.62, 0.58, 0.66,
-        0.78, 0.85, 0.82, 0.72, 0.60, 0.50, 0.42, 0.35,
-    )
+    // Circadian: C = C_AMP·cos((t - p)·2π/24) + C12_AMP·cos((t - p)·2π/12)
+    const val C_AMP = 2.5          // 24 h amplitude            [verified]
+    const val C_ACROPHASE = 16.8   // default acrophase, hours  [verified]
+    const val C12_AMP = 0.7        // 12 h harmonic amplitude   [design]
 
-    fun energy(hourFraction: Double, hoursAwake: Double, debtHours: Double): Int {
-        val h = ((hourFraction % 24.0) + 24.0) % 24.0
-        val i = h.toInt() % 24
-        val j = (i + 1) % 24
-        val t = h - i
-        val c = CIRCADIAN[i] * (1 - t) + CIRCADIAN[j] * t
-        val base = 30.0 + 70.0 * c
-        val homeostatic = 25.0 * (hoursAwake / 16.0).coerceIn(0.0, 1.0)
-        val debtPenalty = 30.0 * (debtHours / 10.0).coerceIn(0.0, 1.0)
-        return (base - homeostatic - debtPenalty).coerceIn(0.0, 100.0).roundToInt()
+    // Sleep inertia: W = W_INIT·e^(-W_DECAY·t)
+    const val W_INIT = 5.7         // [verified]
+    const val W_DECAY = 0.65692    // [verified]
+
+    // Index transform: clamp((A - INDEX_MIN_A) / INDEX_SPAN · 100, 0, 100)  [design]
+    const val INDEX_MIN_A = 1.0
+    const val INDEX_SPAN = 20.0
+
+    /** Circadian alertness C at [hourFraction] (0..24, may be fractional). */
+    fun circadian(hourFraction: Double): Double {
+        val c24 = C_AMP * cos((hourFraction - C_ACROPHASE) * 2 * PI / 24.0)
+        val c12 = C12_AMP * cos((hourFraction - C_ACROPHASE) * 2 * PI / 12.0)
+        return c24 + c12
     }
 
-    /** The 0..23 hourly curve for today, treating the day's wake time as fixed. */
-    fun dayCurve(hoursAwakeNow: Double, nowHourFraction: Double, debtHours: Double): IntArray {
-        // Approximate wake time-of-day = now - hoursAwake (mod 24).
-        val wakeTod = ((nowHourFraction - hoursAwakeNow) % 24.0 + 24.0) % 24.0
-        return IntArray(24) { hour ->
-            // Hours before today's wake happen while asleep: no homeostatic build-up,
-            // so the early morning shows only the circadian shape (Process C).
-            val awake = if (hour.toDouble() < wakeTod) 0.0 else hour.toDouble() - wakeTod
-            energy(hour.toDouble(), awake, debtHours)
-        }
-    }
+    /** Sleep inertia W after [hoursSinceWake] hours awake (>= 0). */
+    fun inertia(hoursSinceWake: Double): Double =
+        W_INIT * exp(-W_DECAY * hoursSinceWake.coerceAtLeast(0.0))
 
-    /** Coarse, non-graded band for the 0..100 index. Neutral words only (guardrails G2/G3). */
+    /** Alertness A = S + C + W. Pass w = 0 while asleep (inertia only applies after waking). */
+    fun alertness(s: Double, hourFraction: Double, w: Double): Double =
+        s + circadian(hourFraction) + w
+
+    /** Map an alertness value to the 0..100 energy index. */
+    fun index(a: Double): Int =
+        (((a - INDEX_MIN_A) / INDEX_SPAN) * 100.0).coerceIn(0.0, 100.0).roundToInt()
+
+    /** Coarse, non-graded band for the index. Neutral words only (G2/G3). */
     fun energyBand(index: Int): String = when {
         index <= 33 -> "Lower"
         index <= 66 -> "Steady"
         else -> "Higher"
+    }
+
+    /** The energy index right now, given logged [sessions]. */
+    fun indexAt(sessions: List<SleepSession>, nowMillis: Long, zone: ZoneId): Int {
+        val lt = Instant.ofEpochMilli(nowMillis).atZone(zone).toLocalTime()
+        return indexForHour(sessions, nowMillis, lt.hour + lt.minute / 60.0)
+    }
+
+    private fun indexForHour(sessions: List<SleepSession>, millis: Long, hourFraction: Double): Int {
+        val snap = SleepPressure.snapshotAt(sessions, millis)
+        val w = snap.hoursSinceWake?.let { inertia(it) } ?: 0.0
+        return index(alertness(snap.s, hourFraction, w))
+    }
+
+    /**
+     * The 24-point energy-index curve for the local day containing [nowMillis] — a *pattern*
+     * (used for peak/dip and scrubbing), not a score. Each hour recomputes S from history.
+     */
+    fun dayCurve(sessions: List<SleepSession>, nowMillis: Long, zone: ZoneId): IntArray {
+        val midnight = Instant.ofEpochMilli(nowMillis).atZone(zone).toLocalDate()
+            .atStartOfDay(zone).toInstant().toEpochMilli()
+        return IntArray(24) { h -> indexForHour(sessions, midnight + h * 3_600_000L, h.toDouble()) }
     }
 
     fun peakHour(curve: IntArray, from: Int = 6, to: Int = 21): Int =
