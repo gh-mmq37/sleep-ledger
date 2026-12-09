@@ -34,6 +34,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); this project use
   first-run experience implies no "fail." (D-025)
 - **`SCIENCE_PLAN.md`** gained §0 (mirror-not-scoreboard stance, revised north star, safety) and
   §3.1 (defaults audit), and now defers to `PURPOSE.md` on framing. (D-020–D-027)
+- **Full documentation alignment pass.** Gave `SCIENCE.md` a "shipped v1.0" banner pointing to
+  `SCIENCE_PLAN.md`; added the plan/purpose/ledger docs to the README table; **re-baselined
+  `ROADMAP.md`** (score→range, debt→pressure, cut the "debt repayment planner", chronotype now
+  Phase 4) and added provenance + no-scoreboard rules to `CONTRIBUTING.md`. (D-031)
 
 ### Fixed
 - **Citations verified and corrected** against primary sources: Etkin 2016 pages (967–984),

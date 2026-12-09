@@ -5,6 +5,12 @@ grouped by theme and marked with a rough effort/impact sense.
 
 Legend: **[S]** small, **[M]** medium, **[L]** large.
 
+> **⚠ Being re-baselined to the reframe (D-020–D-029).** Many items below predate the
+> *mirror-not-scoreboard* direction. Anything that implies a **score, streak, grade, or target**
+> is now **out of scope** (guardrails G1–G10, [`PURPOSE.md`](PURPOSE.md) §4). The model moves to
+> **TPMA** ([`SCIENCE_PLAN.md`](SCIENCE_PLAN.md)) and **chronotype personalization is now
+> scheduled** (Phase 4, D-022) rather than a maybe.
+
 ---
 
 ## Engineering health (do these first)
@@ -16,8 +22,8 @@ Legend: **[S]** small, **[M]** medium, **[L]** large.
 - **[S] Edit/delete polish.** Currently edit is reachable from Home ("Last night") and History.
   Consider swipe-to-delete and an undo snackbar.
 - **[M] Naps that count.** Naps are stored but not modeled. Decide a policy: do naps reduce
-  debt? Boost the energy curve? (Likely: a small debt credit + a short energy bump.)
-- **[M] Weekly trends.** A simple chart of debt and average sleep over the last 7/30 days.
+  **sleep pressure**? Boost the energy curve? (Likely: a small pressure credit + a short energy bump.)
+- **[M] Weekly trends.** A simple chart of **sleep pressure** and average sleep over the last 7/30 days.
 - **[M] Wind-down reminder.** A local notification before the melatonin window opens.
   *Requires* `POST_NOTIFICATIONS` (API 33+) — a deliberate departure from "zero permissions";
   make it opt-in and document it.
@@ -34,12 +40,12 @@ Legend: **[S]** small, **[M]** medium, **[L]** large.
 - **[L] Phone-motion auto-detect.** Infer sleep/wake from accelerometer stillness. Big UX win
   (no manual logging) but complex and battery-sensitive.
 - **[L] Travel / jet-lag mode.** Model circadian *shifting* to pre-adapt to a new timezone.
-  This is where the two-process model gets genuinely interesting.
-- **[M] Social jetlag score.** Quantify weekday-vs-weekend bedtime drift (a real, published
-  metric) and show it as a single number.
-- **[M] Chronotype personalization.** Shift the fixed circadian template by the user's habitual
-  bedtime, so larks and owls get different curves. Directly addresses SCIENCE.md caveat #1.
-- **[M] Widgets.** Home-screen widget for "energy now" and "sleep debt."
+  This is where the **three-process (TPMA)** model gets genuinely interesting.
+- **[M] Social jetlag.** Quantify weekday-vs-weekend bedtime drift (a real, published metric,
+  Roenneberg/Wittmann) and show it as a **pattern/range — not a score** (guardrail G8).
+- **[M] Chronotype personalization.** Shift the circadian template by the user's chronotype, so
+  larks and owls get different curves. **Now scheduled — Phase 4, D-022** (addresses SCIENCE.md caveat #1).
+- **[M] Widgets.** Home-screen widget for "energy now" and **sleep pressure**.
 - **[L] Sleep staging.** Deliberately out of scope so far (needs sensors + validated models);
   only revisit with a clear, honest method.
 
@@ -47,9 +53,9 @@ Legend: **[S]** small, **[M]** medium, **[L]** large.
 
 - **Explainability as a feature.** Every number has a tap-to-explain. Most competitors hide
   their math; make ours a selling point.
-- **"What-if" simulator.** Let the user drag a hypothetical bedtime and see tomorrow's debt and
-  energy curve update live. Great teaching tool, cheap to build on the existing model.
-- **Debt repayment planner.** "To clear your debt by Friday, sleep X tonight and Y tomorrow."
+- **"What-if" simulator.** Let the user drag a hypothetical bedtime and see tomorrow's **sleep
+  pressure** and energy curve update live. Great teaching tool, cheap to build on the existing model.
+- ~~**Debt repayment planner.**~~ *(Cut — framing sleep as a debt to "repay" against a deadline is a target, against guardrails G1/G5, D-024. See [`PURPOSE.md`](PURPOSE.md) §5.)*
 - **Honest uncertainty.** Show ranges or confidence, not false precision.
 - **No dark patterns.** No streaks that shame you, no paywall, no engagement metrics.
 

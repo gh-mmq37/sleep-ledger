@@ -30,7 +30,7 @@ So while the code still implements debt-vs-need, **do not extend or "improve" th
 treat the plan docs as the spec. Sources of truth: [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md),
 [`PURPOSE.md`](PURPOSE.md), [`CITATIONS.md`](CITATIONS.md).
 
-> **Decisions D-020–D-030 are LOCKED.** Do not reopen them without an explicit instruction.
+> **Decisions D-020–D-031 are LOCKED.** Do not reopen them without an explicit instruction.
 
 ## The 60-second mental model
 

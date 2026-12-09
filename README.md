@@ -12,7 +12,7 @@ on your device, and asks for no permissions at all.
 > physiology** — *"mirror, not scoreboard"* (no scores, streaks, or grades; **ranges, not
 > targets**). Watch for **debt → sleep pressure** and **Energy % → energy index**, and a
 > three-process (TPMA) model. The plan lives in [`docs/SCIENCE_PLAN.md`](docs/SCIENCE_PLAN.md) and
-> [`docs/PURPOSE.md`](docs/PURPOSE.md); decisions **D-020–D-030 are locked**. The description below
+> [`docs/PURPOSE.md`](docs/PURPOSE.md); decisions **D-020–D-031 are locked**. The description below
 > still reflects **v1.0**.
 
 > **Clean-room & honest by design.** Sleep Ledger reimplements *public, documented* sleep
@@ -110,7 +110,10 @@ AI agent or a new maintainer picking this up, start with
 | Doc | What's in it |
 |---|---|
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Module layout, data flow, layers, values & principles |
-| [`docs/SCIENCE.md`](docs/SCIENCE.md) | The model, formulas, constants, sources, caveats |
+| [`docs/SCIENCE.md`](docs/SCIENCE.md) | The **shipped v1.0** model, formulas, constants, sources, caveats |
+| [`docs/SCIENCE_PLAN.md`](docs/SCIENCE_PLAN.md) | **Planned model reframe (TPMA):** sleep pressure, energy index, phases, honesty policy |
+| [`docs/PURPOSE.md`](docs/PURPOSE.md) | **Why the app exists** — acceptance philosophy, guardrails, anti-features |
+| [`docs/CITATIONS.md`](docs/CITATIONS.md) | **Master provenance ledger** — every source, claim → citation → confidence |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Why things are the way they are (decision log) |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Planned features, guardrails, ideas beyond the baseline |
 | [`docs/BUILD.md`](docs/BUILD.md) | Exact toolchain + build/release instructions |

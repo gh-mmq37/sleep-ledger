@@ -40,7 +40,7 @@ Phase 0 = **safety & transparency** (no model changes):
 
 Then **Phases 1 + 2 together** (rename debt→pressure, energy%→energy index; implement the TPMA core
 `S + C (+12 h harmonic) + W` in `domain/` under the no-scoreboard guardrails). Full plan:
-[`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) §9. Decisions **D-020–D-030 are locked.**
+[`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) §9. Decisions **D-020–D-031 are locked.**
 
 ---
 
@@ -99,6 +99,12 @@ Do **not** silently fix these without reading the linked decision. Listed honest
 ---
 
 ## Changelog
+
+### Documentation alignment pass — 2026-12-09
+- Audited every doc for stale framing. Aligned `SCIENCE.md` (shipped-v1.0 banner → `SCIENCE_PLAN.md`),
+  `README.md` (added plan/purpose/ledger to the doc table), `ROADMAP.md` (score→range, debt→pressure,
+  cut the "debt repayment planner", chronotype → Phase 4), `CONTRIBUTING.md` (provenance +
+  no-scoreboard ground rules). `ARCHITECTURE/BUILD/RELEASE/FDROID` were already clean. (D-031)
 
 ### Citation verification pass 2 + provenance ledger — 2026-12-09
 - New **`docs/CITATIONS.md`**: master ledger (claim → source → verified → confidence). (D-030)

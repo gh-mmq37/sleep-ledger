@@ -1,5 +1,13 @@
 # The Science (and the Model)
 
+> **⚠ Documents the *shipped* v1.0 model — being reframed.** This file describes **exactly what
+> v1.0 computes today**: the recency-weighted debt ledger and the two-process energy model. The
+> model is being reframed toward the **three-process (TPMA)** approach — sleep **debt → sleep
+> pressure**, **"energy %" → energy index** — under the *mirror, not scoreboard* stance.
+> **The direction is [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md)** (decisions **D-020–D-029**); this file
+> will be rewritten in **Phase 1–2** when the code changes. Until then, read it as *"what ships,"*
+> not *"what's planned."*
+
 This document describes **exactly** what Sleep Ledger computes, so the numbers are never a
 black box. Everything here is implemented in `domain/SleepMath.kt` and
 `domain/EnergyModel.kt`. Constants are named in code and are meant to be tuned.

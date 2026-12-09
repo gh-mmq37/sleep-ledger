@@ -321,3 +321,17 @@ edition resolved (**2013**, rev., Bantam). (6) ACT-I pinned (**El Rafihi-Ferreir
 **Consequences.** Remaining open items are explicitly `[verify]` (Barroso journal/DOI; Carney pages;
 chronotype offset as design parameter; the OCR caveat in `SCIENCE_PLAN.md` §2.1). `SCIENCE.md`,
 `SCIENCE_PLAN.md`, and `PURPOSE.md` reference lists updated to point at the ledger.
+
+## D-031: Documentation alignment + roadmap re-baseline
+**Context.** After the reframe (D-020–D-030), every doc was audited for stale framing. Four still
+presented the v1.0 debt/score model as *current* with no forward pointer.
+**Decision.** (1) `SCIENCE.md` gets a banner marking it the **shipped** v1.0 model and pointing to
+`SCIENCE_PLAN.md` (rewritten in Phase 1–2, when the code changes). (2) `README.md`'s doc table
+lists the plan/purpose/ledger docs. (3) `ROADMAP.md` is **re-baselined**: *social-jetlag score* →
+a **range/pattern** (G8); *debt* → **pressure**; the *"debt repayment planner"* is **cut** (a
+deadline target, G1/G5); chronotype moves from maybe → **scheduled (Phase 4, D-022)**.
+(4) `CONTRIBUTING.md` gains provenance + no-scoreboard ground rules and pressure wording.
+**Rule established.** Any doc describing the *shipped* v1.0 model must carry a forward pointer to
+`SCIENCE_PLAN.md`. Docs are "shipped" or "planned" — never silently mixed.
+**Consequences.** README/SCIENCE/ROADMAP/CONTRIBUTING aligned; `ARCHITECTURE.md`, `BUILD.md`,
+`RELEASE.md`, `FDROID.md` already clean. Locks the pattern for the Phase 1–2 rewrite.
