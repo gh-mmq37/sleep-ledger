@@ -47,4 +47,13 @@ class EnergyModelTest {
         assertTrue(EnergyModel.peakHour(curve) in 6..21)
         assertTrue(EnergyModel.dipHour(curve) in 11..17)
     }
+
+    @Test fun energyBand_isNeutralAndOrdered() {
+        assertEquals("Lower", EnergyModel.energyBand(0))
+        assertEquals("Lower", EnergyModel.energyBand(33))
+        assertEquals("Steady", EnergyModel.energyBand(34))
+        assertEquals("Steady", EnergyModel.energyBand(66))
+        assertEquals("Higher", EnergyModel.energyBand(67))
+        assertEquals("Higher", EnergyModel.energyBand(100))
+    }
 }

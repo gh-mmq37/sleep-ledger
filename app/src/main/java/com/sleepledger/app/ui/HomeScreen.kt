@@ -31,8 +31,6 @@ import com.sleepledger.app.domain.SleepMath
 import com.sleepledger.app.domain.buildSessionOnDate
 import com.sleepledger.app.domain.formatClock
 import com.sleepledger.app.domain.formatDuration
-import com.sleepledger.app.ui.theme.BadRed
-import com.sleepledger.app.ui.theme.GoodGreen
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -86,9 +84,9 @@ fun HomeScreen(repo: SleepRepository) {
                     formatDuration(debtMin),
                     style = MaterialTheme.typography.displayMedium,
                     fontWeight = FontWeight.Bold,
-                    color = if (debtMin <= (SleepMath.GOOD_DEBT_HOURS * 60).toInt()) GoodGreen else BadRed,
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
-                Text("${SleepMath.debtLabel(debtMin)} \u2022 aim under ${SleepMath.GOOD_DEBT_HOURS.toInt()}h",
+                Text("${SleepMath.debtLabel(debtMin)} \u2022 an estimate, not a target",
                     style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.height(2.dp))
                 Text("Sleep need: ${formatDuration(need)} (${if (manual) "manual" else "estimated"})",
@@ -103,8 +101,20 @@ fun HomeScreen(repo: SleepRepository) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Energy potential $displayWhen", style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text("$displayEnergy / 100", style = MaterialTheme.typography.displaySmall,
-                    fontWeight = FontWeight.Bold)
+                Text(
+                    EnergyModel.energyBand(displayEnergy),
+                    style = MaterialTheme.typography.displaySmall,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    if (scrubHour != null) {
+                        "relative index $displayEnergy \u2014 simplified estimate"
+                    } else {
+                        "a relative reading, not a measurement"
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 EnergyChart(curve, nowHour, onScrubHour = { scrubHour = it })
                 Text("Drag across the curve to read any hour.",
                     style = MaterialTheme.typography.bodySmall,
