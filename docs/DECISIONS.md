@@ -441,3 +441,19 @@ keeps "Peak near <time>" and drops "dip near <time>".
 right reason). The day curve peaks in the afternoon (~15:00) with no wake spike. If a dip feature is
 wanted later, the honest path is **chronotype-adjusted C** (Phase 4) or a properly-sourced U phase —
 which we could not verify (primary source paywalled).
+
+## D-038: Gap handling — carry S through un-logged nights, flag as estimated
+**Context.** S is recomputed from logged sessions (D-035) and, between logs, decayed by the wake
+branch from the *last logged wake*. If a user forgets to log a night, the decay simply keeps running
+across it, so a missing log reads as prolonged wakefulness and the energy index slumps toward the
+floor. That is a silent bias toward only-logged nights — and, worse for the app's anti-orthosomnia
+stance, it punishes forgetting to log with a scarier number.
+**Decision.** Treat a wake period longer than **`MAX_RELIABLE_WAKE_HOURS` (20 h, a design choice)** as
+an **un-logged gap**: humans almost never stay awake that long, so an un-logged sleep is assumed.
+S is then **carried at that cap** instead of decaying further, and the snapshot is flagged
+**`estimated`**. The flag is **derived on every read and never persisted** (D-035 preserved) and is
+surfaced on Today next to a `NuanceNote("estimated_readout")`. No-history reads are flagged estimated
+too (nothing logged to anchor them). REFERENCE: SCIENCE_PLAN §8.
+**Consequences.** Amends the science plan's Phase 5 ("impute un-logged nights") to a *bounded-decay +
+flag* design rather than synthesising fake sleep sessions — simpler, honest, and stateless. `indexAt`
+now delegates to a new `EnergyModel.readingAt` returning `Reading(index, band, estimated)`.

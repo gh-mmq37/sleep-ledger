@@ -16,6 +16,7 @@ of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
 | Energy model + interactive curve | Done, documented, **unit-tested** |
 | Science framing & model | **v2 core shipped** — TPMA **`A = S + C`**; debt→**homeostatic alertness**, energy%→**energy index**, need→**range**. Shipped in [`SCIENCE.md`](SCIENCE.md); plan in [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) (D-020–D-037) |
 | **Honesty UI (confidence, nuances)** | **Shipped (Phase 3)** — confidence tags + `NuanceNote` on Today; peak as an approximate window; caffeine spread; circadian copy corrected to the shipped model (D-021) |
+| **Gap handling (un-logged nights)** | **Shipped (Phase 5)** — wake gaps beyond 20 h are capped so S is carried, and the reading is flagged **estimated** (derived, not stored) (D-038) |
 | Purpose & philosophy | **Plan written** — acceptance reframe (mirror, not scoreboard); guardrails + anti-features. See [`PURPOSE.md`](PURPOSE.md) (D-024–D-027) |
 | Logging (add / **edit** / delete, with date) | Done |
 | History (grouped by date, edit/delete) | Done |
@@ -25,25 +26,25 @@ of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
 | Zero permissions / offline | Done, verified via `apkanalyzer manifest print` (no INTERNET; only a self-scoped AndroidX receiver perm) |
 | No silent backup (`allowBackup="false"`) | Done |
 | **Debug build** | **Verified working** — assembles clean; user-installed earlier |
-| **Unit tests** | **Passing** — 43 JVM tests (SleepMath 11, EnergyModel 12, Homeostat 5, SafetyContent 6, HonestyContent 4, SessionFactory 5) |
+| **Unit tests** | **Passing** — 47 JVM tests (SleepMath 11, EnergyModel 14, Homeostat 7, SafetyContent 6, HonestyContent 4, SessionFactory 5) |
 | **Release build (signed)** | **Built & verified** — `app-release.apk` (1.4 MB), v2-signed (D-018); cert SHA-256 `85da1fc6…a069e0` |
-| **CI** | **GitHub Actions — green** — debug APK + 43 JVM tests + offline-posture check on push/PR (D-019) |
+| **CI** | **GitHub Actions — green** — debug APK + 47 JVM tests + offline-posture check on push/PR (D-019) |
 | F-Droid | Not started — see [`FDROID.md`](FDROID.md) |
 | GitHub repo | **Live** — `github.com/gh-mmq37/sleep-ledger` |
 
 ## Next task
 
-**Phases −1, 0.5a, 0.5b, 1+2, 3, 4 have shipped** (PRs #1–#5; Phase 4 in review). TPM constants
+**Phases −1, 0.5a, 0.5b, 1+2, 3, 4 have shipped** (PRs #1–#6; Phase 5 in review). TPM constants
 confirmed (**D-033**); the Today surface de-scored (**D-034**, 0.5b); the **TPMA core** implemented —
 debt→**homeostatic alertness**, energy%→**energy index**, need→**range**, model **`A = S + C`**
 (**D-036** drops Process W as unvalidated and wrong-signed on an alertness scale; **D-037** drops the
 12 h harmonic — C is a plain 24 h cosine). **The `SCIENCE_PLAN` → `SCIENCE.md` merge is done:**
 `SCIENCE.md` now documents the shipped model. Full plan: `SCIENCE_PLAN.md` §9.
 
-**Next: Phase 5 (gap handling) → H (hygiene).** Phase 3 (honesty UI) shipped confidence tags +
-`NuanceNote` on Today, peak as an approximate window, caffeine spread, and corrected circadian copy
-(D-021); Phase 4 added the 3-way **chronotype** that phase-shifts C by ±1 h (D-022). The transient
-`scratch/` draft is gone. Decisions **D-020–D-037 are locked.**
+**Next: Phase H (hygiene).** Phase 3 shipped confidence tags + `NuanceNote` on Today (D-021);
+Phase 4 added the 3-way **chronotype** that phase-shifts C by ±1 h (D-022); Phase 5 handles
+un-logged gaps by capping the wake decay and flagging an **estimated** reading (D-038). The
+transient `scratch/` draft is gone. Decisions **D-020–D-038 are locked.**
 
 ---
 
@@ -88,10 +89,10 @@ Do **not** silently fix these without reading the linked decision. Listed honest
   `SCIENCE.md` were confirmed against live sources; some page ranges still need pinning, and the
   app-invented constants (0.9 recency decay, 14-night window) must be tagged "design choice, not
   literature." Plan in [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) §7. (D-017)
-- **[known] Model simplifications.** Fixed circadian template (no chronotype), naps stored but
-  not modelled, un-logged nights skipped. **Superseded by the science plan** — chronotype setting,
-  gap handling, and a TPMA core are specified in [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md)
-  (D-020–D-023). See also [`SCIENCE.md`](SCIENCE.md#known-simplifications--caveats).
+- **[known] Model simplifications.** Naps are stored but not modelled; the day curve assumes you
+  stay awake. The fixed circadian template is superseded by the **chronotype** setting (D-022);
+  un-logged nights are handled by capping the wake decay + an **estimated** flag (D-038). The TPMA
+  core is specified in [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) (D-020–D-023). See also [`SCIENCE.md`](SCIENCE.md#known-simplifications--caveats).
 
 ## Environment notes (the machine this was built on)
 
@@ -102,6 +103,14 @@ Do **not** silently fix these without reading the linked decision. Listed honest
 ---
 
 ## Changelog
+
+### Phase 5 — gap handling (un-logged nights) — 2026-12-09
+- `Homeostat.snapshotAt` treats a wake period longer than **`MAX_RELIABLE_WAKE_HOURS` (20 h, design)**
+  as an un-logged gap: **S is carried at the cap** rather than decaying toward the floor, and
+  `Snapshot` gains an **`estimated`** flag. Removes the silent-low bias that made a forgotten log
+  read as exhaustion. New `EnergyModel.Reading(index, band, estimated)` + `readingAt()` (with
+  `indexAt()` delegating); `NuanceNote("estimated_readout")`; Today shows an "Estimated" line when
+  set. **No stored state** (D-035 preserved). Tests 43 → 47 (Homeostat +2, EnergyModel +2). (D-038)
 
 ### Phase 4 — chronotype (phase-shifted circadian) — 2026-12-09
 - New coarse 3-way `Chronotype` (Early / Intermediate / Late) in `EnergyModel.kt` that phase-shifts
