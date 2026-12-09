@@ -32,15 +32,19 @@ of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
 
 ## Next task
 
-**Phase 0 done — start Phases 1 + 2 together.** Phase 0 (safety & transparency) has shipped: the
+**Phase 0 done — next: Phases −1 → 0.5a → 0.5b.** Phase 0 (safety & transparency) has shipped: the
 non-diagnostic disclaimer + CBT-I signpost, single-sourced in `ScienceContent.kt` (`Safety`) and
 shown in Settings → About, on Learn, and as a short line on Today; plus a **provenance table** in
 `SCIENCE.md`. **(D-026, D-032.)** **No model changes yet** — `app/` still computes the v1.0 debt /
 two-process model.
 
-Next: **Phases 1 + 2 together** (rename debt→pressure, energy%→energy index; implement the TPMA core
-`S + C (+12 h harmonic) + W` in `domain/` under the no-scoreboard guardrails). Full plan:
-[`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) §9. Decisions **D-020–D-031 are locked.**
+**Next: Phases −1 → 0.5a → 0.5b.** TPM constants re-verified vs Ingre et al. 2014 (**D-033**; the
+W-decay constant is still open). Two open product questions resolved: energy output = band-primary
+(**D-034**), Process-S = recomputed from history (**D-035**). Then **Phase 0.5a** drafts the v2
+target-state spec, **Phase 0.5b** de-scores the surface (removes red/green + "aim under 5 h"), and
+only then **Phases 1 + 2 together** (rename debt→pressure, energy%→index; implement the TPMA core
+`S + C (+12 h harmonic) + W`; merge `SCIENCE_PLAN` → `SCIENCE.md`). Full plan: `SCIENCE_PLAN.md` §9.
+Decisions **D-020–D-035 are locked.** Working draft of the plan: `scratch/PHASE_PLAN_DRAFT.md`.
 
 ---
 

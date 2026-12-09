@@ -220,7 +220,7 @@ anxiety/effort failure mode. Fixation on tracker scores can *worsen* sleep (**or
 et al. 2017, *JCSM* 13(2):351–354); *trying* to sleep is a mechanism of psychophysiological
 insomnia (**attention–intention–effort**, Espie et al. 2006); and **measurement can undermine
 intrinsic motivation** by shifting attention to output (Etkin 2016, *J. Consumer Research*
-42(6):967–980). Meanwhile self-monitoring genuinely helps behaviour (sleep diaries are core to
+42(6):967–980 **[pages corrected → 967–984, D-028]**). Meanwhile self-monitoring genuinely helps behaviour (sleep diaries are core to
 CBT-I). Same data, opposite effect — the difference is the frame.
 **Decision.** Add a **new non-negotiable value** ("Acceptance over optimisation — a mirror, not a
 scoreboard") and bind it to **guardrails G1–G10** (`PURPOSE.md` §4): **no scores, streaks, badges,
@@ -288,9 +288,10 @@ no citation was invented.
 
 ## D-029: Retire the separate Ultradian (U) process — the dip is the 12 h harmonic of C
 **Context.** The science plan (§2) adopted published TPMA, which includes a standalone 12 h
-ultradian process **U** (the post-lunch dip). Two problems surfaced: (a) its **mesor default was
-never captured** from the primary source, so we would have to invent it; (b) **Ingre et al. (2014)**
-found the standalone U term **drops out** once C is chronotype-adjusted — which v2 *adds* (D-022).
+ultradian process **U** (the post-lunch dip). **Correction (2026-12-09):** an earlier note claimed U's **mesor** was "never captured"; it is in
+fact **`Um = −0.5`** (Ingre et al. 2014). So retirement rests *not* on a missing constant but on
+evidence: **Ingre et al. (2014)** found the standalone U term **drops out** once C is
+chronotype-adjusted — which v2 *adds* (D-022).
 Follow-up research settled the physiology: the post-lunch dip is **"the 12-hour harmonic of the
 circadian clock"** — a *bi-circadian* property of **C** — **not** an independent oscillator and
 **not** mainly a meal effect (Monk 2005; corroborated 2015).
@@ -350,3 +351,40 @@ suffices for now; a one-time acknowledgement is optional later polish (would nee
 copy (key phrases present; no score/streak/grade words). No new permissions, no new deps, `domain/`
 stays pure.
 
+
+
+## D-033: TPM constants re-verified against Ingre et al. 2014 (closes the §2.1 OCR caveat)
+**Context.** `SCIENCE_PLAN.md` §2.1 flagged its constants as machine-extracted from the Åkerstedt 2004
+PDF ("OCR caveat"), pending a re-read of the printed table. Search was degraded, so we cross-checked
+against **Ingre et al. (2014)**, *PLoS ONE* 9(10):e108679 — an open-access restatement of the
+published TPM defaults, co-authored by **Åkerstedt**.
+**Findings.** Confirmed `0.0353`, `2.4`, `14.3`, `0.381`, `7.96`, `Ca = 2.5`. Added the default
+acrophase **`p = 16.8`** and the ultradian **mesor `Um = −0.5`**. Two corrections: (1) Appendix A's
+S-equation (`Sa − L·e^(−…)+L`) was a **transcription error** — it asymptotes to 16.4; the correct
+form is `L + (Sa − L)·e^(−0.0353t)`. (2) D-029's "mesor unknowable" rationale is retired (Um = −0.5);
+the U-retirement decision stands on Ingre 2014. Recorded the **brake function** (`bl = 12.2`) as a
+**named simplification** (app collapses it to one exponential).
+**Still open.** The **W-decay** constant — Ingre gives `Wd = −1.51`, which reconciles with neither our
+`0.65692` nor a clean time constant; **pin against the printed 2004 table before coding.** Also
+confirm the sleep-recovery asymptote (`14.0` in the brake formula vs `ha = 14.3`).
+**Consequences.** §2.1 updated; Appendix A corrected; `CITATIONS.md` A4/A5 annotated. Ingre 2014 is a
+*restatement*, not the primary printed table — one number (W decay) remains genuinely open.
+
+## D-034: Energy output = band-primary, numeric secondary (labelled) — no colour grading
+**Context.** `PURPOSE.md` §7 left open whether the energy readout stays a number or becomes
+qualitative. A bare chase-able integer on the top screen is the orthosomnia trigger (§1.2, D-024).
+**Decision.** The **Today headline is a qualitative band + trend** ("relatively lower / steady /
+higher"), never a bare score. The **0–100 relative index survives on scrub only**, labelled
+"*relative index — simplified TPMA estimate*". **No red/green or percentage-grade colouring**
+(guardrails G1–G5). Consistent with D-021 ("an integer is fine *when labelled*").
+**Consequences.** Resolves the §7 open question; constrains the Phase 0.5 / Phase 3 UI.
+
+## D-035: Process-S representation = recompute from logged history (no persistence, schema v1)
+**Context.** "S carries across nights" could mean persisting per-night S (schema + migration) or
+deriving it. The plan never specified which — the biggest structural unknown.
+**Decision.** **Recompute S deterministically by replaying logged sessions** on load; **do not
+persist S**. The JSON store stays **schema v1** (sessions + settings); the only addition is an optional
+**`chronotype`** setting (absent → default). Un-logged nights are **imputed** (habitual sleep) and
+carry a *derived* "estimated / unknown" **display** flag — a display attribute, not stored state (§8).
+**Consequences.** No migration; KISS preserved (value 5); "carry S" is true without storage. Gap
+imputation policy is the only new design detail (Phase 5).

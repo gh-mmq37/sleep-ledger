@@ -1,6 +1,6 @@
 # Science Plan — Framing, Model, and Implementation
 
-**Status:** Draft for review (decisions **D-020…D-029** locked).
+**Status:** Draft for review (decisions **D-020…D-035** locked; TPM constants re-verified vs Ingre et al. 2014 — **D-033**).
 **Supersedes:** the "sleep-debt" framing described in [`SCIENCE.md`](SCIENCE.md).
 **Companion docs:** [`PURPOSE.md`](PURPOSE.md) (**why — problem, philosophy, guardrails; authoritative on framing**), [`SCIENCE.md`](SCIENCE.md) (model detail), [`DECISIONS.md`](DECISIONS.md) (rationale), [`ARCHITECTURE.md`](ARCHITECTURE.md) (values).
 
@@ -56,7 +56,7 @@ star was observational, which is good; the new one adds **acceptance** and **res
 
 | The app said | The literature says | Source |
 |---|---|---|
-| Sleep "need" is a knowable personal target you meet or miss | Need is **individual, flexible, dynamic, and not directly measurable** | Fjell & Walhovd 2024 (*Nat Hum Behav* 8:1476–1488); SONA theory 2025 (*J Sleep Res*) |
+| Sleep "need" is a knowable personal target you meet or miss | Need is **individual, flexible, dynamic, and not directly measurable** | Fjell & Walhovd 2024 (*Nat Hum Behav* 8(3):422–430); SONA theory 2025 (*J Sleep Res*) |
 | "Sleep debt" is a ledger of owed hours you repay | The construct is **"poorly defined"**; "basal sleep need" lacks strong empirical basis | Van Dongen et al. 2003 (*Sleep & Biol Rhythms*) |
 | The two-process model predicts alertness | Two-process models **sleep *regulation***; alertness needs the **three-process model** | Åkerstedt & Folkard (TPMA) |
 
@@ -96,16 +96,23 @@ Default values shown in parentheses in the paper.
 
 | Component | Equation (as published) | Defaults |
 |---|---|---|
-| **C** (circadian) | `C = M · cos{ (t − p) · 2π/24 }` | M (amplitude) = **2.5**; p = acrophase, decimal h; t = time of day, decimal h |
-| **S** (wake decay) | `S = L + (Sa − L) · e^(−0.0353·t)` | Sa = **14** (at awakening); L (lower asymptote) = **2.4**; t = h since awakening |
-| **S′** (sleep recovery) | `S′ = U_a − (U_a − Sr) · e^(−0.381·t)` | Sr = **7.96** (at retiring); U_a (upper asymptote) = **14.3**; t = h since sleep onset |
-| ~~**U**~~ *(retired)* | not implemented as a separate process — the dip is a **12 h harmonic of C** (§2.2a) | *(Åkerstedt's standalone U is dropped, so its mesor is moot)* |
-| **W** (sleep inertia) | `W = WInit · e^(−WDecay·t)` | WInit = **5.7**; WDecay = **0.65692** (τ ≈ **1.52 h**); t = h since awakening |
+| **C** (circadian) | `C = M · cos{ (t − p) · 2π/24 }` | M (amplitude) = **2.5**; p = acrophase = **16.8** (default), decimal h; t = time of day, decimal h |
+| **S** (wake decay) | `S = L + (Sa − L) · e^(−0.0353·t)` | Sa = **14** (level at awakening); L (lower asymptote) = **2.4**; upper asymptote `ha` = **14.3**; t = h since awakening |
+| **S′** (sleep recovery) | `S′ = ha − (ha − Sr) · e^(−0.381·t)` | Sr = **7.96** (at retiring); ha (upper asymptote) = **14.3**; t = h since sleep onset |
+| ~~**U**~~ *(retired — D-029)* | not implemented as a separate process — the dip is a **12 h harmonic of C** (§2.2a) | Ampl. = 0.5; **mesor = −0.5** *(known — retirement rests on Ingre 2014, not a missing mesor)* |
+| **W** (sleep inertia) | `W = WInit · e^(−WDecay·t)` | WInit = **5.72**; WDecay = **⚠ OPEN** — Ingre 2014 `Wd = −1.51` ≠ our 0.65692; pin vs printed table; t = h since awakening |
 | **A** (alertness) | `A = S + C` (excluding W) | scale **1–21**; 1 = extreme sleepiness, **7** = sleepiness threshold (EOG slow eye movements), 14 = high alertness |
 
-> **OCR caveat.** These were machine-extracted from the PDF; symbols (`+`/`−`, subscripts) are
-> reconstructed. **Re-read the printed table before coding** — especially the S wake-decay
-> constant (0.0353) and the S-recovery constant (0.381). *U is retired (§2.2a), so its mesor is moot.*
+> **Constants — verification status (2026-12-09).** Cross-checked against **Ingre et al. (2014)**,
+> *PLoS ONE* 9(10):e108679 — an open-access restatement of the published TPM defaults, co-authored
+> by Åkerstedt. Confirmed: `0.0353`, `2.4`, `14.3`, `0.381`, `7.96`, `Ca = 2.5`, `Wc = −5.72`.
+> **Added:** default acrophase **`p = 16.8`**; ultradian **mesor `Um = −0.5`** (so D-029's
+> "mesor unknowable" rationale is retired — the U decision still stands on Ingre 2014, see D-029).
+> **Still open:** the **W-decay** constant — Ingre's `Wd = −1.51` does not reconcile with our
+> `0.65692`; **pin against the printed 2004 table before coding.** Also confirm the sleep-recovery
+> asymptote (the brake formula uses `14.0`; upper asymptote is `ha = 14.3`).
+> **Named simplification:** Åkerstedt's *brake function* (recovery split at `bl = 12.2`) is collapsed
+> to a single exponential in the app (D-033).
 
 ### 2.2a Why U is retired — and how the post-lunch dip survives
 
@@ -256,17 +263,21 @@ population-typical offset of **~±1–2 h** (**≈2 h between the extremes** —
 
 ## 9. Implementation phases
 
-| Phase | Work | Files | Tests |
-|---|---|---|---|
-| **1 · Reframe** | Rename debt→pressure, energy→index, need→range; new copy | `SleepMath`, `EnergyModel`, `ScienceContent`, `HomeScreen` | rename + band logic |
-| **2 · TPMA core** | Implement S (wake decay / sleep recovery), C (24 h + 12 h harmonic), W (inertia); carry S across nights; remove debt term | `EnergyModel`, `SleepMath` | C/S/W unit tests; dip presence (via C harmonic); inertia decay; S carry-over |
-| **3 · Honesty UI** | Bands, confidence tags, `NuanceNote` component | `ui/*`, `Format`, `InfoSnippet` | band thresholds; note triggers |
-| **4 · Chronotype** | Setting + phase shift of C | `SettingsScreen`, `EnergyModel`, `SleepRepository` | shift math |
-| **5 · Method** | Gap handling (carry S with unknown flag) | `SleepMath`, `SleepRepository` | edge cases |
-| **6 · Hygiene** | Refs, provenance table, tag invented constants | `SCIENCE.md`, `ScienceContent` | — |
+**Ordering rule:** Phases **1 + 2 land together** — the model change changes the numbers, so the
+rename and the TPMA core ship in one release that re-baselines the tests and updates `SCIENCE.md`
+in lockstep. Phases **−1**, **0.5a**, **0.5b** gate everything. *(The shipped safety step is
+D-032's "Phase 0"; not repeated here.)*
 
-**Order note:** Phase 2 (TPMA core) changes the numbers, so Phase 1's rename and Phase 2 should
-land together in one release that re-baselines the tests and updates `SCIENCE.md` in lockstep.
+| Phase | Goal | Files | Gate / tests |
+|---|---|---|---|
+| **−1 · Verify constants** | Apply verified values; fix Appendix A's S-equation; **pin the W-decay constant** vs the printed 2004 table; record `p = 16.8`, `Um = −0.5`, the brake simplification; cross-ref Ingre in `CITATIONS.md` | `SCIENCE_PLAN.md`, `CITATIONS.md`, `DECISIONS.md` | constant-by-constant checklist |
+| **0.5a · v2 target-state spec** *(transient)* | One spec for the *result*: data model (recompute S; schema v1 + optional `chronotype`), screen-by-screen IA, consolidated v2 feature in/out list, numeric constants table | `docs/V2_SPEC.md` (transient; folds into README/ARCHITECTURE/ROADMAP at ship) | review sign-off |
+| **0.5b · De-score the surface** *(code)* | Remove red/green + "aim under 5 h"; energy readout → **band**; add `NuanceNote`; widen the scoreboard test to be **app-wide** | `HomeScreen`, `Format`, `ScienceContent`, tests | guardrail G1–G10 assertions |
+| **1 + 2 · Rename + TPMA core** | Rename debt→pressure, energy%→index, need→range; implement **S** (wake decay / sleep recovery, carried across nights by replay), **C** (24 h + 12 h harmonic), **W** (contextual inertia); **delete the debt term**; **merge `SCIENCE_PLAN` → `SCIENCE.md`** | `EnergyModel`, `SleepMath`, `ScienceContent`, `HomeScreen`, `SCIENCE.md` | C/S/W unit tests; 12 h dip; inertia decay; S carry-over; **re-baseline the 25 tests** |
+| **3 · Honesty UI** | Bands, confidence tags, `NuanceNote` component | `ui/*`, `Format`, `InfoSnippet` | band thresholds; note triggers |
+| **4 · Chronotype** | `AppSettings.chronotype`; phase-shift C (≈2 h between extremes, Mongrain 2004) | `SettingsScreen`, `EnergyModel`, `SleepRepository` | shift math |
+| **5 · Gap handling** | Impute un-logged nights; carry a derived "estimated / unknown" **display** flag (no stored state) | `SleepMath`, `SleepRepository` | edge cases |
+| **H · Hygiene** *(ongoing)* | Fold provenance; de-duplicate docs; add a doc-map + precedence block to `AGENTS.md` | `*.md` | — |
 
 ---
 
@@ -347,14 +358,17 @@ table before coding). Full ledger: [`CITATIONS.md`](CITATIONS.md).
 From Åkerstedt, Folkard & Portin (2004), "The parameters of the model are as follow (default
 values within parentheses)":
 
-- `S = [Sa − L·e^(−0.0353t) + L]` — Sa = value of S (14) at awakening; L = lower asymptote
-  (2.4); t = time since awakening.
-- `S′ = U_a − (U_a − Sr)·e^(−0.381t)` — Sr = value of S at retiring (7.96); U_a = upper
+- `S = L + (Sa − L)·e^(−0.0353t)` — Sa = value of S at awakening (default 14); L = lower asymptote
+  (2.4); t = time since awakening. *(Decays 14 → 2.4. An earlier transcription, `Sa − L·e^(−…)+L`,
+  was wrong — it asymptotes to 16.4.)*
+- `S′ = ha − (ha − Sr)·e^(−0.381t)` — Sr = value of S at retiring (7.96); ha = upper
   asymptote (14.3); t = time since falling asleep.
 - `C = M·cos((t − p) · 2π/24)` — M = amplitude (2.5); p = acrophase (decimal hours);
   t = time of day (decimal hours). **S + C = the alertness prediction (excluding W).**
-- `U = mesor − Mu·cos{ 2π/period · [t − (p − pU)] }` — period = 12 h; Mu = 0.5; phase set 3 h
-  before the acrophase of C.
-- `W = WInit·e^(−WDecay·t)` — WInit = 5.7; WDecay = 0.65692; t = time since awakening.
+- ~~`U = Um − Ua·cos{ 2π/12 · [t − (p − pU)] }`~~ — **retired (D-029), shown for reference.**
+  Um = −0.5; Ua = 0.5. The app folds the post-lunch dip into **C** as a 12 h harmonic.
+- **Brake (recovery split):** `bl = 12.2` — sleep recovery uses S′₁ while S′ < bl, then S′₂.
+- **KSS transfer:** `KSS = a + b·A`, a = 10.6, b = −0.6. *(Not shipped by the app.)*
+- `W = WInit·e^(−WDecay·t)` — WInit = 5.72; WDecay = **unresolved — see §2.1**; t = time since awakening.
 - Scale: 1 = extreme sleepiness, 7 = sleepiness threshold (EOG slow eye movements),
   14 = high alertness.
