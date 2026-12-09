@@ -7,6 +7,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); this project use
 ## [Unreleased]
 
 ### Added
+- **Honesty UI (Phase 3).** Visible **confidence tags** (timing *high*, alertness *medium*,
+  personal need *low*) and a reusable **`NuanceNote`** component — a tappable definition +
+  limitation for contested terms ("energy index", "peak", "sleep need", "chronotype") —
+  single-sourced in `ScienceContent.kt` (`Honesty` object) and shown on Today. Peak time is now
+  an **approximate window**, and the caffeine cutoff carries its **real spread** (~5–6 h mean;
+  1.5–9.5 h). (D-021)
 - **Safety & transparency (Phase 0).** A non-diagnostic disclaimer + a **CBT-I signpost**,
   single-sourced in `ScienceContent.kt` (`Safety` object) and shown in Settings → About, on the
   Learn screen, and as a short line on Today; a new *"When sleep problems persist"* Learn topic;
@@ -20,6 +26,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); this project use
   anti-features, and the evidence base (studies + confidence + caveats). (D-024–D-027)
 
 ### Changed
+- **Fixed the circadian Learn copy.** The topics no longer claim a "late-morning peak" / "second
+  wind" (the shipped C peaks mid-afternoon, D-037) or present the post-lunch dip as modelled.
 - **Citation verification pass 2.** New `docs/CITATIONS.md` provenance ledger; fixed the
   recovery-sleep review to **Guzzetti & Banks (2023)**, named the wrist-worn validation study,
   removed the vague "Burgess 2019" entry, and pinned several `[verify]` items. All outstanding
