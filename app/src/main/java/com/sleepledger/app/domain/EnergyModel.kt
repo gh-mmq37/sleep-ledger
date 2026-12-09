@@ -59,16 +59,32 @@ object EnergyModel {
         else -> "Higher"
     }
 
+    /**
+     * The energy index at [nowMillis] with its coarse band and an honesty flag (D-034, D-038).
+     * [Reading.estimated] is true when there is no recent logged night to anchor the value
+     * (no history, or an un-logged gap longer than [Homeostat.MAX_RELIABLE_WAKE_HOURS]).
+     */
+    data class Reading(val index: Int, val band: String, val estimated: Boolean)
+
+    fun readingAt(
+        sessions: List<SleepSession>,
+        nowMillis: Long,
+        zone: ZoneId,
+        chronotype: Chronotype = Chronotype.INTERMEDIATE,
+    ): Reading {
+        val lt = Instant.ofEpochMilli(nowMillis).atZone(zone).toLocalTime()
+        val snap = Homeostat.snapshotAt(sessions, nowMillis)
+        val idx = index(alertness(snap.s, lt.hour + lt.minute / 60.0, acrophaseFor(chronotype)))
+        return Reading(idx, energyBand(idx), snap.estimated)
+    }
+
     /** The energy index right now, given logged [sessions]. */
     fun indexAt(
         sessions: List<SleepSession>,
         nowMillis: Long,
         zone: ZoneId,
         chronotype: Chronotype = Chronotype.INTERMEDIATE,
-    ): Int {
-        val lt = Instant.ofEpochMilli(nowMillis).atZone(zone).toLocalTime()
-        return indexForHour(sessions, nowMillis, lt.hour + lt.minute / 60.0, acrophaseFor(chronotype))
-    }
+    ): Int = readingAt(sessions, nowMillis, zone, chronotype).index
 
     private fun indexForHour(
         sessions: List<SleepSession>,

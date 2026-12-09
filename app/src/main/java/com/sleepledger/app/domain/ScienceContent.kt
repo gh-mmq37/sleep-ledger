@@ -212,6 +212,13 @@ object Honesty {
                 "population amount — a true chronotype needs a clinical marker or a " +
                 "questionnaire, so treat the setting as a nudge, not a fact.",
         ),
+        NuanceNote(
+            key = "estimated_readout",
+            term = "estimated",
+            body = "This reading is a rough guess: there is no recent logged night to anchor " +
+                "it — nothing logged yet, or a gap since your last one. Log a night to make " +
+                "it precise.",
+        ),
     )
 
     fun note(key: String): NuanceNote? = notes.firstOrNull { it.key == key }
