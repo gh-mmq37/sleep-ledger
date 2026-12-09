@@ -65,6 +65,24 @@ git push origin main --tags
 - [ ] Release notes summarise `CHANGELOG.md`.
 - [ ] (Optional) F-Droid submission — see [`FDROID.md`](FDROID.md).
 
+## Release history
+
+### 1.0 — 2026-12-08
+- Artifact: `app-release.apk` (1.4 MB), `versionCode=1`, `versionName=1.0`, `minSdk 26`.
+- Signed with **APK Signature Scheme v2** (v1 off — v2 covers API 24+, and `minSdk 26`, so all
+  supported devices verify it). One signer.
+- Signing certificate:
+  - DN: `CN=Sleep Ledger, OU=Personal, O=Sleep Ledger, L=Unknown, ST=Unknown, C=US`
+  - SHA-256: `85DA1FC61D6A8EBA4CAE9B135E3F9B3848745CEEFA2E7CBFE2A3BA0310A069E0`
+  - SHA-1:   `4431673CA65BB4F3F76EC54FD43A677FD8D494D6`
+- Checks: 25/25 JVM tests passed; release APK carries `allowBackup="false"` and no `INTERNET`.
+
+Verify any download against the fingerprint above with:
+
+```bash
+apksigner verify --print-certs app-release.apk
+```
+
 ## Versioning policy
 
 `MAJOR.MINOR`. `versionCode` increments by 1 for every published build and never decreases.

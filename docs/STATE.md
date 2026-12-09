@@ -1,7 +1,7 @@
 # Project State
 
 **Last updated:** 2026-12-08
-**Version:** 1.0 (versionCode 1) — pre-release, not yet published.
+**Version:** 1.0 (versionCode 1) — **signed release built & verified** (2026-12-08); git tag pending.
 
 This is the "where are we right now" file. Update it whenever you finish a meaningful chunk
 of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
@@ -19,11 +19,11 @@ of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
 | Learn tab + inline "Why?" snippets | Done |
 | Settings (need, target wake, export/import, erase) | Done |
 | Persistence (JSON, local-only) | Done |
-| Zero permissions / offline | Done, verified via `aapt2 dump permissions` (empty) |
+| Zero permissions / offline | Done, verified via `apkanalyzer manifest print` (no INTERNET; only a self-scoped AndroidX receiver perm) |
 | No silent backup (`allowBackup="false"`) | Done |
 | **Debug build** | **Verified working** — assembles clean; user-installed earlier |
 | **Unit tests** | **Passing** — 25 JVM tests (SleepMath 14, EnergyModel 6, SessionFactory 5) |
-| **Release build (signed)** | **Wired** — reads git-ignored `keystore.properties` (D-018); keystore not yet created |
+| **Release build (signed)** | **Built & verified** — `app-release.apk` (1.4 MB), v2-signed (D-018); cert SHA-256 `85da1fc6…a069e0` |
 | **CI** | **None** |
 | F-Droid | Not started — see [`FDROID.md`](FDROID.md) |
 | GitHub repo | **Live** — `github.com/gh-mmq37/sleep-ledger` |
@@ -57,9 +57,12 @@ Do **not** silently fix these without reading the linked decision. Listed honest
 - **[to improve] No CSV export.** JSON only today; CSV is a roadmap item.
 - **[to improve] UI is untested.** Only `domain/` has unit tests, not Compose screens.
 - **[to improve] No CI.** Tests exist but nothing runs them automatically on push.
-- **[to do] Create the release keystore.** Signing is **wired** (D-018) but no keystore
-  exists yet — the maintainer must create `release.keystore` + `keystore.properties`. See
-  [`RELEASE.md`](RELEASE.md).
+- **[to improve] Two build warnings.** `JsonStore.kt:18` unused `runCatching` result;
+  `SettingsScreen.kt:90` deprecated Material 3 `Slider(value:…)` overload — migrate to the
+  `SliderState` variant. Non-blocking; surfaced by `:app:assembleRelease`.
+- **[done] Release keystore created** (2026-12-08). `release.keystore` + `keystore.properties`
+  exist locally and are git-ignored. **Back them up off-device** — irreplaceable for future
+  updates to the same `applicationId`. See [`RELEASE.md`](RELEASE.md).
 - **[to improve] Research not live-verified.** References in `SCIENCE.md` are canonical but
   were added without live web access; re-confirm DOIs/pages before publication. (D-017)
 - **[known] Model simplifications.** Fixed circadian template (no chronotype), naps stored but
@@ -74,6 +77,12 @@ Do **not** silently fix these without reading the linked decision. Listed honest
 ---
 
 ## Changelog
+
+### 1.0 (signed release built) — 2026-12-08
+- **Signed release built & verified:** `:app:clean :app:testDebugUnitTest :app:assembleRelease`
+  → BUILD SUCCESSFUL (9m44s). `app-release.apk` (1.4 MB) v2-signed, `versionCode=1`,
+  `versionName=1.0`, `allowBackup="false"`, no `INTERNET`. Cert SHA-256 `85da1fc6…a069e0`.
+  See [`RELEASE.md`](RELEASE.md) → Release history.
 
 ### Unreleased (values-alignment pass)
 - **Release signing wired** to a git-ignored `keystore.properties`; missing file → unsigned
