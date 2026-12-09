@@ -14,6 +14,7 @@ of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
 |---|---|
 | Core sleep math (need, debt, melatonin) | Done, documented, **unit-tested** |
 | Energy model + interactive curve | Done, documented, **unit-tested** |
+| Science framing & model | **Plan written** — reframe debt→pressure; adopt three-process model (TPMA). See [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) (D-020–D-023) |
 | Logging (add / **edit** / delete, with date) | Done |
 | History (grouped by date, edit/delete) | Done |
 | Learn tab + inline "Why?" snippets | Done |
@@ -41,7 +42,7 @@ This table records how reality measures up and what remains.
 | Data transportability | **Good** | JSON export/import works. Gaps: import **replaces** (no merge); **no CSV**; only schema v1 exercised. |
 | KISS / timelessness | **Good** | Tests guard the model, and CI runs them on every push/PR (D-019). |
 | Zero shipped third-party deps | **Strong** | JUnit is test-only and does not ship. |
-| Research over assumption | **Partial (honest)** | Canonical References added (D-017) but **not live-verified** from the sandbox; UX was built from training data, not fresh research (documented in D-015). |
+| Research over assumption | **Improving** | Load-bearing citations **live-verified** (2026-12-09); the audit found the app cited a *regulation* model (two-process) to justify an *alertness* output — corrected by the science plan, which adopts the three-process model (D-020–D-023). Implementation pending. |
 
 ## What works today (user-verified)
 
@@ -65,10 +66,14 @@ Do **not** silently fix these without reading the linked decision. Listed honest
 - **[done] Release keystore created** (2026-12-08). `release.keystore` + `keystore.properties`
   exist locally and are git-ignored. **Back them up off-device** — irreplaceable for future
   updates to the same `applicationId`. See [`RELEASE.md`](RELEASE.md).
-- **[to improve] Research not live-verified.** References in `SCIENCE.md` are canonical but
-  were added without live web access; re-confirm DOIs/pages before publication. (D-017)
+- **[partly done] Research now live-verified (2026-12-09).** Load-bearing citations in
+  `SCIENCE.md` were confirmed against live sources; some page ranges still need pinning, and the
+  app-invented constants (0.9 recency decay, 14-night window) must be tagged "design choice, not
+  literature." Plan in [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) §7. (D-017)
 - **[known] Model simplifications.** Fixed circadian template (no chronotype), naps stored but
-  not modelled, un-logged nights skipped. See [`SCIENCE.md`](SCIENCE.md#known-simplifications--caveats).
+  not modelled, un-logged nights skipped. **Superseded by the science plan** — chronotype setting,
+  gap handling, and a TPMA core are specified in [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md)
+  (D-020–D-023). See also [`SCIENCE.md`](SCIENCE.md#known-simplifications--caveats).
 
 ## Environment notes (the machine this was built on)
 
@@ -79,6 +84,22 @@ Do **not** silently fix these without reading the linked decision. Listed honest
 ---
 
 ## Changelog
+
+### Science plan (reframe + three-process model) — 2026-12-09
+- **Premise fix.** Audit found the app cited a sleep-*regulation* model (Borbély two-process) to
+  justify an *alertness* output, and presented "sleep need" as a knowable target and "sleep
+  debt" as owed hours — neither supported by the literature. Reframe: accounting → physiology.
+- **Adopted the three-process model (TPMA)** as the plan for the next release: Processes
+  S (homeostatic), C (circadian, 24 h + 12 h harmonic), W (sleep inertia); alertness = S + C,
+  minus W near waking. Debt ledger removed (Process S carries pressure across nights).
+- **TPMA constants pulled from the primary source** (Åkerstedt, Folkard & Portin 2004,
+  *Aviat Space Environ Med* 75(3 Suppl):A75–A83) — see `SCIENCE_PLAN.md` §2. Machine-extracted;
+  re-verify signs/subscripts against the printed table before coding.
+- **Decisions logged:** D-020 (reframe + TPMA), D-021 (honest uncertainty: bands + confidence),
+  D-022 (chronotype toggle), D-023 (sleep inertia shown contextually).
+- **New doc:** [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) — premise fix, TPMA spec, concept map,
+  nuance policy, implementation phases, values scorecard, references.
+- **Committed & pushed:** `a41ffda` on `main`.
 
 ### CI & docs sync — 2026-12-09
 - **CI added:** `.github/workflows/ci.yml` — on push to `main` and on pull requests, GitHub
