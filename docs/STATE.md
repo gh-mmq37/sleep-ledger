@@ -24,7 +24,7 @@ of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
 | **Debug build** | **Verified working** — assembles clean; user-installed earlier |
 | **Unit tests** | **Passing** — 25 JVM tests (SleepMath 14, EnergyModel 6, SessionFactory 5) |
 | **Release build (signed)** | **Built & verified** — `app-release.apk` (1.4 MB), v2-signed (D-018); cert SHA-256 `85da1fc6…a069e0` |
-| **CI** | **GitHub Actions** — debug APK + 25 JVM tests + offline-posture check on push/PR (D-019) |
+| **CI** | **GitHub Actions — green** — debug APK + 25 JVM tests + offline-posture check on push/PR (D-019) |
 | F-Droid | Not started — see [`FDROID.md`](FDROID.md) |
 | GitHub repo | **Live** — `github.com/gh-mmq37/sleep-ledger` |
 
@@ -85,6 +85,10 @@ Do **not** silently fix these without reading the linked decision. Listed honest
   Actions builds the debug APK, runs the 25 JVM unit tests, and verifies the offline posture
   on the built artifact (fails if `INTERNET` appears or `allowBackup` is not `false`).
   No signing secret required. (D-019)
+- **CI verified green:** the first run exposed a bug — `setup-android`'s `packages` input
+  must be **space-separated on one line** (a YAML block scalar `|` injected newlines and
+  collapsed the list into one invalid argument, failing "Set up Android SDK"). Fixed in
+  `ci.yml`; run #2 passed end-to-end (build + 25 tests + offline-posture check).
 - **Docs synced to reality:** STATE (tag pushed, not pending; CI now present) and FDROID
   (signing wired; `allowBackup=false`) and ROADMAP (CI + release signing moved to completed).
 

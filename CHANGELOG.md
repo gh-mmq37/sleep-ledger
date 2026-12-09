@@ -12,6 +12,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); this project use
   `INTERNET`; `allowBackup="false"`). Dependency-light and secret-free, so forks and pull
   requests run it unchanged. (D-019)
 
+### Fixed
+- CI: `android-actions/setup-android`'s `packages` input is now space-separated on a single
+  line. A YAML block scalar (`|`) had injected newlines, collapsing the three SDK packages
+  into one invalid argument and failing the "Set up Android SDK" step.
+
 ## [1.0] - 2026-12-08
 
 First signed release.
