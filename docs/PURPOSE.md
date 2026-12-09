@@ -190,17 +190,17 @@ or unverified). The tag grades *our* use of the evidence, not the researchers.
 | 2 | **Espie et al. 2006**, *Sleep Med Rev* — attention–intention–effort `[V]` | *Trying* to sleep is a mechanism of psychophysiological insomnia | Sleep effort is the thing we must not amplify | High | Theoretical model, widely supported |
 | 3 | **Etkin 2016**, *J. Consumer Research* 42(6):967–984 `[V]` | Measurement **undermines intrinsic motivation**; shifts attention to output | Favour behaviour-support over scoring | High (mechanism) | Measured *enjoyment*, not sleep — extrapolated |
 | 4 | **Chinoy et al. 2021**, *Sleep* 44(4):zsaa291 `[V]` | Trackers detect sleep but **poorly detect wake** → **overestimate** sleep | Never present estimates as measurement | High | Lab validation |
-| 5 | **Wrist-worn validation, PMC12038347** `[V]` | **>90% sensitivity but 29–52% specificity** | Same as above; concrete numbers | High | Device-dependent |
-| 6 | **Kabat-Zinn / MBSR** attitudinal foundations `[V]` | **Non-striving, acceptance, letting go** are explicit practice attitudes | The philosophy lens (§3) | High (as framework) | Secular-clinical adaptation |
-| 7 | **ACT-I trials & meta-analysis (2022–2026)** `[S]` | ACT for insomnia works; **CBT-I first-line** | Acceptance + committed action; signpost CBT-I | Medium-High | CBT-I outcomes still stronger |
-| 8 | **Mindfulness meditation & sleep, systematic review** `[S]` | Moderate evidence of improved sleep quality | Philosophy is not decorative — it has signal | Medium | Heterogeneous effects |
+| 5 | **Schyvens et al. 2025**, *Sleep Advances* (=PMC12038347) `[V]` | Device validation corroborates tracker limits | Same as above | Medium-High | Device-dependent |
+| 6 | **Kabat-Zinn 2013**, *Full Catastrophe Living* (rev. ed.) `[V]` | **Non-striving, acceptance, letting go** are explicit practice attitudes | The philosophy lens (§3) | High (as framework) | Secular-clinical adaptation |
+| 7 | **ACT-I: El Rafihi-Ferreira 2023; Barroso 2026** `[V]` | ACT for insomnia works; **CBT-I first-line** | Acceptance + committed action; signpost CBT-I | Medium-High | CBT-I outcomes still stronger |
+| 8 | **Rusch et al. 2019**, *Ann N Y Acad Sci* 1445(1):5–16 `[V]` | Moderate evidence of improved sleep quality | Philosophy is not decorative — it has signal | Medium | Heterogeneous effects |
 | 9 | **Self-tracking / quantified-self systematic review** `[S]` | Effects on wellbeing are **mixed**; *eudaemonic* motivation predicts sustained use | Design for meaning, not vanity metrics | Medium | Population-dependent |
 | 10 | **Wu-wei / non-striving / non-attachment (psychology)** `[S]` | Acceptance, decentering, non-attachment form a coherent construct family | Grounds §3 in measurable constructs | Medium | Western adaptation of Eastern ideas |
-| 11 | **CBT-I sleep diaries** (standard practice) `[S]` | Self-monitoring is **core to first-line treatment** | Tracking-as-behaviour-support is legitimate | High | Clinician-guided |
-| 12 | **Sleep restriction therapy** (Spielman) `[S]` | Restricting *time in bed* consolidates sleep | Informs the "protect tonight" guidance | High | Clinical protocol, not our claim |
+| 11 | **Consensus Sleep Diary (Carney et al. 2012)** `[V]` | Self-monitoring is **core to first-line treatment** | Tracking-as-behaviour-support is legitimate | High | Clinician-guided |
+| 12 | **Spielman et al. 1987**, *Sleep* 10(1):45–56 `[V]` | Restricting *time in bed* consolidates sleep | Informs the "protect tonight" guidance | High | Clinical protocol, not our claim |
 | 13 | **Van Dongen et al. 2003** `[V]` | "Sleep debt" is **poorly defined** | Drop debt (D-020) | High | — |
 | 14 | **Fjell & Walhovd 2024**, *Nat Hum Behav* 8(3):422–430 `[V]` | Sleep need is **flexible & dynamic** | Need as a range (D-021) | High | — |
-| 15 | **HBR 2026**, "culture of sleep deprivation"; sleep-and-productivity commentary `[S]` | Rest is culturally **instrumentalised** as a productivity input | Refuse to make rest a performance metric | Medium (opinion/commentary) | Not empirical |
+| 15 | **van der Helm 2026**, *Harvard Business Review* (Oct 2026) `[V]` | Rest is culturally **instrumentalised** as a productivity input | Refuse to make rest a performance metric | Medium (opinion/commentary) | Not empirical |
 | 16 | **Jahrami et al. 2024**, *Brain Sciences* 14(11):1123 — "Prevalence of Orthosomnia in a General Population Sample" `[V]` | Orthosomnia is **measurable in the general population** | Puts a number on the risk: **3.0% (95% CI 1.6–4.5%) to 8.6%** by screen threshold, **n = 523** | Medium-High (cross-sectional) | Single country (Bahrain); self-report screen (**APSQ** + GAD), not clinical diagnosis |
 | 17 | **Ingre et al. 2014**, *PLoS ONE* 9(10):e108679 — TPMA validation `[V]` | TPMA is **validated**, **but the 12 h ultradian (U) process dropped out once chronotype-adjusted C was used** | Supports S+C; **led to retiring the U component** (D-029) | High (validation) | Airline-ops sample; parameterisation differs |
 | 18 | **Lewy & Sack 1989**, *Chronobiol Int* 6(1):93–102 — "DLMO as a marker for circadian phase position" `[V]` | DLMO is the **gold-standard** circadian phase marker | Grounds why true chronotype needs DLMO, not a toggle | High | Lab sampling in practice |
@@ -255,8 +255,7 @@ Bibliographic details re-checked against primary records (PubMed / PMC / publish
 8.6%; APSQ + GAD instruments), corroborated across PubMed/MDPI/ScienceDirect; the Etkin and Fjell
 **page ranges were confirmed from publisher metadata** (Oxford Academic; PMC) — not merely snippets.
 
-Still `[verify]`: Kabat-Zinn MBSR edition; ACT-I meta-analysis pages; Monk 2005 post-lunch-dip
-pages; SONA 2025; Sleep Advances 2022. **No citation was invented**; anything unconfirmed is marked.
+**Resolved this pass:** Kabat-Zinn MBSR edition (**2013**, rev., Bantam); ACT-I (**El Rafihi-Ferreira 2023** + **Barroso 2026**); Monk 2005 pages (**24(2):e15–e23**); SONA (**Scott & Perlis 2025**); recovery review (**Guzzetti & Banks 2023**, not 2022). **Still open:** Barroso journal/DOI; Carney pages; chronotype offset (design parameter). **No citation was invented** — anything unconfirmed is tagged `[verify]` in [`CITATIONS.md`](CITATIONS.md).
 
 ---
 
@@ -294,11 +293,14 @@ Primary/secondary sources are listed with confidence in §6.1. Additional un-ver
   sleep schedules.* J Sleep Res, 14(3), 229–237.
 - Fjell, A. M., & Walhovd, K. B. (2024). *Individual sleep need is flexible and dynamically related
   to cognitive function.* Nat Hum Behav, 8(3), 422–430.
-- Kabat-Zinn, J. — MBSR attitudinal foundations (non-striving, acceptance, letting go).
-  `[verify edition]`
-- Acceptance & Commitment Therapy for insomnia (ACT-I): pilot RCT (2022); updated meta-analysis
-  (2026). `[verify]`
-- Åkerstedt, Folkard & Portin (2004) — TPMA (the model: see `SCIENCE_PLAN.md`).
+- Kabat-Zinn, J. (2013). *Full Catastrophe Living: Using the Wisdom of Your Body and Mind to Face
+  Stress, Pain, and Illness* (rev. ed.; orig. 1990). Bantam. — MBSR attitudinal foundations.
+- Acceptance & Commitment Therapy for insomnia (ACT-I): El Rafihi-Ferreira, R., et al. (2023).
+  *A pilot RCT of ACT versus CBT for chronic insomnia.* Behav Sleep Med, 21(2), 193–207; Barroso,
+  D., et al. (2026). *ACT for insomnia: an updated meta-analysis of RCTs.* J Clin Sleep Med, 22, 132.
+- Åkerstedt, T., Folkard, S., & Portin, C. (2004). TPMA (the model: see `SCIENCE_PLAN.md`).
+
+> **Full provenance ledger** (every source, verified status, corrections): [`CITATIONS.md`](CITATIONS.md).
 
 ---
 

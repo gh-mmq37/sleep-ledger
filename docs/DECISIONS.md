@@ -198,7 +198,8 @@ moves from *weak* to *aligned*. Thresholds are unit-tested.
 **Context.** The circadian template was fixed for everyone, so peaks/dips could be wrong by
 *hours* for genuine larks/owls (SCIENCE.md caveat #1).
 **Decision.** Add an **Early / Intermediate / Late** setting that **phase-shifts the Process C
-acrophase** (and, transitively, the U dip, which is tied 3 h off C). UI states plainly that this
+acrophase** (and, transitively, the U dip, which is tied 3 h off C — *superseded: U was later
+**retired**, **D-029**; C now carries a 12 h harmonic*). UI states plainly that this
 is **population-typical, not measured** — real chronotype needs DLMO or the MEQ.
 **Consequences.** Directly addresses the chronotype gap with minimal UX friction. A future MEQ
 questionnaire could replace the coarse toggle without changing the model interface.
@@ -302,3 +303,21 @@ chronotype-adjusted C, it is dropped too.
 defensible lineage (harmonic of C, per the evidence). `SCIENCE_PLAN.md` §2/§2.1/§2.2a/§9/§11
 updated; the constants table now marks U retired. Closes the "U earns its place?" question raised by
 the D-028 verification pass.
+
+## D-030: Citation verification pass 2 — full provenance ledger
+**Context.** After the framing reframe (D-024–D-027) and the first citation fix (D-028), every
+source across the docs was re-checked against primary records (PubMed / Europe PMC / Semantic
+Scholar + publisher metadata) and consolidated into a single ledger.
+**Decision.** Adopt [`docs/CITATIONS.md`](CITATIONS.md) as the **master provenance ledger**
+(claim → source → verified? → confidence), superseding the scattered per-doc reference lists. Name
+the exercise a **verification pass**, *not* a PRISMA systematic review (we confirmed the works we
+cite; we did not exhaustively search the field).
+**Corrections applied.** (1) Recovery-sleep review is **Guzzetti & Banks (2023)**, *Sleep Adv* 4,
+zpac044 — was misdated "2022". (2) "PMC12038347" → **Schyvens et al. (2025)**, *Sleep Advances*.
+(3) Vague "Burgess et al. 2019" → **Lewy & Sack 1989** + **Burgess & Eastman 2005**. (4) "Standard
+circadian alertness literature" → **Åkerstedt & Folkard (1995)** + **Monk (2005)**. (5) Kabat-Zinn
+edition resolved (**2013**, rev., Bantam). (6) ACT-I pinned (**El Rafihi-Ferreira 2023**;
+**Barroso 2026**). (7) Removed the stale **U-phase** reference in the chronotype section (D-029).
+**Consequences.** Remaining open items are explicitly `[verify]` (Barroso journal/DOI; Carney pages;
+chronotype offset as design parameter; the OCR caveat in `SCIENCE_PLAN.md` §2.1). `SCIENCE.md`,
+`SCIENCE_PLAN.md`, and `PURPOSE.md` reference lists updated to point at the ledger.

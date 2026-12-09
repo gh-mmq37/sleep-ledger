@@ -86,6 +86,15 @@ Do **not** silently fix these without reading the linked decision. Listed honest
 
 ## Changelog
 
+### Citation verification pass 2 + provenance ledger — 2026-12-09
+- New **`docs/CITATIONS.md`**: master ledger (claim → source → verified → confidence). (D-030)
+- Fixed: recovery review is **Guzzetti & Banks 2023** (Sleep Adv 4:zpac044), was "2022";
+  "PMC12038347" → **Schyvens et al. 2025**; vague "Burgess 2019" → **Lewy & Sack 1989** +
+  **Burgess & Eastman 2005**; pinned "circadian alertness" → **Åkerstedt & Folkard 1995** +
+  **Monk 2005**; Kabat-Zinn edition **2013**; ACT-I **El Rafihi-Ferreira 2023** + **Barroso 2026**.
+- Removed stale U-phase reference in chronotype section (D-029). Named a **verification pass**,
+  not PRISMA. Open items tagged `[verify]` in the ledger.
+
 ### Resolved: Ultradian (U) process retired — 2026-12-09
 - The post-lunch dip is the **12 h harmonic of the circadian clock** (C), not a separate
   oscillator (Monk 2005; Ingre 2014: standalone U drops out under chronotype-adjusted C).

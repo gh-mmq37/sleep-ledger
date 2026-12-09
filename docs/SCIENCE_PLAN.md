@@ -158,7 +158,7 @@ as *"our design,"* never attributed to the literature.
 | Sleep debt | **Sleep pressure** | low / moderate / high + trend | Borbély Process S |
 | Energy % | **Energy index** | 0–100 relative curve | TPMA Process C |
 | Peak time (point) | **Chronotype-shifted window** | range, user-adjustable | chronotype literature (§6) |
-| "Repay debt" | **"Ease pressure / protect tonight"** | guidance, not arithmetic | recovery asymmetry (Sleep Advances 2022) |
+| "Repay debt" | **"Ease pressure / protect tonight"** | guidance, not arithmetic | recovery asymmetry (Guzzetti & Banks 2023) |
 
 The math is largely reused; **labels, units, and framing** change from accounting to physiology.
 
@@ -185,7 +185,7 @@ primary UI, and the README/Science copy. (See **D-020**.)
 
 Rationale:
 - **Accuracy:** the construct is poorly defined (Van Dongen 2003); recovery is not 1:1
-  (Sleep Advances 2022).
+  (Guzzetti & Banks 2023).
 - **Mental health:** debt framing invites guilt/anxiety and feeds **orthosomnia** —
   preoccupation with a "perfect" sleep number (Baron et al. 2017, *JCSM* 13(2):351–354).
   Pressure language is deliberately neutral and non-judgmental.
@@ -225,19 +225,20 @@ Bands everywhere the science is a range:
 ## 6. Chronotype (fixes the "peak can be hours wrong" gap)
 
 An **Early / Intermediate / Late** setting that **phase-shifts the Process C acrophase** by a
-typical offset (~±1–2 h, verify magnitude) and, consequently, U's phase (which is tied 3 h off
-C). Honest caveat in UI: population-typical, **not measured** — true chronotype needs DLMO
+typical offset (~±1–2 h, design parameter, not a single-source constant). Honest caveat in UI: population-typical, **not measured** — true chronotype needs DLMO
 (canonical marker: **Lewy & Sack 1989**; practical estimation: **Burgess & Eastman 2005**, *J Sleep Res*) or the MEQ. (See **D-022**.)
 
 ---
 
 ## 7. Reference hygiene
 
-- Replace the vague "Burgess et al. 2019" entry with **Burgess & Eastman 2005**.
-- Pin the "circadian alertness literature (to verify)" entry to **Åkerstedt & Folkard**.
-- Add **page numbers**; tag every app-invented constant (display coefficients) explicitly as
-  **"design choice, not literature."**
-- Add a **provenance table** to `SCIENCE.md`: claim → source → verified? → confidence.
+- ✅ Replaced the vague "Burgess et al. 2019" entry with **Burgess & Eastman 2005**.
+- ✅ Pinned the "circadian alertness literature" entry to **Åkerstedt & Folkard (1995, 2004)** +
+  **Monk (2005)**.
+- ✅ Added **page numbers / DOIs**; every app-invented constant is tagged **"design choice, not
+  literature."**
+- ✅ Added a **provenance ledger**: [`docs/CITATIONS.md`](CITATIONS.md) — claim → source →
+  verified? → confidence. *(D-030)*
 
 ---
 
@@ -310,15 +311,15 @@ recorded as a numbered decision.
 - Watson, N. F., et al. (2015). *Recommended Amount of Sleep for a Healthy Adult* (AASM/SRS). Sleep, 38(6), 843–844.
 - Van Dongen, H. P. A., et al. (2003). *Sleep debt: Theoretical and empirical issues.* Sleep and Biological Rhythms, 1, 5–13.
 - Fjell, A. M., & Walhovd, K. B. (2024). *Individual sleep need is flexible and dynamically related to cognitive function.* Nat Hum Behav, 8(3), 422–430.
-- SONA theory (2025). *Sleep Opportunity, Need and Ability.* J Sleep Res. *(need "cannot currently be directly measured")*
+- Scott, H., & Perlis, M. (2025). *The Sleep Opportunity, Need and Ability (SONA) Theory.* J Sleep Res, 34. *(need "cannot currently be directly measured")*
 - Lewy, A. J., & Sack, R. L. (1989). *The dim light melatonin onset (DLMO) as a marker for circadian phase position.* Chronobiol Int, 6(1), 93–102.
 - Burgess, H. J., & Eastman, C. I. (2005). *The dim light melatonin onset following fixed and free sleep schedules.* J Sleep Res, 14(3), 229–237.
 - Ingre, M., et al. (2014). *Validating and Extending the Three Process Model of Alertness in Airline Operations.* PLoS ONE, 9(10), e108679. *(U caveat, §2)*
-- Recovery-sleep review (2022). *Dynamics of recovery sleep from chronic sleep restriction.* Sleep Advances. *(recovery not 1:1)*
+- Guzzetti, J. R., & Banks, S. (2023). *Dynamics of recovery sleep from chronic sleep restriction.* Sleep Advances, 4, zpac044. doi:10.1093/sleepadvances/zpac044 *(recovery not 1:1)*
 - Monk, T. H. (2005). *The post-lunch dip in performance.* Clin Sports Med, 24(2), e15–e23. *(dip = 12 h harmonic of the circadian system)*
 - PLoS ONE (2015). *Afternoon nap and bright light exposure improve cognitive flexibility post lunch*, 10(5):e0125359. *(corroborates: dip reflects the 12 h harmonic, not meal)* `[verify author]`
 - Hilditch, C. J., & McHill, A. W. (2019). *Sleep inertia: current insights.* Nat Sci Sleep, 11, 155–165.
-- Kitamura, S., et al. (2016). *Sci Rep.* *(need-estimation concept)*
+- Kitamura, S., et al. (2016). *Estimating individual optimal sleep duration and potential sleep debt.* Sci Rep, 6, 35812. doi:10.1038/srep35812 *(need-estimation concept)*
 
 **Purpose & framing evidence** (full table with confidence in [`PURPOSE.md`](PURPOSE.md) §6.1):
 - Baron, K. G., et al. (2017). *Orthosomnia: Are Some Patients Taking the Quantified Self Too
@@ -326,11 +327,17 @@ recorded as a numbered decision.
 - Espie, C. A., et al. (2006). *The attention–intention–effort pathway …* Sleep Med Rev, 10(4).
 - Etkin, J. (2016). *The Hidden Cost of Personal Quantification.* J Consumer Research, 42(6).
 - Chinoy, E. D., et al. (2021). *Performance of seven consumer sleep-tracking devices …* Sleep, 44(4).
-- Kabat-Zinn, J. — MBSR attitudinal foundations. ACT-for-insomnia trials (CBT-I first-line).
+- Kabat-Zinn, J. (2013). *Full Catastrophe Living* (rev. ed.; orig. 1990). Bantam. — MBSR
+  attitudinal foundations.
+- ACT for insomnia: El Rafihi-Ferreira, R., et al. (2023). *… pilot RCT of ACT vs CBT for chronic
+  insomnia.* Behav Sleep Med, 21(2), 193–207; Barroso, D., et al. (2026). *… updated meta-analysis
+  of RCTs.* J Clin Sleep Med, 22, 132. (CBT-I remains first-line — D-026.)
 
-**To verify before coding:** Åkerstedt & Folkard (1990 / 1995) exact TPMA formulations;
-chronotype phase-offset magnitude; exact page ranges throughout; the OCR caveat in §2.1;
-Chinoy et al. 2021 page/number; Kabat-Zinn MBSR edition.
+**Verification status (2026-12-09):** ✅ Åkerstedt & Folkard (1995) = Sleep 18(1):1–6;
+✅ Chinoy 2021 = Sleep 44(4):zsaa291; ✅ Kabat-Zinn MBSR = *Full Catastrophe Living* (rev. ed.,
+2013, Bantam); ✅ Hirshkowitz 2015 pages confirmed 40–43. **Still open:** chronotype phase-offset
+magnitude (design parameter, not a single source); the **OCR caveat** in §2.1 (re-read the printed
+table before coding). Full ledger: [`CITATIONS.md`](CITATIONS.md).
 
 ---
 

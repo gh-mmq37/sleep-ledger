@@ -134,35 +134,43 @@ early-morning part of the curve; a unit test now guards this.)
 
 ## References
 
-Canonical works behind the model. These are standard, publicly documented sources — cite
-them, don't copy from them (clean-room). **Verification note:** live web access was not
-available in the build sandbox when this section was added, so these are recorded from
-established knowledge and should be re-confirmed (page/DOI) before any formal publication.
-Entries marked *(to verify)* are the ones worth double-checking first.
+Canonical works behind the model. Standard, publicly documented sources — cite them, don't copy
+from them (clean-room). **Verified 2026-12-09** against primary records (PubMed / Europe PMC /
+publisher metadata); full provenance ledger in [`CITATIONS.md`](CITATIONS.md).
 
 **Two-process model**
 - Borbély, A. A. (1982). *A two process model of sleep regulation.* Human Neurobiology,
   1(3), 195–204.
 - Borbély, A. A., Daan, S., Wirz-Justice, A., & Deboer, T. (2016). *The two-process model of
-  sleep regulation: a reappraisal.* Journal of Sleep Research, 25(2), 131–143.
+  sleep regulation: a reappraisal.* Journal of Sleep Research, 25(2), 131–143. doi:10.1111/jsr.12371
+
+**Three-process model (TPMA)**
+- Åkerstedt, T., & Folkard, S. (1995). *Validation of the S and C components of the three-process
+  model of alertness regulation.* Sleep, 18(1), 1–6. doi:10.1093/sleep/18.1.1
+- Åkerstedt, T., Folkard, S., & Portin, C. (2004). *Predictions from the three-process model of
+  alertness.* Aviation, Space, and Environmental Medicine, 75(3, Suppl.), A75–A83.
 
 **Recommended sleep duration**
 - Hirshkowitz, M., et al. (2015). *National Sleep Foundation's sleep time duration
   recommendations: methodology and results summary.* Sleep Health, 1(1), 40–43.
+  doi:10.1016/j.sleh.2014.12.010
 - Watson, N. F., et al. (2015). *Recommended Amount of Sleep for a Healthy Adult* (AASM/SRS
-  consensus). Sleep, 38(6), 843–844.
+  consensus). Sleep, 38(6), 843–844. doi:10.5665/sleep.4716
 
 **Melatonin timing / DLMO**
-- Burgess, H. J., et al. (2019). *The Dim Light Melatonin Onset (DLMO) and its use (to
-  verify).* Chronobiology research on melatonin onset relative to habitual sleep.
+- Lewy, A. J., & Sack, R. L. (1989). *The dim light melatonin onset (DLMO) as a marker for
+  circadian phase position.* Chronobiology International, 6(1), 93–102.
+- Burgess, H. J., & Eastman, C. I. (2005). *The dim light melatonin onset following fixed and free
+  sleep schedules.* Journal of Sleep Research, 14(3), 229–237.
 
 **Caffeine and sleep**
 - Drake, C., et al. (2013). *Caffeine effects on sleep taken 0, 3, or 6 hours before going to
   bed.* Journal of Clinical Sleep Medicine, 9(11), 1195–1200.
 
 **Circadian alertness / dip**
-- Standard circadian alertness literature (early-morning trough, post-lunch dip, evening
-  second wind). *(to verify — exact source not pinned.)*
+- Åkerstedt & Folkard (1995) for the S/C validation (above); **Monk, T. H. (2005).** *The
+  post-lunch dip in performance.* Clinics in Sports Medicine, 24(2), e15–e23 — the dip is the
+  **12 h harmonic of the circadian system** (see `SCIENCE_PLAN.md` §2.2a).
 
 > Reminder: the **specific constants** in this app (decay 0.9, 75th-percentile need, 120-min
 > melatonin window, energy coefficients) are **this project's own illustrative design**, not
