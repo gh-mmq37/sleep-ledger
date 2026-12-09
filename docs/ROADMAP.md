@@ -5,11 +5,11 @@ grouped by theme and marked with a rough effort/impact sense.
 
 Legend: **[S]** small, **[M]** medium, **[L]** large.
 
-> **⚠ Being re-baselined to the reframe (D-020–D-029).** Many items below predate the
-> *mirror-not-scoreboard* direction. Anything that implies a **score, streak, grade, or target**
-> is now **out of scope** (guardrails G1–G10, [`PURPOSE.md`](PURPOSE.md) §4). The model moves to
-> **TPMA** ([`SCIENCE_PLAN.md`](SCIENCE_PLAN.md)) and **chronotype personalization is now
-> scheduled** (Phase 4, D-022) rather than a maybe.
+> **⚠ Re-baselined to the reframe (D-020–D-037).** The **TPMA core shipped** in Phase 1+2
+> (`A = S + C` — [`SCIENCE.md`](SCIENCE.md)). Anything that implies a **score, streak, grade, or
+> target** is **out of scope** (guardrails G1–G10, [`PURPOSE.md`](PURPOSE.md) §4). Remaining model
+> phases: **chronotype** (Phase 4, D-022), **gap handling** (Phase 5), and the **honesty UI**
+> (Phase 3) — plan in [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md).
 
 ---
 
@@ -53,8 +53,8 @@ Legend: **[S]** small, **[M]** medium, **[L]** large.
 
 - **Explainability as a feature.** Every number has a tap-to-explain. Most competitors hide
   their math; make ours a selling point.
-- **"What-if" simulator.** Let the user drag a hypothetical bedtime and see tomorrow's **sleep
-  pressure** and energy curve update live. Great teaching tool, cheap to build on the existing model.
+- **"What-if" simulator.** Let the user drag a hypothetical bedtime and see tomorrow's **homeostatic
+  alertness** and energy curve update live. Great teaching tool, cheap to build on the existing model.
 - ~~**Debt repayment planner.**~~ *(Cut — framing sleep as a debt to "repay" against a deadline is a target, against guardrails G1/G5, D-024. See [`PURPOSE.md`](PURPOSE.md) §5.)*
 - **Honest uncertainty.** Show ranges or confidence, not false precision.
 - **No dark patterns.** No streaks that shame you, no paywall, no engagement metrics.
@@ -83,6 +83,8 @@ Rule of thumb: *if a new user can't understand the app in two minutes, something
 
 ## Recently completed
 
+- [x] **TPMA core** (Phase 1+2): `A = S + C` — homeostatic alertness replaces the debt ledger;
+      energy index shown as bands; Process W and the 12 h harmonic dropped (D-020, D-034, D-036, D-037).
 - [x] CI: GitHub Actions builds the debug APK + runs the domain unit tests on push/PR, and
       asserts the offline posture (no `INTERNET`, `allowBackup="false"`) on the built APK. (D-019)
 - [x] Release signing wired via a git-ignored `keystore.properties`; a missing file leaves the

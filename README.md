@@ -1,22 +1,22 @@
 # Sleep Ledger
 
-An open-source, offline, **zero-permission** sleep-debt and energy tracker for Android.
+An open-source, offline, **zero-permission** sleep tracker for Android.
 
 Sleep Ledger helps you understand two things about your sleep that most trackers ignore:
-**how much sleep you owe yourself** (sleep debt) and **when your energy will peak and dip
-today** (a circadian energy forecast). It is built on published sleep science, runs entirely
-on your device, and asks for no permissions at all.
+**where you are in your sleep–wake rhythm** (homeostatic alertness) and **when your energy
+will peak and dip today** (a circadian energy forecast). It is built on published sleep science,
+runs entirely on your device, and asks for no permissions at all.
 
-> **⚠ Status — the model is being reframed (planned, not yet shipped).** The v1.0 app implements a
-> *sleep-debt* ledger + *Energy Potential*. We've locked a reframe toward **acceptance and
-> physiology** — *"mirror, not scoreboard"* (no scores, streaks, or grades; **ranges, not
-> targets**). Watch for **debt → homeostatic alertness** and **Energy % → energy index**, and a
-> three-process (TPMA) model. The plan lives in [`docs/SCIENCE_PLAN.md`](docs/SCIENCE_PLAN.md) and
-> [`docs/PURPOSE.md`](docs/PURPOSE.md); decisions **D-020–D-031 are locked**. The description below
-> still reflects **v1.0**.
+> **⚠ Status — model reframe shipped (Phase 1+2).** The app now implements the **three-process
+> model of alertness (TPMA)**, reduced to its core **`A = S + C`**: **homeostatic alertness**
+> replaces the old "sleep-debt" ledger, and **energy %** is now the **energy index**, shown as
+> *bands* (no scores, streaks, or grades; **ranges, not targets** — *"mirror, not scoreboard"*).
+> Chronotype, gap handling, and the honesty UI are the remaining phases. Model:
+> [`docs/SCIENCE.md`](docs/SCIENCE.md); plan: [`docs/SCIENCE_PLAN.md`](docs/SCIENCE_PLAN.md)
+> (decisions **D-020–D-037**).
 
 > **Clean-room & honest by design.** Sleep Ledger reimplements *public, documented* sleep
-> science — sleep-debt accounting and the two-process model of alertness (Borbely). It is
+> science — the three-process model of alertness (TPMA). It is
 > **not** a clone of any commercial app: no proprietary algorithms, no copied text, no
 > network calls. Its numbers are a transparent, open model, so they will differ from other
 > products. It is a guide to your patterns, **not a medical device**.
@@ -28,10 +28,10 @@ on your device, and asks for no permissions at all.
 Most sleep apps try to *stage* your sleep or hand you an opaque "sleep score." Sleep Ledger
 takes a different, simpler, and more explainable angle:
 
-- **Sleep debt** — the running total of sleep you've missed versus what you need, weighted
-  toward recent nights.
-- **Energy Potential** — a 0-100 forecast of your alertness across the day, combining your
-  body clock, time awake, and sleep debt.
+- **Homeostatic alertness** — where you are in your sleep–wake rhythm: high after sleep, easing
+  while you're awake, repairing each night.
+- **Energy index** — a relative forecast of your alertness across the day, combining your body
+  clock with your homeostatic alertness. Shown as a **band** (Lower / Steady / Higher), never a score.
 
 Every number is explained in-app (the **Learn** tab and inline "Why?" snippets), so you can
 see the reasoning rather than trust a black box.
@@ -51,10 +51,10 @@ These shape every decision — see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md
 ## Features
 
 - **Manual sleep logging** — bedtime + wake time, with a date, and full **edit/delete**.
-- **Personal sleep need** — estimated from your own history, or set manually.
-- **Rolling, recency-weighted 14-night sleep debt.**
-- **Energy Potential (0-100)** with an interactive **24-hour curve** — drag your thumb across
-  it to read the value at any hour.
+- **Personal sleep need** — estimated from your own history, shown as a **range**, or set manually.
+- **Homeostatic alertness** — derived from your logged nights (no separate "debt" ledger).
+- **Energy index** with an interactive **24-hour curve** — drag your thumb across it to read any
+  hour. Headline form is a **band**, not a number.
 - **Melatonin window** and **recommended bedtime / caffeine cutoff** derived from your habits.
 - **Learn tab** — plain-language explanations of the science, with sources.
 - **Local-first storage** — a single JSON file in app-private storage.
@@ -88,9 +88,10 @@ live in [`docs/BUILD.md`](docs/BUILD.md). The short version:
 
 ## Testing
 
-The pure `domain/` layer (`SleepMath`, `EnergyModel`, `SessionFactory`) is covered by JVM
-unit tests under `app/src/test/`. Run them with `./gradlew :app:testDebugUnitTest`. The UI is
-not yet covered — see [`docs/STATE.md`](docs/STATE.md).
+The pure `domain/` layer (`SleepMath`, `Homeostat`, `EnergyModel`, `SessionFactory`, science-copy
+checks) is covered by **36 JVM unit tests** under `app/src/test/`, run in CI on every push/PR.
+Run them with `./gradlew :app:testDebugUnitTest`. The UI is not yet covered — see
+[`docs/STATE.md`](docs/STATE.md).
 
 ## Privacy
 
@@ -110,8 +111,8 @@ AI agent or a new maintainer picking this up, start with
 | Doc | What's in it |
 |---|---|
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Module layout, data flow, layers, values & principles |
-| [`docs/SCIENCE.md`](docs/SCIENCE.md) | The **shipped v1.0** model, formulas, constants, sources, caveats |
-| [`docs/SCIENCE_PLAN.md`](docs/SCIENCE_PLAN.md) | **Model reframe (TPMA):** homeostatic alertness, energy index, phases, honesty policy |
+| [`docs/SCIENCE.md`](docs/SCIENCE.md) | The **shipped model** (TPMA `A = S + C`), formulas, constants, sources, caveats |
+| [`docs/SCIENCE_PLAN.md`](docs/SCIENCE_PLAN.md) | **Forward-looking plan** for the remaining TPMA phases (chronotype, gaps, honesty UI) |
 | [`docs/PURPOSE.md`](docs/PURPOSE.md) | **Why the app exists** — acceptance philosophy, guardrails, anti-features |
 | [`docs/CITATIONS.md`](docs/CITATIONS.md) | **Master provenance ledger** — every source, claim → citation → confidence |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Why things are the way they are (decision log) |

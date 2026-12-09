@@ -14,7 +14,7 @@ of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
 |---|---|
 | Core sleep math (need, debt, melatonin) | Done, documented, **unit-tested** |
 | Energy model + interactive curve | Done, documented, **unit-tested** |
-| Science framing & model | **v2 core shipped** — TPMA **`A = S + C`**; debt→**homeostatic alertness**, energy%→**energy index**, need→**range**. See [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) / [`V2_SPEC.md`](V2_SPEC.md) (D-020–D-037) |
+| Science framing & model | **v2 core shipped** — TPMA **`A = S + C`**; debt→**homeostatic alertness**, energy%→**energy index**, need→**range**. Shipped in [`SCIENCE.md`](SCIENCE.md); plan in [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) (D-020–D-037) |
 | Purpose & philosophy | **Plan written** — acceptance reframe (mirror, not scoreboard); guardrails + anti-features. See [`PURPOSE.md`](PURPOSE.md) (D-024–D-027) |
 | Logging (add / **edit** / delete, with date) | Done |
 | History (grouped by date, edit/delete) | Done |
@@ -40,8 +40,8 @@ debt→**homeostatic alertness**, energy%→**energy index**, need→**range**, 
 `SCIENCE.md` now documents the shipped model. Full plan: `SCIENCE_PLAN.md` §9.
 
 **Next: Phase 3 (honesty UI) → 4 (chronotype) → 5 (gap handling) → H (hygiene).** Remaining
-housekeeping: fold **`V2_SPEC.md`** into `README`/`ARCHITECTURE`/`ROADMAP` and delete it (its own
-instruction), and remove the transient `scratch/`. Decisions **D-020–D-037 are locked.**
+housekeeping: remove the transient `scratch/` draft. (**`V2_SPEC.md`** was folded into
+`README`/`ARCHITECTURE`/`ROADMAP` and deleted.) Decisions **D-020–D-037 are locked.**
 
 ---
 

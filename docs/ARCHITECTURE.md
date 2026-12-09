@@ -28,8 +28,9 @@ app/
         JsonStore.kt             # JSON (de)serialization to app-private storage
         SleepRepository.kt       # single source of truth; Compose-observable
       domain/                    # pure logic, no Android imports (testable)
-        SleepMath.kt             # need, debt, bedtime, melatonin window, labels
-        EnergyModel.kt           # two-process energy curve + peak/dip
+        SleepMath.kt             # need range, bedtime, melatonin window, labels
+        Homeostat.kt             # Process S: homeostatic alertness (recomputed from history)
+        EnergyModel.kt           # TPMA core A = S + C; energy index curve + peak
         SessionFactory.kt        # build sessions from times-of-day + a date
         Format.kt                # duration/clock formatting helpers
         ScienceContent.kt        # the Learn-tab content + inline snippets
@@ -53,7 +54,7 @@ ui/  --reads-->  data/ (SleepRepository.state)
  |                    |
  |                    +--writes--> JsonStore --> sleep_ledger.json
  |
- +--calls-->  domain/ (SleepMath, EnergyModel, SessionFactory)  [pure functions]
+ +--calls-->  domain/ (SleepMath, Homeostat, EnergyModel, SessionFactory)  [pure functions]
 ```
 
 - **`domain/`** imports nothing from `data/` except the plain data classes
@@ -98,6 +99,14 @@ A single file: `filesDir/sleep_ledger.json`.
 
 Export uses the same JSON (pretty-printed, indent=2). Import replaces the entire state.
 
+## Derived state (not persisted)
+
+Nothing the model computes is stored. **Homeostatic alertness (Process S)** is replayed
+deterministically from the logged `sessions` on demand (D-035): seed at the earliest main sleep
+onset, run the sleep branch to wake, run the wake branch forward, continue session by session. The
+**energy index** and its 24 h curve derive from S and the circadian term. Because none of this is
+persisted, the JSON schema is unaffected by model changes (it stays **v1**).
+
 ## Privacy model
 
 - `AndroidManifest.xml` declares **no permissions** — not even `INTERNET`.
@@ -113,8 +122,9 @@ Export uses the same JSON (pretty-printed, indent=2). Import replaces the entire
 | File | Responsibility |
 |---|---|
 | `data/SleepRepository.kt` | The single source of truth; all mutations go through here |
-| `domain/SleepMath.kt` | Sleep need, debt, bedtime, melatonin window, caffeine cutoff |
-| `domain/EnergyModel.kt` | The 0-100 energy curve and its peak/dip |
+| `domain/SleepMath.kt` | Sleep-need range, bedtime, melatonin window, caffeine cutoff |
+| `domain/Homeostat.kt` | Process S (homeostatic alertness), recomputed from history |
+| `domain/EnergyModel.kt` | TPMA core `A = S + C`; the energy index curve and its peak |
 | `domain/SessionFactory.kt` | Turn "bedtime + waketime + date" into a `SleepSession` |
 | `ui/EnergyChart.kt` | The interactive scrub-to-read chart |
 | `ui/LogSleepDialog.kt` | The add/edit form (shared by Home and History) |
@@ -128,10 +138,11 @@ test-only — it is **not** packaged in the APK). Run them with:
 ./gradlew :app:testDebugUnitTest
 ```
 
-Coverage today: `SleepMath` (need, recency-weighted debt, melatonin circular mean, labels),
-`EnergyModel` (bounds, debt penalty, curve shape, pre-wake behaviour) and `SessionFactory`
-(time parsing, cross-midnight sessions). The **UI / Compose layer is not yet covered**, and
-there is **no CI** — both are known gaps tracked in [`STATE.md`](STATE.md).
+Coverage today: `SleepMath` (need range, melatonin circular mean, labels), `Homeostat` (Process S
+branches + carry-over), `EnergyModel` (bounds, bands, curve shape, no wake spike — D-036), and
+`SessionFactory` (time parsing, cross-midnight sessions) — **36 tests**, run in **CI** on every
+push/PR (D-019). The **UI / Compose layer is not yet covered** — a known gap tracked in
+[`STATE.md`](STATE.md).
 
 ## Values & design principles (the non-negotiables)
 
@@ -141,7 +152,7 @@ documented decision in [`DECISIONS.md`](DECISIONS.md).
 1. **Offline & private by construction.** No network code exists; the manifest has zero
    permissions; `allowBackup="false"` so data is never silently uploaded. The app *cannot*
    leak data, even if compromised. (D-004, D-014)
-2. **Progressive disclosure / minimalism.** Core value first (pressure, energy, logging);
+2. **Progressive disclosure / minimalism.** Core value first (alertness, energy, logging);
    explanations and advanced controls live behind a tap (Learn tab, inline "Why?" snippets,
    Settings overrides). Every new feature must justify a place on the primary surface or be
    hidden/opt-in by default. (D-015)

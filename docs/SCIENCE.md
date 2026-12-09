@@ -4,8 +4,7 @@
 > today**: the **three-process model of alertness (TPMA)**, reduced to its two-process core
 > **`A = S + C`**. The v1.0 **sleep-debt ledger** and the old two-process energy curve are **gone**
 > — replaced in Phase 1+2 (decisions **D-020–D-037**). Forward-looking work (chronotype, gap
-> handling, the honesty UI) lives in [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md); the intended end state is
-> in [`V2_SPEC.md`](V2_SPEC.md).
+> handling, the honesty UI) lives in [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md).
 
 This document describes **exactly** what Sleep Ledger computes, so the numbers are never a black
 box. Everything here is implemented in `domain/Homeostat.kt`, `domain/EnergyModel.kt` and
