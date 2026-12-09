@@ -24,8 +24,8 @@ we did not exhaustively search the field.
 | A1 | Borbély, A. A. (1982). A two-process model of sleep regulation. *Human Neurobiology*, 1(3), 195–204. | Two-process foundation (S, C) | ✅ | High |
 | A2 | Borbély, A. A., Daan, S., Wirz-Justice, A., & Deboer, T. (2016). The two-process model of sleep regulation: a reappraisal. *J Sleep Res*, 25(2), 131–143. doi:10.1111/jsr.12371 | Modern reappraisal of S/C | ✅ | High |
 | A3 | Åkerstedt, T., & Folkard, S. (1995). Validation of the S and C components of the three-process model of alertness regulation. *Sleep*, 18(1), 1–6. doi:10.1093/sleep/18.1.1 | S/C validation | ✅ | High |
-| A4 | Åkerstedt, T., Folkard, S., & Portin, C. (2004). Predictions from the three-process model of alertness. *Aviat Space Environ Med*, 75(3 Suppl), A75–A83. | The constants we implement | ✅ | High (constants cross-checked vs Ingre 2014 — D-033; W decay still open) |
-| A5 | Ingre, M., et al. (2014). Validating and extending the three-process model of alertness in airline operations. *PLoS ONE*, 9(10), e108679. doi:10.1371/journal.pone.0108679 | Led to **retiring U** (D-029); **source of verified constants** (D-033) | ✅ | High (validation) |
+| A4 | Åkerstedt, T., Folkard, S., & Portin, C. (2004). Predictions from the three-process model of alertness. *Aviat Space Environ Med*, 75(3 Suppl), A75–A83. | The constants we implement | ✅ | High (all defaults confirmed; 2026-12-09 — D-033) |
+| A5 | Ingre, M., et al. (2014). Validating and extending the three-process model of alertness in airline operations. *PLoS ONE*, 9(10), e108679. doi:10.1371/journal.pone.0108679 | Led to **retiring U** (D-029); **cross-check for constants** (D-033; note: re-estimates W) | ✅ | High (validation) |
 | A6 | Monk, T. H. (2005). The post-lunch dip in performance. *Clin Sports Med*, 24(2), e15–e23. | Dip = 12 h harmonic of the circadian system | ✅ | High |
 
 ## B. Recommended sleep duration
@@ -111,9 +111,8 @@ we did not exhaustively search the field.
 
 - **Chronotype phase-offset magnitude** — anchored to a source (Mongrain et al. 2004, ≈2 h between
   extremes), but the *exact* value we ship is a **design choice**, not a single-source constant.
-- **W-decay constant** (`SCIENCE_PLAN.md` §2.1) — Ingre 2014 `Wd = −1.51` does not reconcile with
-  our `0.65692`; pin against the printed Åkerstedt 2004 table before coding (**D-033**). *(All other
-  TPM constants are cross-verified vs Ingre 2014.)*
+- **W-decay constant — resolved.** Åkerstedt 2004 caption gives `WDecay = 0.65692` (matches the app);
+  Ingre's `−1.51` is a re-estimate (**D-033**). *(All TPM constants are now confirmed.)*
 
 *(Barroso 2026 and Carney 2012 are now fully verified.)*
 

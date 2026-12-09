@@ -28,9 +28,9 @@ Alertness **A = S + C (+ W near waking)**.
 - **C — circadian.** `C = M·cos((t − p)·2π/24)`, `M = 2.5`, `p = 16.8` default acrophase.
   **[verified]** Plus a **12 h harmonic** `C₁₂ = M₁₂·cos((t − p)·2π/12)`, **`M₁₂ = 0.7`[design]**, so
   the mid-afternoon dip is a property of C (retires standalone U — D-029).
-- **W — sleep inertia.** `W = Wc·e^(−Wd·t)`, `Wc = −5.72` **[verified]**; **`Wd` = [OPEN]** — pin vs
-  the printed Åkerstedt 2004 table before coding (D-033). Shown **contextually near waking only**
-  (D-023), never as a headline.
+- **W — sleep inertia.** `W = WInit·e^(−WDecay·t)`, `WInit = 5.7`, **`WDecay = 0.65692`** (τ ≈ 1.52 h)
+  **[verified]** — Åkerstedt 2004 default. *(Ingre 2014 re-estimates to −5.72 / −1.51; we follow 2004,
+  D-033.)* Shown **contextually near waking only** (D-023), never as a headline.
 
 ### 1.2 Process-S representation — recompute from history (D-035)
 **No persisted state.** On load, replay sessions in time order:
@@ -69,8 +69,8 @@ display attribute** — never stored state (§8).
 | C amplitude `M` | 2.5 | [verified] |
 | C acrophase `p` (default) | 16.8 | [verified] |
 | C 12 h harmonic `M₁₂` | 0.7 | [design] |
-| W init `Wc` | −5.72 | [verified] |
-| **W decay `Wd`** | **[OPEN]** | — |
+| W init `WInit` | 5.7 | [verified] |
+| W decay `WDecay` | 0.65692 | [verified] |
 | Chronotype step | ≈2 h between extremes | [design] (Mongrain 2004) |
 | Index transform | `(A−1)/20·100`, clamp 0–100 | [design] |
 | Band cuts | Lower 0–33 / Steady 34–66 / Higher 67–100 | [design] |
@@ -151,7 +151,7 @@ scoring · streaks/badges/grades · social comparison/leaderboards · any single
 ---
 
 ## 6. Open items (must close before/within Phase 1+2)
-1. **W-decay `Wd`** — pin vs printed Åkerstedt 2004 table (D-033). *Blocking.*
+1. ~~W-decay~~ — **resolved:** `0.65692` per Åkerstedt 2004 caption (D-033). No longer blocking.
 2. **12 h harmonic amplitude `M₁₂`** — validate in Phase 2: drop if it adds nothing over plain C.
 3. **Band cuts** (33/66) and **trend baseline** (7-day, same time-of-day) — confirm as design choices.
 4. **Personal need-range algorithm** — v1's 75th-percentile rule is suspect; define a band + label.

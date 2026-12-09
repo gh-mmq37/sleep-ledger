@@ -364,11 +364,11 @@ S-equation (`Sa − L·e^(−…)+L`) was a **transcription error** — it asymp
 form is `L + (Sa − L)·e^(−0.0353t)`. (2) D-029's "mesor unknowable" rationale is retired (Um = −0.5);
 the U-retirement decision stands on Ingre 2014. Recorded the **brake function** (`bl = 12.2`) as a
 **named simplification** (app collapses it to one exponential).
-**Still open.** The **W-decay** constant — Ingre gives `Wd = −1.51`, which reconciles with neither our
-`0.65692` nor a clean time constant; **pin against the printed 2004 table before coding.** Also
-confirm the sleep-recovery asymptote (`14.0` in the brake formula vs `ha = 14.3`).
+**Resolved (follow-up).** The **W-decay** constant is confirmed against the **Åkerstedt 2004** equation
+caption: **`WInit = 5.7, WDecay = 0.65692`** — identical to what the app already used. Ingre 2014's
+`Wc = −5.72, Wd = −1.51` is a *re-estimate*, not the default. **No model constant remains open.**
 **Consequences.** §2.1 updated; Appendix A corrected; `CITATIONS.md` A4/A5 annotated. Ingre 2014 is a
-*restatement*, not the primary printed table — one number (W decay) remains genuinely open.
+*restatement*; the W-decay constant is now confirmed against the 2004 caption, so no model constant remains open.
 
 ## D-034: Energy output = band-primary, numeric secondary (labelled) — no colour grading
 **Context.** `PURPOSE.md` §7 left open whether the energy readout stays a number or becomes

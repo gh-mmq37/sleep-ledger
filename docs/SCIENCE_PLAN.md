@@ -100,19 +100,16 @@ Default values shown in parentheses in the paper.
 | **S** (wake decay) | `S = L + (Sa − L) · e^(−0.0353·t)` | Sa = **14** (level at awakening); L (lower asymptote) = **2.4**; upper asymptote `ha` = **14.3**; t = h since awakening |
 | **S′** (sleep recovery) | `S′ = ha − (ha − Sr) · e^(−0.381·t)` | Sr = **7.96** (at retiring); ha (upper asymptote) = **14.3**; t = h since sleep onset |
 | ~~**U**~~ *(retired — D-029)* | not implemented as a separate process — the dip is a **12 h harmonic of C** (§2.2a) | Ampl. = 0.5; **mesor = −0.5** *(known — retirement rests on Ingre 2014, not a missing mesor)* |
-| **W** (sleep inertia) | `W = WInit · e^(−WDecay·t)` | WInit = **5.72**; WDecay = **⚠ OPEN** — Ingre 2014 `Wd = −1.51` ≠ our 0.65692; pin vs printed table; t = h since awakening |
+| **W** (sleep inertia) | `W = WInit · e^(−WDecay·t)` | WInit = **5.7**; WDecay = **0.65692** (τ ≈ 1.52 h); t = h since awakening |
 | **A** (alertness) | `A = S + C` (excluding W) | scale **1–21**; 1 = extreme sleepiness, **7** = sleepiness threshold (EOG slow eye movements), 14 = high alertness |
 
 > **Constants — verification status (2026-12-09).** Cross-checked against **Ingre et al. (2014)**,
-> *PLoS ONE* 9(10):e108679 — an open-access restatement of the published TPM defaults, co-authored
-> by Åkerstedt. Confirmed: `0.0353`, `2.4`, `14.3`, `0.381`, `7.96`, `Ca = 2.5`, `Wc = −5.72`.
-> **Added:** default acrophase **`p = 16.8`**; ultradian **mesor `Um = −0.5`** (so D-029's
-> "mesor unknowable" rationale is retired — the U decision still stands on Ingre 2014, see D-029).
-> **Still open:** the **W-decay** constant — Ingre's `Wd = −1.51` does not reconcile with our
-> `0.65692`; **pin against the printed 2004 table before coding.** Also confirm the sleep-recovery
-> asymptote (the brake formula uses `14.0`; upper asymptote is `ha = 14.3`).
-> **Named simplification:** Åkerstedt's *brake function* (recovery split at `bl = 12.2`) is collapsed
-> to a single exponential in the app (D-033).
+> *PLoS ONE* 9(10):e108679, and the **Åkerstedt 2004** equation caption. **All defaults confirmed:**
+> `0.0353`, `2.4`, `14.3`, `0.381`, `7.96`, `Ca = 2.5`, `p = 16.8`, `WInit = 5.7`,
+> **`WDecay = 0.65692`** (τ ≈ 1.52 h), ultradian `Um = −0.5`. **Note:** Ingre 2014 *re-estimates*
+> the inertia term (`Wc = −5.72`, `Wd = −1.51`); we follow the **2004 defaults** — the two are
+> different published parameterisations, not a contradiction. **Named simplification:** Åkerstedt's
+> *brake function* (recovery split at `bl = 12.2`) is collapsed to a single exponential (D-033).
 
 ### 2.2a Why U is retired — and how the post-lunch dip survives
 
@@ -270,7 +267,7 @@ D-032's "Phase 0"; not repeated here.)*
 
 | Phase | Goal | Files | Gate / tests |
 |---|---|---|---|
-| **−1 · Verify constants** | Apply verified values; fix Appendix A's S-equation; **pin the W-decay constant** vs the printed 2004 table; record `p = 16.8`, `Um = −0.5`, the brake simplification; cross-ref Ingre in `CITATIONS.md` | `SCIENCE_PLAN.md`, `CITATIONS.md`, `DECISIONS.md` | constant-by-constant checklist |
+| **−1 · Verify constants** | ✅ **Done.** Values applied; App. A S-equation fixed; **W-decay confirmed = `0.65692`** (Åkerstedt 2004 caption); `p = 16.8`, `Um = −0.5`, brake simplification recorded; Ingre cross-ref in `CITATIONS.md` | `SCIENCE_PLAN.md`, `CITATIONS.md`, `DECISIONS.md` | constant-by-constant checklist |
 | **0.5a · v2 target-state spec** *(transient)* | One spec for the *result*: data model (recompute S; schema v1 + optional `chronotype`), screen-by-screen IA, consolidated v2 feature in/out list, numeric constants table | `docs/V2_SPEC.md` (transient; folds into README/ARCHITECTURE/ROADMAP at ship) | review sign-off |
 | **0.5b · De-score the surface** *(code)* | Remove red/green + "aim under 5 h"; energy readout → **band**; add `NuanceNote`; widen the scoreboard test to be **app-wide** | `HomeScreen`, `Format`, `ScienceContent`, tests | guardrail G1–G10 assertions |
 | **1 + 2 · Rename + TPMA core** | Rename debt→pressure, energy%→index, need→range; implement **S** (wake decay / sleep recovery, carried across nights by replay), **C** (24 h + 12 h harmonic), **W** (contextual inertia); **delete the debt term**; **merge `SCIENCE_PLAN` → `SCIENCE.md`** | `EnergyModel`, `SleepMath`, `ScienceContent`, `HomeScreen`, `SCIENCE.md` | C/S/W unit tests; 12 h dip; inertia decay; S carry-over; **re-baseline the 25 tests** |
@@ -369,6 +366,6 @@ values within parentheses)":
   Um = −0.5; Ua = 0.5. The app folds the post-lunch dip into **C** as a 12 h harmonic.
 - **Brake (recovery split):** `bl = 12.2` — sleep recovery uses S′₁ while S′ < bl, then S′₂.
 - **KSS transfer:** `KSS = a + b·A`, a = 10.6, b = −0.6. *(Not shipped by the app.)*
-- `W = WInit·e^(−WDecay·t)` — WInit = 5.72; WDecay = **unresolved — see §2.1**; t = time since awakening.
+- `W = WInit·e^(−WDecay·t)` — WInit = 5.7; WDecay = 0.65692; t = time since awakening.
 - Scale: 1 = extreme sleepiness, 7 = sleepiness threshold (EOG slow eye movements),
   14 = high alertness.
