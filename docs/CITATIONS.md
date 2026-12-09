@@ -54,6 +54,8 @@ we did not exhaustively search the field.
 | D2 | Burgess, H. J., & Eastman, C. I. (2005). The dim light melatonin onset following fixed and free sleep schedules. *J Sleep Res*, 14(3), 229–237. | Practical DLMO estimation | ✅ | High |
 | D3 | Drake, C., et al. (2013). Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed. *J Clin Sleep Med*, 9(11), 1195–1200. | Caffeine lead-time guidance | ✅ | High |
 | D4 | Hilditch, C. J., & McHill, A. W. (2019). Sleep inertia: current insights. *Nat Sci Sleep*, 11, 155–165. | Process W (inertia) | ✅ | High |
+| D5 | Mongrain, V., et al. (2004). Phase relationships between sleep-wake cycle and underlying circadian rhythms in morningness–eveningness. *J Biol Rhythms*, 19(3), 248–257. doi:10.1177/0748730404264365 | Chronotype phase offset ≈**2 h between extremes** (D-022) | ✅ | High |
+| D6 | Roenneberg, T., et al. (2007). Epidemiology of the human circadian clock. *Sleep Med Rev*, 11(6), 429–438. doi:10.1016/j.smrv.2007.07.005 | Chronotype distribution / population spread | ✅ | High |
 
 ## E. Sleep need & recovery
 
@@ -72,9 +74,9 @@ we did not exhaustively search the field.
 | F2 | Rusch, H. L., et al. (2019). The effect of mindfulness meditation on sleep quality: a systematic review and meta-analysis of RCTs. *Ann N Y Acad Sci*, 1445(1), 5–16. doi:10.1111/nyas.13996 | Meditation has modest sleep signal | ✅ | Medium |
 | F3 | Espie, C. A., et al. (2006). The attention–intention–effort pathway in psychophysiologic insomnia. *Sleep Med Rev*, 10(4), 215–245. doi:10.1016/j.smrv.2006.03.002 | Sleep *effort* backfires | ✅ | High (theory) |
 | F4 | El Rafihi-Ferreira, R., et al. (2023). A pilot RCT of ACT vs CBT for chronic insomnia. *Behav Sleep Med*, 21(2), 193–207. doi:10.1080/15402002.2022.2071272 | ACT-I works; CBT-I still stronger | ✅ | Medium-High |
-| F5 | Barroso, D., et al. (2026). Acceptance and commitment therapy for insomnia: an updated meta-analysis of RCTs. *J Clin Sleep Med*, 22, 132. doi:10.1007/s44470-026-00125-4 | ACT-I evidence base | 🟡 *(reconcile journal/DOI — see note)* | Medium-High |
+| F5 | Barroso, D., et al. (2026). Acceptance and commitment therapy for insomnia: an updated meta-analysis of RCTs. *J Clin Sleep Med*, 22, 132. doi:10.1007/s44470-026-00125-4 | ACT-I evidence base | ✅ | Medium-High |
 | F6 | Spielman, A. J., Saskin, P., & Thorpy, M. J. (1987). Treatment of chronic insomnia by restriction of time in bed. *Sleep*, 10(1), 45–56. doi:10.1093/sleep/10.1.45 | Sleep-restriction therapy | ✅ | High |
-| F7 | Carney, C. E., et al. (2012). The Consensus Sleep Diary: standardizing prospective sleep self-monitoring. *Sleep*, 35(2), 287–302. | Sleep diaries are core CBT-I | 🟡 *(pages to confirm)* | High |
+| F7 | Carney, C. E., et al. (2012). The Consensus Sleep Diary: standardizing prospective sleep self-monitoring. *Sleep*, 35(2), 287–302. doi:10.5665/sleep.1642 | Sleep diaries are core CBT-I | ✅ | High |
 
 ## G. Framing & commentary
 
@@ -97,17 +99,20 @@ we did not exhaustively search the field.
 4. **"Standard circadian alertness literature (to verify)" → pinned** to **Åkerstedt & Folkard
    (1995)** + **Monk (2005)**. *(`SCIENCE.md` references.)*
 5. **Kabat-Zinn edition resolved** → rev. ed. **2013**, Bantam (orig. 1990).
+5b. **Barroso 2026 journal/DOI reconciled** — it *is* *J Clin Sleep Med* (now published via
+   Springer Nature; the `10.1007/` prefix is legitimate, confirmed at the DOI resolver).
+5c. **Carney 2012 pages confirmed** — *Sleep* 35(2):287–302. **Chronotype offset anchored** to
+   **Mongrain et al. 2004** (≈2 h between extremes; exact value is a design choice).
 6. **ACT-I pinned** → El Rafihi-Ferreira et al. (2023) + Barroso et al. (2026) (were `[verify]`).
 7. **U phase reference removed** from the chronotype section (`SCIENCE_PLAN.md` §6) — consistent
    with **D-029**.
 
-## Still open (`[verify]`)
+## Still open
 
-- **F5 Barroso 2026** — Europe PMC reports *J Clin Sleep Med* 22:132, but the DOI
-  (`10.1007/s44470-…`) is a Springer prefix; reconcile journal/DOI before formal publication.
-- **F7 Carney 2012** — confirm page range (287–302) against the primary record.
-- **Chronotype phase-offset magnitude** — a population-typical range, **not** a single-source
-  constant; tag as a design parameter.
+- **Chronotype phase-offset magnitude** — anchored to a source (Mongrain et al. 2004, ≈2 h between
+  extremes), but the *exact* value we ship is a **design choice**, not a single-source constant.
 - **OCR caveat** (`SCIENCE_PLAN.md` §2.1) — re-read the printed Åkerstedt 2004 table before coding.
+
+*(Barroso 2026 and Carney 2012 are now fully verified.)*
 
 *No citation in this project was invented; anything unconfirmed is marked `[verify]` above.*

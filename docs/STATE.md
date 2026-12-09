@@ -94,6 +94,8 @@ Do **not** silently fix these without reading the linked decision. Listed honest
   **Monk 2005**; Kabat-Zinn edition **2013**; ACT-I **El Rafihi-Ferreira 2023** + **Barroso 2026**.
 - Removed stale U-phase reference in chronotype section (D-029). Named a **verification pass**,
   not PRISMA. Open items tagged `[verify]` in the ledger.
+- ✅ **Stragglers closed:** Barroso 2026 = *JCSM* 22:132 (via Springer, DOI confirmed);
+  Carney 2012 = *Sleep* 35(2):287–302; chronotype offset → **Mongrain et al. 2004** (≈2 h).
 
 ### Resolved: Ultradian (U) process retired — 2026-12-09
 - The post-lunch dip is the **12 h harmonic of the circadian clock** (C), not a separate

@@ -225,7 +225,8 @@ Bands everywhere the science is a range:
 ## 6. Chronotype (fixes the "peak can be hours wrong" gap)
 
 An **Early / Intermediate / Late** setting that **phase-shifts the Process C acrophase** by a
-typical offset (~±1–2 h, design parameter, not a single-source constant). Honest caveat in UI: population-typical, **not measured** — true chronotype needs DLMO
+population-typical offset of **~±1–2 h** (**≈2 h between the extremes** — Mongrain et al. 2004,
+*J Biol Rhythms* 19(3):248–257; the exact value is *our design choice* within that range). Honest caveat in UI: population-typical, **not measured** — true chronotype needs DLMO
 (canonical marker: **Lewy & Sack 1989**; practical estimation: **Burgess & Eastman 2005**, *J Sleep Res*) or the MEQ. (See **D-022**.)
 
 ---
@@ -335,8 +336,8 @@ recorded as a numbered decision.
 
 **Verification status (2026-12-09):** ✅ Åkerstedt & Folkard (1995) = Sleep 18(1):1–6;
 ✅ Chinoy 2021 = Sleep 44(4):zsaa291; ✅ Kabat-Zinn MBSR = *Full Catastrophe Living* (rev. ed.,
-2013, Bantam); ✅ Hirshkowitz 2015 pages confirmed 40–43. **Still open:** chronotype phase-offset
-magnitude (design parameter, not a single source); the **OCR caveat** in §2.1 (re-read the printed
+2013, Bantam); ✅ Hirshkowitz 2015 pages confirmed 40–43. **Still open:** the **OCR caveat** in §2.1
+(chronotype offset now anchored to Mongrain et al. 2004, ≈2 h between extremes) (re-read the printed
 table before coding). Full ledger: [`CITATIONS.md`](CITATIONS.md).
 
 ---

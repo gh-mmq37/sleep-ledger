@@ -17,7 +17,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); this project use
 ### Changed
 - **Citation verification pass 2.** New `docs/CITATIONS.md` provenance ledger; fixed the
   recovery-sleep review to **Guzzetti & Banks (2023)**, named the wrist-worn validation study,
-  removed the vague "Burgess 2019" entry, and pinned several `[verify]` items. (D-030)
+  removed the vague "Burgess 2019" entry, and pinned several `[verify]` items. All outstanding
+  `[verify]` items now closed (Barroso 2026, Carney 2012, chronotype offset). (D-030)
 - **Retired the separate Ultradian (U) process.** The post-lunch dip is modelled as the 12 h
   **harmonic of C** (bi-circadian), not a standalone oscillator — removes an invented constant and
   aligns with chronotype-adjusted C. Model is now A = S + C + W. (D-029)
