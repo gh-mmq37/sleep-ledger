@@ -197,8 +197,9 @@ publisher metadata); full provenance ledger in [`CITATIONS.md`](CITATIONS.md).
 
 **Circadian alertness / dip**
 - Åkerstedt & Folkard (1995) for the S/C validation (above); **Monk, T. H. (2005).** *The
-  post-lunch dip in performance.* Clinics in Sports Medicine, 24(2), e15–e23 — the dip is the
-  **12 h harmonic of the circadian system** (see `SCIENCE_PLAN.md` §2.2a).
+  post-lunch dip in performance.* Clinics in Sports Medicine, 24(2), e15–e23 — the dip is linked to the
+  **12 h harmonic of the circadian system** (see `SCIENCE_PLAN.md` §2.2a) — *the app does **not**
+  model it: the harmonic was dropped (D-037)*.
 
 > Reminder: the **specific constants** in this app (decay 0.9, 75th-percentile need, 120-min
 > melatonin window, energy coefficients) are **this project's own illustrative design**, not

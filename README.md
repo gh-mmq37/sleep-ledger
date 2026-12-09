@@ -10,7 +10,7 @@ on your device, and asks for no permissions at all.
 > **⚠ Status — the model is being reframed (planned, not yet shipped).** The v1.0 app implements a
 > *sleep-debt* ledger + *Energy Potential*. We've locked a reframe toward **acceptance and
 > physiology** — *"mirror, not scoreboard"* (no scores, streaks, or grades; **ranges, not
-> targets**). Watch for **debt → sleep pressure** and **Energy % → energy index**, and a
+> targets**). Watch for **debt → homeostatic alertness** and **Energy % → energy index**, and a
 > three-process (TPMA) model. The plan lives in [`docs/SCIENCE_PLAN.md`](docs/SCIENCE_PLAN.md) and
 > [`docs/PURPOSE.md`](docs/PURPOSE.md); decisions **D-020–D-031 are locked**. The description below
 > still reflects **v1.0**.
@@ -111,7 +111,7 @@ AI agent or a new maintainer picking this up, start with
 |---|---|
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Module layout, data flow, layers, values & principles |
 | [`docs/SCIENCE.md`](docs/SCIENCE.md) | The **shipped v1.0** model, formulas, constants, sources, caveats |
-| [`docs/SCIENCE_PLAN.md`](docs/SCIENCE_PLAN.md) | **Planned model reframe (TPMA):** sleep pressure, energy index, phases, honesty policy |
+| [`docs/SCIENCE_PLAN.md`](docs/SCIENCE_PLAN.md) | **Model reframe (TPMA):** homeostatic alertness, energy index, phases, honesty policy |
 | [`docs/PURPOSE.md`](docs/PURPOSE.md) | **Why the app exists** — acceptance philosophy, guardrails, anti-features |
 | [`docs/CITATIONS.md`](docs/CITATIONS.md) | **Master provenance ledger** — every source, claim → citation → confidence |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Why things are the way they are (decision log) |

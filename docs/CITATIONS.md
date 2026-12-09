@@ -25,7 +25,7 @@ we did not exhaustively search the field.
 | A2 | Borbély, A. A., Daan, S., Wirz-Justice, A., & Deboer, T. (2016). The two-process model of sleep regulation: a reappraisal. *J Sleep Res*, 25(2), 131–143. doi:10.1111/jsr.12371 | Modern reappraisal of S/C | ✅ | High |
 | A3 | Åkerstedt, T., & Folkard, S. (1995). Validation of the S and C components of the three-process model of alertness regulation. *Sleep*, 18(1), 1–6. doi:10.1093/sleep/18.1.1 | S/C validation | ✅ | High |
 | A4 | Åkerstedt, T., Folkard, S., & Portin, C. (2004). Predictions from the three-process model of alertness. *Aviat Space Environ Med*, 75(3 Suppl), A75–A83. | The constants we implement | ✅ | High (all defaults confirmed; 2026-12-09 — D-033) |
-| A5 | Ingre, M., et al. (2014). Validating and extending the three-process model of alertness in airline operations. *PLoS ONE*, 9(10), e108679. doi:10.1371/journal.pone.0108679 | Led to **retiring U** (D-029); **cross-check for constants** (D-033; note: re-estimates W) | ✅ | High (validation) |
+| A5 | Ingre, M., et al. (2014). Validating and extending the three-process model of alertness in airline operations. *PLoS ONE*, 9(10), e108679. doi:10.1371/journal.pone.0108679 | **Could not validate W** (→ dropped, D-036); found the 12 h **U** term patched only *default-C* misfit (→ harmonic dropped, D-037); constants cross-check (D-033) | ✅ | High (validation) |
 | A6 | Monk, T. H. (2005). The post-lunch dip in performance. *Clin Sports Med*, 24(2), e15–e23. | Dip = 12 h harmonic of the circadian system | ✅ | High |
 
 ## B. Recommended sleep duration

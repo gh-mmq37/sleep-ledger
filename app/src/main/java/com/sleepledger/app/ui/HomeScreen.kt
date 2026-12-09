@@ -48,7 +48,6 @@ fun HomeScreen(repo: SleepRepository) {
     val curve = EnergyModel.dayCurve(state.sessions, now, zone)
     val energyNow = EnergyModel.indexAt(state.sessions, now, zone)
     val peak = EnergyModel.peakHour(curve)
-    val dip = EnergyModel.dipHour(curve)
     val window = SleepMath.melatoninWindow(state.sessions, zone)
     val recBed = SleepMath.recommendedBedtimeMinutes(needRange.lowMinutes, state.settings)
     val caffeine = SleepMath.caffeineCutoffMinutes(recBed)
@@ -117,7 +116,7 @@ fun HomeScreen(repo: SleepRepository) {
                 Text("Drag across the curve to read any hour.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text("Peak near ${formatClock(peak * 60)} \u2022 dip near ${formatClock(dip * 60)}",
+                Text("Peak near ${formatClock(peak * 60)}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text("Melatonin window ${formatClock(window.first)}\u2013${formatClock(window.last)}",

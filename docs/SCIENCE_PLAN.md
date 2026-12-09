@@ -79,14 +79,14 @@ two-process model (Borbély 1982; reappraisal Borbély et al. 2016) with a **thi
 
 | Process | Meaning | Role in the app |
 |---|---|---|
-| **C — Circadian** | body-clock modulation of alertness (24 h sinusoid) | the daily rhythm |
-| **S — Homeostatic** | sleep pressure / homeostatic alertness: **decays while awake, recovers while asleep** | **this *is* "sleep pressure"** — replaces the debt ledger |
-| **W — Sleep inertia** | post-awakening grogginess (exponential decay) | the "slow start" the app can't currently show |
+| **C — Circadian** | body-clock modulation of alertness (**24 h sinusoid**) | the daily rhythm (**no 12 h harmonic — D-037**) |
+| **S — Homeostatic** | homeostatic **alertness level** (Process S): **eases while awake, repairs while asleep** | replaces the debt ledger; **not** "sleep pressure" — pressure *rises* during wake, so on an alertness scale S *eases* (**D-036**) |
+| ~~**W — Sleep inertia**~~ *(dropped — **D-036**)* | post-awakening grogginess (exponential decay) | **not modelled**: Ingre 2014 could not validate W, and adding it on an alertness scale peaks alertness at waking |
 
 *(A separate ultradian **U** process from published TPMA is **retired** — see §2.2a.)*
 
-**Alertness prediction = S + C** (arithmetic sum, as published — W is layered on near waking).
-Scale **1–21**.
+**Alertness prediction = S + C** (arithmetic sum, as published). *Process W is **not** applied —
+**D-036**.* Scale **1–21** (higher = more alert).
 
 ### 2.1 Verified constants (primary source)
 
@@ -99,8 +99,8 @@ Default values shown in parentheses in the paper.
 | **C** (circadian) | `C = M · cos{ (t − p) · 2π/24 }` | M (amplitude) = **2.5**; p = acrophase = **16.8** (default), decimal h; t = time of day, decimal h |
 | **S** (wake decay) | `S = L + (Sa − L) · e^(−0.0353·t)` | Sa = **14** (level at awakening); L (lower asymptote) = **2.4**; upper asymptote `ha` = **14.3**; t = h since awakening |
 | **S′** (sleep recovery) | `S′ = ha − (ha − Sr) · e^(−0.381·t)` | Sr = **7.96** (at retiring); ha (upper asymptote) = **14.3**; t = h since sleep onset |
-| ~~**U**~~ *(retired — D-029)* | not implemented as a separate process — the dip is a **12 h harmonic of C** (§2.2a) | Ampl. = 0.5; **mesor = −0.5** *(known — retirement rests on Ingre 2014, not a missing mesor)* |
-| **W** (sleep inertia) | `W = WInit · e^(−WDecay·t)` | WInit = **5.7**; WDecay = **0.65692** (τ ≈ 1.52 h); t = h since awakening |
+| ~~**U**~~ *(retired — D-029)* | not implemented; the 12 h harmonic of C was **also dropped** (**D-037**) — the dip is not separately modelled | Ampl. = 0.5; **mesor = −0.5** *(known — retirement rests on Ingre 2014, not a missing mesor)* |
+| ~~**W** (sleep inertia)~~ *(not applied — **D-036**)* | `W = WInit · e^(−WDecay·t)` *(for reference)* | WInit = **5.7**; WDecay = **0.65692**; **unvalidated** (Ingre 2014) — if ever used, must be **subtracted** |
 | **A** (alertness) | `A = S + C` (excluding W) | scale **1–21**; 1 = extreme sleepiness, **7** = sleepiness threshold (EOG slow eye movements), 14 = high alertness |
 
 > **Constants — verification status (2026-12-09).** Cross-checked against **Ingre et al. (2014)**,
@@ -111,11 +111,11 @@ Default values shown in parentheses in the paper.
 > different published parameterisations, not a contradiction. **Named simplification:** Åkerstedt's
 > *brake function* (recovery split at `bl = 12.2`) is collapsed to a single exponential (D-033).
 
-### 2.2a Why U is retired — and how the post-lunch dip survives
+### 2.2a Why U is retired — and why the 12 h harmonic was dropped (D-037)
 
-The early-afternoon **post-lunch dip** is real and salient, but the evidence attributes it to the
-**12 h harmonic of the circadian clock** — a *bi-circadian* feature of **C** — not to an independent
-ultradian oscillator, and **not** mainly to lunch:
+The early-afternoon **post-lunch dip** is real and salient. Some accounts attribute it to a
+**12 h harmonic of the circadian clock** — a *bi-circadian* feature of **C** — rather than an
+independent ultradian oscillator, and **not** mainly to lunch:
 
 - **Monk (2005)**, the canonical review: the dip is "linked to the **size of the 12-hour harmonic
   in the circadian system**."
@@ -124,11 +124,12 @@ ultradian oscillator, and **not** mainly to lunch:
 - **Ingre et al. (2014):** a *standalone* U term **drops out** once C is **chronotype-adjusted** —
   which v2 does (D-022).
 
-So we **retire U as a process** and instead give **C** a **bi-circadian shape** (24 h fundamental
-plus a small **12 h harmonic**). The dip still appears; no second oscillator and no un-sourced mesor
-are introduced. The harmonic's amplitude is **our design parameter** (not a literature constant),
-tagged as such and **validated in Phase 2**: if it adds nothing over a plain chronotype-adjusted C,
-it is dropped too (KISS + D-027). Decision: **D-029**.
+So we **retire U as a process** (D-029). The plan first folded the dip into **C** as a small 12 h
+harmonic — but on review that harmonic was **dropped** (**D-037**). Ingre's finding above is exactly
+the pre-registered test ("*if it adds nothing over a plain chronotype-adjusted C, it is dropped
+too*"), and reusing the 24 h acrophase also mis-phased the dip (~11:00, not post-lunch). **The
+post-lunch dip is therefore not separately modelled**; C keeps only its 24 h fundamental. The dip
+itself is real (Monk 2005) — it is simply not claimed by this model. Decisions: **D-029 → D-037.**
 
 ### 2.2 How the debt ledger disappears (elegantly)
 
@@ -140,8 +141,8 @@ double-count flagged in the critique (debt *was* a duplicate of S).
 
 ### 2.3 Display mapping
 
-TPMA outputs a 1–21 alertness score. Present the app's **0–100 "energy index"** as a linear
-map of that score, clamped, and **labelled "relative index — a simplified TPMA estimate,"** not
+TPMA outputs a 1–21 alertness value. Present the app's **0–100 "energy index"** as a linear
+map of that value (**A = S + C**; W excluded — **D-036**), clamped, and **labelled "relative index — a simplified TPMA estimate,"** not
 absolute alertness:
 
 ```
@@ -159,7 +160,7 @@ as *"our design,"* never attributed to the literature.
 | Old label | New label | Unit / form | Grounding |
 |---|---|---|---|
 | Sleep need (point) | **Personal need range** + population anchor | band (≈7–9 h) | NSF/AASM (Hirshkowitz 2015; Watson 2015) |
-| Sleep debt | **Sleep pressure** | low / moderate / high + trend | Borbély Process S |
+| Sleep debt | **Homeostatic alertness** | low / moderate / high + trend | Borbély Process S (**D-036**) |
 | Energy % | **Energy index** | 0–100 relative curve | TPMA Process C |
 | Peak time (point) | **Chronotype-shifted window** | range, user-adjustable | chronotype literature (§6) |
 | "Repay debt" | **"Ease pressure / protect tonight"** | guidance, not arithmetic | recovery asymmetry (Guzzetti & Banks 2023) |
@@ -270,7 +271,7 @@ D-032's "Phase 0"; not repeated here.)*
 | **−1 · Verify constants** | ✅ **Done.** Values applied; App. A S-equation fixed; **W-decay confirmed = `0.65692`** (Åkerstedt 2004 caption); `p = 16.8`, `Um = −0.5`, brake simplification recorded; Ingre cross-ref in `CITATIONS.md` | `SCIENCE_PLAN.md`, `CITATIONS.md`, `DECISIONS.md` | constant-by-constant checklist |
 | **0.5a · v2 target-state spec** *(transient)* | One spec for the *result*: data model (recompute S; schema v1 + optional `chronotype`), screen-by-screen IA, consolidated v2 feature in/out list, numeric constants table | `docs/V2_SPEC.md` (transient; folds into README/ARCHITECTURE/ROADMAP at ship) | review sign-off |
 | **0.5b · De-score the surface** *(code)* | Remove red/green + "aim under 5 h"; energy readout → **band**; add `NuanceNote`; widen the scoreboard test to be **app-wide** | `HomeScreen`, `Format`, `ScienceContent`, tests | guardrail G1–G10 assertions |
-| **1 + 2 · Rename + TPMA core** | Rename debt→pressure, energy%→index, need→range; implement **S** (wake decay / sleep recovery, carried across nights by replay), **C** (24 h + 12 h harmonic), **W** (contextual inertia); **delete the debt term**; **merge `SCIENCE_PLAN` → `SCIENCE.md`** | `EnergyModel`, `SleepMath`, `ScienceContent`, `HomeScreen`, `SCIENCE.md` | C/S/W unit tests; 12 h dip; inertia decay; S carry-over; **re-baseline the 25 tests** |
+| **1 + 2 · Rename + TPMA core** | Rename debt→**homeostatic alertness**, energy%→index, need→range; implement **S** (wake easing / sleep repair, carried across nights by replay), **C** (24 h cosine, no harmonic — D-037); **no W — D-036**; **delete the debt term**; **merge `SCIENCE_PLAN` → `SCIENCE.md`** | `EnergyModel`, `SleepMath`, `ScienceContent`, `HomeScreen`, `SCIENCE.md` | S/C unit tests; **shape test (no wake peak) — D-036**; C pure-cosine — D-037; S carry-over; **re-baseline the 25 tests** |
 | **3 · Honesty UI** | Bands, confidence tags, `NuanceNote` component | `ui/*`, `Format`, `InfoSnippet` | band thresholds; note triggers |
 | **4 · Chronotype** | `AppSettings.chronotype`; phase-shift C (≈2 h between extremes, Mongrain 2004) | `SettingsScreen`, `EnergyModel`, `SleepRepository` | shift math |
 | **5 · Gap handling** | Impute un-logged nights; carry a derived "estimated / unknown" **display** flag (no stored state) | `SleepMath`, `SleepRepository` | edge cases |
@@ -298,14 +299,16 @@ recorded as a numbered decision.
 
 1. **Pressure display unit → relative index (0–100 + band), not hours.** Honest (a bounded
    relative state, not false-precise owed hours). *(D-021)*
-2. **Sleep inertia visibility → contextual.** Shown near/after waking (where the model's W
-   term actually matters), not as a permanent headline. *(D-023)*
+2. **Sleep inertia visibility → dropped.** Process W did not validate in the source (Ingre
+   2014) and is wrong-signed on an alertness scale, so W is not modelled; S + C only. *(D-036,
+   superseding D-023)*
 3. **Need range source → both.** Population band (7–9 h) **and** a personalised band from
    logged long nights, each labelled for what it is. *(D-021)*
 4. **Chronotype input → 3-way toggle now** (Early / Intermediate / Late), MEQ questionnaire
    later if wanted. *(D-022)*
-5. **Ultradian (U) process → retired.** The post-lunch dip is the **12 h harmonic of C**
-   (bi-circadian), not a separate oscillator; no invented mesor. *(D-029)*
+5. **Ultradian (U) process → retired; 12 h harmonic → dropped.** U is not a separate process,
+   and C's 12 h harmonic was dropped too — Ingre questioned it, and C is a plain 24 h cosine; the
+   post-lunch dip is not separately modelled. *(D-029, D-037)*
 
 ---
 
@@ -363,7 +366,8 @@ values within parentheses)":
 - `C = M·cos((t − p) · 2π/24)` — M = amplitude (2.5); p = acrophase (decimal hours);
   t = time of day (decimal hours). **S + C = the alertness prediction (excluding W).**
 - ~~`U = Um − Ua·cos{ 2π/12 · [t − (p − pU)] }`~~ — **retired (D-029), shown for reference.**
-  Um = −0.5; Ua = 0.5. The app folds the post-lunch dip into **C** as a 12 h harmonic.
+  Um = −0.5; Ua = 0.5. The plan first folded the dip into **C** as a 12 h harmonic; it was
+  **dropped (D-037)**.
 - **Brake (recovery split):** `bl = 12.2` — sleep recovery uses S′₁ while S′ < bl, then S′₂.
 - **KSS transfer:** `KSS = a + b·A`, a = 10.6, b = −0.6. *(Not shipped by the app.)*
 - `W = WInit·e^(−WDecay·t)` — WInit = 5.7; WDecay = 0.65692; t = time since awakening.

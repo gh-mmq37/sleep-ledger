@@ -7,7 +7,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Tests for the three-process model (TPMA) energy index: A = S + C + W. */
+/** Tests for the three-process model (TPMA) energy index, reduced to A = S + C (D-036, D-037). */
 class EnergyModelTest {
 
     private val zone = ZoneId.of("UTC")
@@ -23,9 +23,17 @@ class EnergyModelTest {
 
     @Test fun index_isBoundedForAllHours() {
         for (h in 0..23) {
-            val a = EnergyModel.alertness(SleepPressure.SA, h.toDouble(), EnergyModel.W_INIT)
+            val a = EnergyModel.alertness(Homeostat.SA, h.toDouble())
             assertTrue("hour $h produced ${EnergyModel.index(a)}", EnergyModel.index(a) in 0..100)
         }
+    }
+
+    @Test fun alertness_isSPlusC() {
+        assertEquals(
+            Homeostat.SA + EnergyModel.circadian(10.0),
+            EnergyModel.alertness(Homeostat.SA, 10.0),
+            1e-9,
+        )
     }
 
     @Test fun index_mapsAnchorsToEndpointsAndClamps() {
@@ -37,21 +45,23 @@ class EnergyModelTest {
     }
 
     @Test fun circadian_isPeakAtAcrophaseAndLowerOpposite() {
-        assertEquals(
-            EnergyModel.C_AMP + EnergyModel.C12_AMP,
-            EnergyModel.circadian(EnergyModel.C_ACROPHASE),
-            1e-9,
-        )
+        assertEquals(EnergyModel.C_AMP, EnergyModel.circadian(EnergyModel.C_ACROPHASE), 1e-9)
         assertTrue(
             EnergyModel.circadian(EnergyModel.C_ACROPHASE) >
                 EnergyModel.circadian(EnergyModel.C_ACROPHASE + 12),
         )
     }
 
-    @Test fun inertia_startsAtInitAndDecays() {
-        assertEquals(EnergyModel.W_INIT, EnergyModel.inertia(0.0), 1e-9)
-        assertTrue(EnergyModel.inertia(2.0) < EnergyModel.inertia(0.0))
-        assertTrue(EnergyModel.inertia(10.0) < EnergyModel.inertia(2.0))
+    /**
+     * D-037: C is a plain 24 h cosine — the 12 h harmonic is gone. Locks that C has exactly one
+     * daily peak (== amplitude at the acrophase) and matches the pure-cosine formula.
+     */
+    @Test fun circadian_isPure24hCosine() {
+        for (h in listOf(0.0, 6.0, 9.0, 12.0, 18.0, 23.0)) {
+            val expected = EnergyModel.C_AMP *
+                Math.cos((h - EnergyModel.C_ACROPHASE) * 2 * Math.PI / 24.0)
+            assertEquals("hour $h", expected, EnergyModel.circadian(h), 1e-9)
+        }
     }
 
     @Test fun dayCurve_has24PointsInRange() {
@@ -61,11 +71,21 @@ class EnergyModelTest {
         assertTrue(curve.all { it in 0..100 })
     }
 
-    @Test fun peakAndDipStayInSensibleWindows() {
+    @Test fun peakHourStaysInSensibleWindow() {
         val d = LocalDate.of(2026, 1, 10)
         val curve = EnergyModel.dayCurve(listOf(overnight(d, 23, 7)), at(d, 12), zone)
         assertTrue(EnergyModel.peakHour(curve) in 6..21)
-        assertTrue(EnergyModel.dipHour(curve) in 11..17)
+    }
+
+    /**
+     * Shape test for D-036. With process W *added* to an alertness scale the day's peak sat on the
+     * wake hour; with W gone, waking must not be the high point and alertness keeps rising after.
+     */
+    @Test fun dayCurve_doesNotPeakAtWaking() {
+        val d = LocalDate.of(2026, 1, 10)
+        val curve = EnergyModel.dayCurve(listOf(overnight(d, 23, 7)), at(d, 12), zone)
+        assertTrue("waking (07:00) must not be the day's peak", curve[7] < curve.max())
+        assertTrue("the peak should fall after waking", EnergyModel.peakHour(curve) > 7)
     }
 
     @Test fun energyBand_isNeutralAndOrdered() {

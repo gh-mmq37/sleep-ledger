@@ -18,19 +18,21 @@
 ## 1. Model
 
 ### 1.1 The three processes
-Alertness **A = S + C (+ W near waking)**.
+Alertness **A = S + C** (Process W dropped — **D-036**).
 
-- **S — sleep pressure (homeostatic).**
+- **S — homeostatic alertness level (Process S).** High after sleep, easing while awake.
   - wake: `S = L + (Sa − L)·e^(−0.0353·t_wake)` — `L = 2.4`, `Sa = 14` (level at awakening),
     `t_wake` = h since waking. **[verified]**
   - sleep: `S = ha − (ha − Sr)·e^(−0.381·t_sleep)` — `ha = 14.3`, `Sr = 7.96`, `t_sleep` = h since
     sleep onset. **[verified]**
 - **C — circadian.** `C = M·cos((t − p)·2π/24)`, `M = 2.5`, `p = 16.8` default acrophase.
-  **[verified]** Plus a **12 h harmonic** `C₁₂ = M₁₂·cos((t − p)·2π/12)`, **`M₁₂ = 0.7`[design]**, so
-  the mid-afternoon dip is a property of C (retires standalone U — D-029).
-- **W — sleep inertia.** `W = WInit·e^(−WDecay·t)`, `WInit = 5.7`, **`WDecay = 0.65692`** (τ ≈ 1.52 h)
-  **[verified]** — Åkerstedt 2004 default. *(Ingre 2014 re-estimates to −5.72 / −1.51; we follow 2004,
-  D-033.)* Shown **contextually near waking only** (D-023), never as a headline.
+  **[verified]** **No 12 h harmonic (D-037):** Ingre 2014 found the 12 h ultradian term only patched
+  *default-phase* C misfit and dropped out under an adjusted C; C is a plain 24 h cosine and the
+  post-lunch dip is not separately modelled.
+- ~~**W — sleep inertia.**~~ **Not applied (D-036).** Ingre 2014 could not validate that W adds
+  to the model, and on an alertness scale (higher = more alert) a decaying *positive* term peaks
+  alertness at waking. Kept here for reference only (`W = WInit·e^(−WDecay·t)`, WInit = 5.7,
+  WDecay = 0.65692; Åkerstedt 2004, D-033). If ever reinstated it must be **subtracted**.
 
 ### 1.2 Process-S representation — recompute from history (D-035)
 **No persisted state.** On load, replay sessions in time order:
@@ -68,9 +70,9 @@ display attribute** — never stored state (§8).
 | S value at retiring `Sr` | 7.96 | [verified] |
 | C amplitude `M` | 2.5 | [verified] |
 | C acrophase `p` (default) | 16.8 | [verified] |
-| C 12 h harmonic `M₁₂` | 0.7 | [design] |
-| W init `WInit` | 5.7 | [verified] |
-| W decay `WDecay` | 0.65692 | [verified] |
+| ~~C 12 h harmonic `M₁₂`~~ | dropped | [design] — harmonic dropped (D-037) |
+| ~~W init `WInit`~~ | 5.7 | [verified] — W dropped (D-036) |
+| ~~W decay `WDecay`~~ | 0.65692 | [verified] — W dropped (D-036) |
 | Chronotype step | ≈2 h between extremes | [design] (Mongrain 2004) |
 | Index transform | `(A−1)/20·100`, clamp 0–100 | [design] |
 | Band cuts | Lower 0–33 / Steady 34–66 / Higher 67–100 | [design] |
@@ -152,12 +154,13 @@ scoring · streaks/badges/grades · social comparison/leaderboards · any single
 
 ## 6. Open items (must close before/within Phase 1+2)
 1. ~~W-decay~~ — **resolved:** `0.65692` per Åkerstedt 2004 caption (D-033). No longer blocking.
-2. **12 h harmonic amplitude `M₁₂`** — validate in Phase 2: drop if it adds nothing over plain C.
+2. ~~**12 h harmonic amplitude**~~ — **resolved:** harmonic **dropped** (D-037); C is a plain
+   24 h cosine. No longer blocking.
 3. **Band cuts** (33/66) and **trend baseline** (7-day, same time-of-day) — confirm as design choices.
 4. **Personal need-range algorithm** — v1's 75th-percentile rule is suspect; define a band + label.
 
 ## 7. Test plan
 - **Re-baseline** the 25 existing JVM tests to v2 behaviour.
-- New unit tests: S carry-over across nights; C = 24 h + 12 h harmonic (dip present); W decay (once
-  `Wd` fixed); band thresholds; chronotype phase-shift math; gap imputation.
+- New unit tests: S carry-over across nights; C pure 24 h cosine (D-037); shape test (no wake peak,
+  D-036); band thresholds; chronotype phase-shift math; gap imputation.
 - New guard test: **app-wide** scoreboard-word ban (not just 3 `Safety` strings) — the Phase 0.5 fix.

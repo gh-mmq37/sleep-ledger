@@ -30,9 +30,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); this project use
 - **Entry-doc alignment audit.** Added a **"Next task"** section to `docs/STATE.md` (which
   `AGENTS.md` already promised it had); `AGENTS.md` gained a **"no scoreboard" ground rule**
   (safety, D-024–D-026), a planned-domain annotation, and a CITATIONS.md pointer. (D-030)
-- **Retired the separate Ultradian (U) process.** The post-lunch dip is modelled as the 12 h
-  **harmonic of C** (bi-circadian), not a standalone oscillator — removes an invented constant and
-  aligns with chronotype-adjusted C. Model is now A = S + C + W. (D-029)
+- **Retired the separate Ultradian (U) process.** U is not modelled as a standalone oscillator.
+  (D-029 — see the harmonic note below.)
+- **Homeostatic alertness; dropped Process W (D-036).** Process S is described as a **homeostatic
+  alertness level** (high after sleep, easing while awake) — not "sleep pressure." Process **W
+  (sleep inertia) is dropped**: Ingre 2014 could not validate it, and it is wrong-signed on an
+  alertness scale. Model is **A = S + C**; added a shape test (alertness must not peak at waking).
+- **Dropped the 12 h harmonic (D-037).** C is a plain **24 h cosine** — Ingre 2014 found the 12 h
+  ultradian term only patched default-C misfit and "questioned the validity of a 12 h-ultradian
+  component." The post-lunch dip is no longer separately modelled; the Today line shows "Peak near
+  <time>" only.
 - **Reframed the product around acceptance** — a mirror, not a scoreboard. New value 8 +
   guardrails G1–G10 (no scores/streaks/grades/social comparison; ranges not targets). (D-024)
 - **Revised problem statement & north star** to *"curiosity, not control"*; defaults audit so the

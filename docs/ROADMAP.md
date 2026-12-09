@@ -22,8 +22,8 @@ Legend: **[S]** small, **[M]** medium, **[L]** large.
 - **[S] Edit/delete polish.** Currently edit is reachable from Home ("Last night") and History.
   Consider swipe-to-delete and an undo snackbar.
 - **[M] Naps that count.** Naps are stored but not modeled. Decide a policy: do naps reduce
-  **sleep pressure**? Boost the energy curve? (Likely: a small pressure credit + a short energy bump.)
-- **[M] Weekly trends.** A simple chart of **sleep pressure** and average sleep over the last 7/30 days.
+  **homeostatic alertness**? Boost the energy curve? (Likely: a small alertness credit + a short energy bump.)
+- **[M] Weekly trends.** A simple chart of **homeostatic alertness** and average sleep over the last 7/30 days.
 - **[M] Wind-down reminder.** A local notification before the melatonin window opens.
   *Requires* `POST_NOTIFICATIONS` (API 33+) — a deliberate departure from "zero permissions";
   make it opt-in and document it.
@@ -45,7 +45,7 @@ Legend: **[S]** small, **[M]** medium, **[L]** large.
   Roenneberg/Wittmann) and show it as a **pattern/range — not a score** (guardrail G8).
 - **[M] Chronotype personalization.** Shift the circadian template by the user's chronotype, so
   larks and owls get different curves. **Now scheduled — Phase 4, D-022** (addresses SCIENCE.md caveat #1).
-- **[M] Widgets.** Home-screen widget for "energy now" and **sleep pressure**.
+- **[M] Widgets.** Home-screen widget for "energy now" and **homeostatic alertness**.
 - **[L] Sleep staging.** Deliberately out of scope so far (needs sensors + validated models);
   only revisit with a clear, honest method.
 
