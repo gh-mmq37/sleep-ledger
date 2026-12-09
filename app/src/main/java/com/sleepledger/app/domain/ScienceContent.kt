@@ -4,7 +4,7 @@ package com.sleepledger.app.domain
  * Plain-language explanations of the public sleep science this app is built on.
  *
  * Clean-room note: everything here describes *published, general* sleep science
- * (the two-process model, sleep-debt concepts, DLMO timing, duration guidance).
+ * (the three-process model of alertness, sleep pressure, DLMO timing, duration guidance).
  * It is not copied from, and does not reproduce, any commercial product's text.
  */
 data class ScienceTopic(
@@ -40,38 +40,52 @@ object Safety {
 
 object Science {
 
-    val sleepDebt = ScienceTopic(
-        id = "sleep_debt",
-        title = "Sleep debt",
-        short = "The running total of sleep you have missed versus what you need.",
-        body = "Sleep debt is the gap between the sleep your body needs and the sleep it " +
-            "actually gets, added up night after night. A single short night is not a big " +
-            "deal; a steady pattern of them is. Higher debt tends to show up as lower mood, " +
-            "weaker focus and slower reactions. It is a guide, not a medical measurement.",
-        source = "General sleep-debt concept.",
+    val sleepPressure = ScienceTopic(
+        id = "sleep_pressure",
+        title = "Sleep pressure",
+        short = "The homeostatic side of your sleep system — a drive that builds and eases across the day and night.",
+        body = "Sleep pressure is the homeostatic side of your sleep system: the steady build and " +
+            "ease of your drive for sleep across the day and night, resetting with sleep. Along " +
+            "with your body clock it shapes how alert you feel. Sleep Ledger estimates where you " +
+            "are in that cycle from your logged nights, to show a pattern — not a verdict or a " +
+            "number to fix.",
+        source = "Homeostatic sleep regulation (Borbély, 1982); three-process model (Åkerstedt).",
+    )
+
+    val energyIndex = ScienceTopic(
+        id = "energy_index",
+        title = "Energy index",
+        short = "A relative reading of your alertness right now — shown as a band, not a single number.",
+        body = "Energy index combines three things: your body clock, where you are in your " +
+            "sleep-wake cycle (sleep pressure), and the short-lived grogginess just after " +
+            "waking. It is a rough, relative estimate of your alertness at a moment — not a " +
+            "promise of how you feel. Sleep Ledger shows it as a band (Lower, Steady or Higher), " +
+            "and you can drag across the curve to read any hour.",
+        source = "Derived from the three-process model of alertness. This app's own transparent formula.",
     )
 
     val sleepNeed = ScienceTopic(
         id = "sleep_need",
-        title = "Your sleep need",
-        short = "Your personal nightly target, estimated from your own history.",
-        body = "Most adults need roughly 7 to 9 hours, but the exact number is personal. " +
-            "We estimate yours from your longest recent nights, on the idea that when people " +
-            "are free to sleep they drift toward their true need. You can always set it " +
-            "manually in Settings if you know your number.",
+        title = "How much sleep you need",
+        short = "Roughly how much sleep suits you — shown as a range, not a fixed target.",
+        body = "Most adults do well with about 7 to 9 hours, but the exact amount is personal " +
+            "and shifts with your life. We estimate yours from your recent nights and show it as " +
+            "a range rather than a single target. You can set it yourself in Settings if you " +
+            "already know roughly what you need.",
         source = "Duration guidance: National Sleep Foundation / AASM. Estimation method: this app.",
     )
 
-    val twoProcess = ScienceTopic(
-        id = "two_process",
+    val threeProcess = ScienceTopic(
+        id = "three_process",
         title = "Why you feel alert or sleepy",
-        short = "Sleep pressure plus your body clock together set your alertness.",
-        body = "Alertness is shaped by two systems working together. The first is a " +
-            "homeostatic drive: sleep pressure that builds the longer you are awake and " +
-            "clears while you sleep. The second is your circadian rhythm, a roughly 24-hour " +
-            "internal clock. Their combined push and pull is why you can feel alert " +
-            "mid-morning yet drowsy mid-afternoon, even with the same amount of sleep.",
-        source = "Two-process model of sleep regulation (Borbely, 1982).",
+        short = "Sleep pressure, your body clock, and sleep inertia together set your alertness.",
+        body = "Alertness is shaped by three processes working together. The first is a " +
+            "homeostatic drive: sleep pressure that builds and eases with your sleep-wake cycle. " +
+            "The second is your circadian rhythm, a roughly 24-hour internal clock. The third is " +
+            "sleep inertia, the brief grogginess around waking. Their combined push and pull is " +
+            "why you can feel alert mid-morning yet drowsy mid-afternoon, even after the same " +
+            "amount of sleep.",
+        source = "Three-process model of alertness (Åkerstedt & Folkard); two-process basis (Borbély, 1982).",
     )
 
     val circadian = ScienceTopic(
@@ -96,17 +110,6 @@ object Science {
         source = "DLMO / melatonin timing research.",
     )
 
-    val energyPotential = ScienceTopic(
-        id = "energy_potential",
-        title = "Energy potential",
-        short = "A 0 to 100 read on your alertness capacity right now.",
-        body = "Energy potential combines three things: your body clock, how long you have " +
-            "been awake, and your sleep debt. It is a rough estimate of how much alertness " +
-            "you have available at a given moment, not a promise of how you feel. Use it to " +
-            "spot your likely peaks and dips.",
-        source = "Derived from the two-process model. This app's own transparent formula.",
-    )
-
     val caffeine = ScienceTopic(
         id = "caffeine",
         title = "Caffeine cutoff",
@@ -119,22 +122,13 @@ object Science {
 
     val recovery = ScienceTopic(
         id = "recovery",
-        title = "Paying back sleep debt",
-        short = "Debt is repaid over several good nights, not in one.",
-        body = "You cannot erase sleep debt in a single lie-in. Recovery sleep is deeper and " +
-            "more restorative, and it takes a run of good nights to work off a large debt. " +
-            "Aim to keep debt low day to day rather than trying to catch up all at once.",
-        source = "Sleep-recovery research.",
-    )
-
-    val recency = ScienceTopic(
-        id = "recency",
-        title = "Why recent nights count more",
-        short = "Newer nights are weighted more heavily in your debt.",
-        body = "Your debt looks back over about two weeks, but recent nights count more than " +
-            "old ones. That keeps the number responsive to how you have actually been " +
-            "sleeping lately, instead of being dragged down by a rough patch weeks ago.",
-        source = "Recency-weighted rolling window. This app's own design choice.",
+        title = "Recovering after short sleep",
+        short = "Recovery is not one-for-one — a single lie-in won't undo a run of short nights.",
+        body = "You cannot fully erase the effect of short sleep in one long lie-in. Recovery " +
+            "sleep tends to be deeper and more restorative, and it takes a run of good nights " +
+            "for the pattern to settle. Aim for steady, adequate sleep day to day rather than " +
+            "trying to catch up all at once.",
+        source = "Sleep-recovery research (recovery is asymmetric).",
     )
 
     val cbti = ScienceTopic(
@@ -151,8 +145,8 @@ object Science {
     )
 
     val all: List<ScienceTopic> = listOf(
-        sleepDebt, energyPotential, sleepNeed, twoProcess, circadian,
-        melatonin, caffeine, recovery, recency, cbti,
+        sleepPressure, energyIndex, sleepNeed, threeProcess, circadian,
+        melatonin, caffeine, recovery, cbti,
     )
 
     fun byId(id: String): ScienceTopic? = all.firstOrNull { it.id == id }

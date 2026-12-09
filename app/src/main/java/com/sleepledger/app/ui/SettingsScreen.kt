@@ -143,7 +143,7 @@ fun SettingsScreen(repo: SleepRepository) {
         ElevatedCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("About", style = MaterialTheme.typography.titleMedium)
-                Text("Sleep Ledger \u2014 an open-source sleep-debt & energy tracker.",
+                Text("Sleep Ledger \u2014 an open-source sleep & energy tracker.",
                     style = MaterialTheme.typography.bodyMedium)
                 Text(
                     Safety.DISCLAIMER,

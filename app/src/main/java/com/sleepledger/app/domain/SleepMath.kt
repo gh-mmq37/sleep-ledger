@@ -12,8 +12,9 @@ import kotlin.math.sin
 
 /**
  * Clean-room sleep accounting built ONLY on publicly documented sleep science
- * (sleep-debt concepts; the two-process model). It is NOT any commercial app's
- * proprietary formula, so numbers will differ from other products.
+ * (sleep pressure / the three-process model of alertness; DLMO timing; duration guidance).
+ * It is NOT any commercial app's proprietary formula, so numbers will differ from other
+ * products.
  *
  * All windows/constants below are named and adjustable on purpose.
  */
@@ -22,9 +23,9 @@ object SleepMath {
     const val DEFAULT_NEED_MIN = 8 * 60        // 8h fallback before enough history
     const val MIN_NEED_MIN = 6 * 60 + 30       // 6.5h floor
     const val MAX_NEED_MIN = 10 * 60           // 10h ceiling
-    const val DEBT_WINDOW_NIGHTS = 14          // rolling window
-    const val RECENCY_DECAY = 0.9              // newer nights weigh more
-    const val GOOD_DEBT_HOURS = 5.0            // "keep debt under this" guidance
+    const val POPULATION_NEED_MIN = 7 * 60     // typical adult range, low end
+    const val POPULATION_NEED_MAX = 9 * 60     // typical adult range, high end
+    const val NEED_BAND_HALF_WIDTH_MIN = 30    // personal need band is the estimate ± this [design]
     const val CAFFEINE_LEAD_MIN = 8 * 60       // caffeine cutoff lead time
 
     // ---- daily aggregation ------------------------------------------------
@@ -68,22 +69,14 @@ object SleepMath {
 
     fun isNeedManual(settings: AppSettings): Boolean = settings.sleepNeedOverrideMinutes != null
 
-    // ---- sleep debt -------------------------------------------------------
+    /** A labelled personal need *range* (estimate ± a small band), clamped to sane limits. */
+    data class NeedRange(val lowMinutes: Int, val highMinutes: Int, val manual: Boolean)
 
-    /**
-     * Rolling, recency-weighted sleep debt in minutes. Each night contributes
-     * (need - slept) scaled by decay^age. Surplus nights push the total down;
-     * the result is floored at 0 (no "negative debt").
-     */
-    fun sleepDebtMinutes(sessions: List<SleepSession>, needMin: Int, today: LocalDate, zone: ZoneId): Int {
-        val totals = dailyTotalsMinutes(sessions, zone)
-        var debt = 0.0
-        for (n in 0 until DEBT_WINDOW_NIGHTS) {
-            val total = totals[today.minusDays(n.toLong())] ?: continue
-            val weight = Math.pow(RECENCY_DECAY, n.toDouble())
-            debt += weight * (needMin - total)
-        }
-        return debt.coerceAtLeast(0.0).roundToInt()
+    fun needRangeMinutes(sessions: List<SleepSession>, settings: AppSettings, zone: ZoneId): NeedRange {
+        val personal = effectiveNeedMinutes(sessions, settings, zone)
+        val low = (personal - NEED_BAND_HALF_WIDTH_MIN).coerceAtLeast(MIN_NEED_MIN)
+        val high = (personal + NEED_BAND_HALF_WIDTH_MIN).coerceAtMost(MAX_NEED_MIN)
+        return NeedRange(low, high, isNeedManual(settings))
     }
 
     // ---- circadian helpers ------------------------------------------------
@@ -141,14 +134,5 @@ object SleepMath {
         val last = lastMainSleep(sessions) ?: return 8.0
         val awakeMin = (nowMillis - last.endMillis) / 60_000.0
         return (awakeMin.coerceIn(0.0, 24.0 * 60.0)) / 60.0
-    }
-
-    // ---- status labels ----------------------------------------------------
-
-    fun debtLabel(debtMinutes: Int): String = when {
-        debtMinutes <= 60 -> "Rested"
-        debtMinutes <= (GOOD_DEBT_HOURS * 60).toInt() -> "Low"
-        debtMinutes <= (GOOD_DEBT_HOURS * 60 * 1.6).toInt() -> "Moderate"
-        else -> "High"
     }
 }
