@@ -14,7 +14,7 @@ of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
 |---|---|
 | Core sleep math (need, debt, melatonin) | Done, documented, **unit-tested** |
 | Energy model + interactive curve | Done, documented, **unit-tested** |
-| Science framing & model | **Plan written** — reframe debt→pressure; adopt three-process model (TPMA). See [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) (D-020–D-023) |
+| Science framing & model | **v2 core shipped** — TPMA **`A = S + C`**; debt→**homeostatic alertness**, energy%→**energy index**, need→**range**. See [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) / [`V2_SPEC.md`](V2_SPEC.md) (D-020–D-036) |
 | Purpose & philosophy | **Plan written** — acceptance reframe (mirror, not scoreboard); guardrails + anti-features. See [`PURPOSE.md`](PURPOSE.md) (D-024–D-027) |
 | Logging (add / **edit** / delete, with date) | Done |
 | History (grouped by date, edit/delete) | Done |
@@ -32,19 +32,16 @@ of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
 
 ## Next task
 
-**Phase 0 done — next: Phases −1 → 0.5a → 0.5b.** Phase 0 (safety & transparency) has shipped: the
-non-diagnostic disclaimer + CBT-I signpost, single-sourced in `ScienceContent.kt` (`Safety`) and
-shown in Settings → About, on Learn, and as a short line on Today; plus a **provenance table** in
-`SCIENCE.md`. **(D-026, D-032.)** **No model changes yet** — `app/` still computes the v1.0 debt /
-two-process model.
+**Phases −1, 0.5a, 0.5b and 1+2 have shipped.** TPM constants confirmed (**D-033**); v2 spec drafted
+(`docs/V2_SPEC.md`, 0.5a); the Today surface de-scored (**D-034**, 0.5b); and the **TPMA core**
+implemented — debt→**homeostatic alertness**, energy%→**energy index**, need→range, model
+**`A = S + C`** (**D-036** drops Process W as unvalidated and wrong-signed on an alertness scale).
+Full plan: `SCIENCE_PLAN.md` §9.
 
-**Next: Phases −1 → 0.5a → 0.5b.** TPM constants confirmed (**D-033**; W-decay resolved
-= `0.65692` per Åkerstedt 2004). Two open product questions resolved: energy output = band-primary
-(**D-034**), Process-S = recomputed from history (**D-035**). Then **Phase 0.5a** drafts the v2
-target-state spec, **Phase 0.5b** de-scores the surface (removes red/green + "aim under 5 h"), and
-only then **Phases 1 + 2 together** (rename debt→pressure, energy%→index; implement the TPMA core
-`S + C (+12 h harmonic) + W`; merge `SCIENCE_PLAN` → `SCIENCE.md`). Full plan: `SCIENCE_PLAN.md` §9.
-Decisions **D-020–D-035 are locked.** Working draft of the plan: `scratch/PHASE_PLAN_DRAFT.md`.
+**Next: Phase 3 (honesty UI) → 4 (chronotype) → 5 (gap handling) → H (hygiene).** First housekeeping
+item is the **`SCIENCE_PLAN` → `SCIENCE.md` merge** (fold the v2 model into the shipped-model doc),
+plus a **terminology sweep** so no doc still calls Process S "sleep pressure" or lists Process W.
+Decisions **D-020–D-036 are locked.** Working draft of the plan: `scratch/PHASE_PLAN_DRAFT.md`.
 
 ---
 
@@ -128,11 +125,12 @@ Do **not** silently fix these without reading the linked decision. Listed honest
 - ✅ **Stragglers closed:** Barroso 2026 = *JCSM* 22:132 (via Springer, DOI confirmed);
   Carney 2012 = *Sleep* 35(2):287–302; chronotype offset → **Mongrain et al. 2004** (≈2 h).
 
-### Resolved: Ultradian (U) process retired — 2026-12-09
-- The post-lunch dip is the **12 h harmonic of the circadian clock** (C), not a separate
-  oscillator (Monk 2005; Ingre 2014: standalone U drops out under chronotype-adjusted C).
-- Model is now **A = S + C + W**; the dip is rendered as a **bi-circadian shape in C** — no
-  invented mesor. `SCIENCE_PLAN.md` §2.2a added; table/phase/decisions updated. (D-029)
+### Resolved: Ultradian (U) process retired — 2026-12-09 (updated)
+- U retired as a separate process (Monk 2005; Ingre 2014: standalone U drops out under
+  chronotype-adjusted C). *(D-029)*
+- **Update (D-037):** folding the dip into C as a 12 h harmonic was itself **dropped** — Ingre
+  questioned the 12 h component and the reused acrophase mis-timed the dip. C is now a plain
+  24 h cosine; model is **A = S + C** and the post-lunch dip is **not separately modelled**.
 
 ### Citation verification pass — 2026-12-09
 - Re-verified every load-bearing citation against primary records (PubMed/PMC/publisher).
@@ -158,9 +156,8 @@ Do **not** silently fix these without reading the linked decision. Listed honest
 - **Premise fix.** Audit found the app cited a sleep-*regulation* model (Borbély two-process) to
   justify an *alertness* output, and presented "sleep need" as a knowable target and "sleep
   debt" as owed hours — neither supported by the literature. Reframe: accounting → physiology.
-- **Adopted the three-process model (TPMA)** as the plan for the next release: Processes
-  S (homeostatic), C (circadian, 24 h + 12 h harmonic), W (sleep inertia); alertness = S + C,
-  minus W near waking. Debt ledger removed (Process S carries pressure across nights).
+- **Adopted the three-process model (TPMA):** Processes S (homeostatic) and C (circadian, 24 h cosine); alertness = S + C. Debt ledger removed. **W (sleep inertia) dropped — D-036; S
+  renamed to a homeostatic *alertness level* (not "sleep pressure").**
 - **TPMA constants pulled from the primary source** (Åkerstedt, Folkard & Portin 2004,
   *Aviat Space Environ Med* 75(3 Suppl):A75–A83) — see `SCIENCE_PLAN.md` §2. Machine-extracted;
   re-verify signs/subscripts against the printed table before coding.

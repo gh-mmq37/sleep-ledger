@@ -12,7 +12,7 @@ import kotlin.math.sin
 
 /**
  * Clean-room sleep accounting built ONLY on publicly documented sleep science
- * (sleep pressure / the three-process model of alertness; DLMO timing; duration guidance).
+ * (homeostatic alertness / the three-process model of alertness; DLMO timing; duration guidance).
  * It is NOT any commercial app's proprietary formula, so numbers will differ from other
  * products.
  *

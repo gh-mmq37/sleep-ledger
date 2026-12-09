@@ -4,7 +4,7 @@ package com.sleepledger.app.domain
  * Plain-language explanations of the public sleep science this app is built on.
  *
  * Clean-room note: everything here describes *published, general* sleep science
- * (the three-process model of alertness, sleep pressure, DLMO timing, duration guidance).
+ * (the three-process model of alertness, homeostatic alertness, DLMO timing, duration guidance).
  * It is not copied from, and does not reproduce, any commercial product's text.
  */
 data class ScienceTopic(
@@ -40,15 +40,16 @@ object Safety {
 
 object Science {
 
-    val sleepPressure = ScienceTopic(
-        id = "sleep_pressure",
-        title = "Sleep pressure",
-        short = "The homeostatic side of your sleep system — a drive that builds and eases across the day and night.",
-        body = "Sleep pressure is the homeostatic side of your sleep system: the steady build and " +
-            "ease of your drive for sleep across the day and night, resetting with sleep. Along " +
-            "with your body clock it shapes how alert you feel. Sleep Ledger estimates where you " +
-            "are in that cycle from your logged nights, to show a pattern — not a verdict or a " +
-            "number to fix.",
+    val homeostasis = ScienceTopic(
+        id = "homeostasis",
+        title = "Homeostatic alertness",
+        short = "The homeostatic side of your sleep system: alertness eases the longer you are awake, and repairs with sleep.",
+        body = "Homeostatic alertness is the part of your sleep system that follows how long you " +
+            "have been awake: it is topped up by sleep and eases across the day, repairing each " +
+            "night. Scientists often describe the same system as \"sleep pressure\" that builds " +
+            "while you are awake; Sleep Ledger follows the alertness side of it. Along with your " +
+            "body clock it shapes how alert you feel. The app estimates where you are in that " +
+            "cycle from your logged nights, to show a pattern — not a verdict or a number to fix.",
         source = "Homeostatic sleep regulation (Borbély, 1982); three-process model (Åkerstedt).",
     )
 
@@ -56,11 +57,10 @@ object Science {
         id = "energy_index",
         title = "Energy index",
         short = "A relative reading of your alertness right now — shown as a band, not a single number.",
-        body = "Energy index combines three things: your body clock, where you are in your " +
-            "sleep-wake cycle (sleep pressure), and the short-lived grogginess just after " +
-            "waking. It is a rough, relative estimate of your alertness at a moment — not a " +
-            "promise of how you feel. Sleep Ledger shows it as a band (Lower, Steady or Higher), " +
-            "and you can drag across the curve to read any hour.",
+        body = "Energy index combines two things: your body clock, and where you are in your " +
+            "sleep-wake cycle (homeostatic alertness). It is a rough, relative estimate of your " +
+            "alertness at a moment — not a promise of how you feel. Sleep Ledger shows it as a " +
+            "band (Lower, Steady or Higher), and you can drag across the curve to read any hour.",
         source = "Derived from the three-process model of alertness. This app's own transparent formula.",
     )
 
@@ -78,13 +78,14 @@ object Science {
     val threeProcess = ScienceTopic(
         id = "three_process",
         title = "Why you feel alert or sleepy",
-        short = "Sleep pressure, your body clock, and sleep inertia together set your alertness.",
-        body = "Alertness is shaped by three processes working together. The first is a " +
-            "homeostatic drive: sleep pressure that builds and eases with your sleep-wake cycle. " +
-            "The second is your circadian rhythm, a roughly 24-hour internal clock. The third is " +
-            "sleep inertia, the brief grogginess around waking. Their combined push and pull is " +
-            "why you can feel alert mid-morning yet drowsy mid-afternoon, even after the same " +
-            "amount of sleep.",
+        short = "Your homeostatic alertness and your body clock shape your day — with a brief post-waking fog.",
+        body = "Alertness is shaped by three processes. The first is a homeostatic drive: " +
+            "alertness is topped up by sleep and tends to ease the longer you are awake. The " +
+            "second is your circadian rhythm, a roughly 24-hour internal clock. The third is " +
+            "sleep inertia, the brief grogginess around waking. Sleep Ledger's energy index uses " +
+            "the first two; the post-waking fog is real but short-lived and is not modelled. " +
+            "Their combined push and pull is why you can feel alert mid-morning yet drowsy " +
+            "mid-afternoon, even after the same amount of sleep.",
         source = "Three-process model of alertness (Åkerstedt & Folkard); two-process basis (Borbély, 1982).",
     )
 
@@ -145,7 +146,7 @@ object Science {
     )
 
     val all: List<ScienceTopic> = listOf(
-        sleepPressure, energyIndex, sleepNeed, threeProcess, circadian,
+        homeostasis, energyIndex, sleepNeed, threeProcess, circadian,
         melatonin, caffeine, recovery, cbti,
     )
 

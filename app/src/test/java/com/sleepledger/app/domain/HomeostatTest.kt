@@ -8,11 +8,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Locks Process S of the TPMA (SCIENCE_PLAN §2.1, D-021/D-029/D-035): S decays while awake
- * (SA -> L) and recovers while asleep (SR -> ha), and is recomputed from history with no
- * persisted state.
+ * Locks the homeostatic component (Process S) of the TPMA (SCIENCE_PLAN §2.1, D-021/D-029/D-035,
+ * plus D-036 for the alertness convention): S eases while awake (SA -> L) and repairs while
+ * asleep (SR -> HA), and is recomputed from history with no persisted state.
  */
-class SleepPressureTest {
+class HomeostatTest {
 
     private val zone = ZoneId.of("UTC")
 
@@ -25,27 +25,27 @@ class SleepPressureTest {
         return SleepSession(id, wake - durationMin * 60_000L, wake)
     }
 
-    @Test fun whileAwake_startsAtSaAndDecaysTowardL() {
-        assertEquals(SleepPressure.SA, SleepPressure.whileAwake(0.0), 1e-9)
+    @Test fun whileAwake_easesFromSaTowardL() {
+        assertEquals(Homeostat.SA, Homeostat.whileAwake(0.0), 1e-9)
         // 10 h awake: 2.4 + (14 - 2.4)·e^(-0.353) ≈ 10.55
-        assertEquals(10.55, SleepPressure.whileAwake(10.0), 0.01)
-        assertTrue(SleepPressure.whileAwake(20.0) < SleepPressure.whileAwake(10.0))
-        assertTrue(SleepPressure.whileAwake(1000.0) >= SleepPressure.L)
+        assertEquals(10.55, Homeostat.whileAwake(10.0), 0.01)
+        assertTrue(Homeostat.whileAwake(20.0) < Homeostat.whileAwake(10.0))
+        assertTrue(Homeostat.whileAwake(1000.0) >= Homeostat.L)
     }
 
-    @Test fun whileAsleep_startsAtSrAndRecoversTowardHa() {
-        assertEquals(SleepPressure.SR, SleepPressure.whileAsleep(0.0), 1e-9)
+    @Test fun whileAsleep_repairsFromSrTowardHa() {
+        assertEquals(Homeostat.SR, Homeostat.whileAsleep(0.0), 1e-9)
         // 8 h asleep: 14.3 - (14.3 - 7.96)·e^(-3.048) ≈ 14.0
-        assertEquals(14.0, SleepPressure.whileAsleep(8.0), 0.01)
-        assertTrue(SleepPressure.whileAsleep(4.0) > SleepPressure.whileAsleep(1.0))
-        assertTrue(SleepPressure.whileAsleep(1000.0) <= SleepPressure.HA)
+        assertEquals(14.0, Homeostat.whileAsleep(8.0), 0.01)
+        assertTrue(Homeostat.whileAsleep(4.0) > Homeostat.whileAsleep(1.0))
+        assertTrue(Homeostat.whileAsleep(1000.0) <= Homeostat.HA)
     }
 
     @Test fun snapshotAt_usesWakeBranchAfterTheLastWake() {
         val d = LocalDate.of(2026, 1, 10)
         val s = overnight(d, 23, 7) // wake 07:00
-        assertEquals(SleepPressure.SA, SleepPressure.snapshotAt(listOf(s), at(d, 7)).s, 1e-9)
-        val at17 = SleepPressure.snapshotAt(listOf(s), at(d, 17))
+        assertEquals(Homeostat.SA, Homeostat.snapshotAt(listOf(s), at(d, 7)).s, 1e-9)
+        val at17 = Homeostat.snapshotAt(listOf(s), at(d, 17))
         assertEquals(10.55, at17.s, 0.01)
         assertEquals(10.0, at17.hoursSinceWake!!, 1e-9)
     }
@@ -53,14 +53,14 @@ class SleepPressureTest {
     @Test fun snapshotAt_usesSleepBranchInsideASleep() {
         val d = LocalDate.of(2026, 1, 10)
         val s = overnight(d, 23, 7) // asleep 23:00 -> 07:00
-        val snap = SleepPressure.snapshotAt(listOf(s), at(d, 4)) // 5 h into sleep
+        val snap = Homeostat.snapshotAt(listOf(s), at(d, 4)) // 5 h into sleep
         assertEquals(13.36, snap.s, 0.02)
         assertEquals(null, snap.hoursSinceWake)
     }
 
     @Test fun snapshotAt_noHistoryReturnsSr() {
-        val snap = SleepPressure.snapshotAt(emptyList(), at(LocalDate.of(2026, 1, 10), 12))
-        assertEquals(SleepPressure.SR, snap.s, 1e-9)
+        val snap = Homeostat.snapshotAt(emptyList(), at(LocalDate.of(2026, 1, 10), 12))
+        assertEquals(Homeostat.SR, snap.s, 1e-9)
         assertEquals(null, snap.hoursSinceWake)
     }
 }

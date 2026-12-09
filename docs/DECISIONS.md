@@ -388,3 +388,54 @@ persist S**. The JSON store stays **schema v1** (sessions + settings); the only 
 carry a *derived* "estimated / unknown" **display** flag — a display attribute, not stored state (§8).
 **Consequences.** No migration; KISS preserved (value 5); "carry S" is true without storage. Gap
 imputation policy is the only new design detail (Phase 5).
+
+## D-036: Homeostatic term is an alertness level; drop Process W; retire "sleep pressure" as the model label
+**Context.** Phase 1+2 implemented TPMA as **A = S + C + W**, with S *easing* while awake and W
+(sleep inertia) *added*. Review flagged two counter-intuitive consequences, and checking sources
+found a **source/implementation mismatch**:
+- Borbély's Process **S is sleep pressure and RISES during wake** (PMC3375033, PMC9540767), so a
+  term that *eases* while awake is not "sleep pressure" — it is a homeostatic **alertness level**.
+  Ingre et al. (2014) describe the TPM homeostatic process as "the decline of alertness with time
+  awake" — the alertness reading is the correct one for this model.
+- **W was added on an alertness scale.** A is defined so *higher = more alert* (SCIENCE_PLAN §2.3:
+  1 = extreme sleepiness … 14 = high alertness). Sleep inertia is a transient *deficit*, so layering
+  a decaying positive term makes alertness **peak at waking**. From the shipped constants, the
+  pre-fix curve peaked at ~07:00 (A ≈ 17.9) and declined all day.
+- **The app's own cited source contradicts keeping W.** Ingre et al. (2014): *"The best-fitted model
+  included processes S_B + C + U … We could not validate that the sleep inertia function (process W)
+  adds to the model."* The implementation kept **W** and retired **U** — the inverse of Ingre's
+  finding (U's 12 h harmonic is, correctly, folded into C).
+**Decision.**
+1. **Drop Process W** by default: **A = S + C**. If a "morning fog" cue is ever wanted, reinstate W
+   as a **subtraction** near waking (`A = S + C − W`), tagged `[design]` — it is unvalidated.
+2. **Rename the term.** Process S is a **homeostatic alertness level**, not "sleep pressure." Code:
+   `SleepPressure` → `Homeostat`; copy/docs stop labelling the modelled quantity "sleep pressure."
+   The *concept* of sleep pressure remains correct general science and is still mentioned, framed as
+   the alertness side of the same homeostatic system.
+3. **Add a shape test** (`EnergyModelTest.dayCurve_doesNotPeakAtWaking`): waking is not the day's
+   peak, and alertness rises into the afternoon.
+**Consequences.** Supersedes **D-023** (W shown contextually) and amends **D-020** (debt →
+*homeostatic alertness*, not "sleep pressure"). The day curve now peaks in the afternoon and the
+wake spike is gone. **Open item (flagged, not silently changed):** C's 12 h harmonic reuses the
+24 h acrophase, placing the in-window minimum near **11:00** rather than post-lunch; the harmonic
+likely needs its own phase (published U uses `(p − pU)`). Follow-up decision pending.
+
+## D-037: Drop the 12 h harmonic — C is a plain 24 h cosine
+**Context.** The app modelled the post-lunch dip as a **12 h harmonic of C**, folded in with the
+*same* acrophase as the 24 h term (D-029). Two problems surfaced on review:
+1. Reusing the 24 h acrophase phases the harmonic's trough at ≈10:48/22:48, so the modelled "dip"
+   lands ~**11:00**, not post-lunch.
+2. The app's **own cited source undercuts the component.** Ingre et al. (2014): with the default C
+   phase (16.8 h) the 12 h ultradian term (U) improved fit, *but* with a chronotype-adjusted C,
+   "process U is no longer part of the model, **questioning the validity of a 12 h-ultradian
+   component**"; U "was part of the model only to adjust some of the misfit from the original
+   process C," and the system "could be reduced to the original two processes, S and C."
+   `SCIENCE_PLAN` §2.2a had pre-committed: drop the harmonic if it adds nothing over a plain
+   (chronotype-adjusted) C.
+**Decision.** **Drop the 12 h harmonic.** C = a plain 24 h cosine. The post-lunch dip is real but is
+**not separately modelled**, so the app no longer claims a modelled afternoon dip. The Today line
+keeps "Peak near <time>" and drops "dip near <time>".
+**Consequences.** Supersedes the 12 h-harmonic half of **D-029** (U stays retired — now for the
+right reason). The day curve peaks in the afternoon (~15:00) with no wake spike. If a dip feature is
+wanted later, the honest path is **chronotype-adjusted C** (Phase 4) or a properly-sourced U phase —
+which we could not verify (primary source paywalled).

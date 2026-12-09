@@ -20,10 +20,11 @@ locked a **reframe** from optimization/accounting toward **acceptance and physio
 not scoreboard."* **Phase 0 (safety & transparency) has shipped**; the *model* change
 (Phases 1–2) is **planned, not yet implemented**. Concretely:
 
-- **"Sleep debt" → "sleep pressure"** — Process S of the three-process model. **(D-020)**
+- **"Sleep debt" → "homeostatic alertness"** — Process S of the three-process model; *not*
+  "sleep pressure", which *rises* during wake. **(D-020, D-036)**
 - **"Energy %" → "energy index"**, shown as **ranges/bands**, never a score. **(D-021)**
-- Model = **TPMA** alertness `S + C` (+ a 12 h harmonic folded into C) `+ W`; the separate
-  ultradian **U** process is **retired**. **(D-029)**
+- Model = **TPMA** alertness **`S + C`** (plain 24 h cosine — D-037). Processes **W** (sleep
+  inertia) and **U** (ultradian) are **not** modelled. **(D-029, D-036)**
 - **No scores, streaks, grades, or social comparison; ranges not targets.** **(D-024–D-027)**
 - Provenance discipline: every claim = claim → source → confidence. **(D-027, D-030)**
 
