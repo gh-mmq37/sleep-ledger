@@ -1,162 +1,166 @@
 # The Science (and the Model)
 
-> **⚠ Documents the *shipped* v1.0 model — being reframed.** This file describes **exactly what
-> v1.0 computes today**: the recency-weighted debt ledger and the two-process energy model. The
-> model is being reframed toward the **three-process (TPMA)** approach — sleep **debt → sleep
-> pressure**, **"energy %" → energy index** — under the *mirror, not scoreboard* stance.
-> **The direction is [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md)** (decisions **D-020–D-029**); this file
-> will be rewritten in **Phase 1–2** when the code changes. Until then, read it as *"what ships,"*
-> not *"what's planned."*
+> **Documents the *shipped* model (v2 core).** This file describes **exactly what the app computes
+> today**: the **three-process model of alertness (TPMA)**, reduced to its two-process core
+> **`A = S + C`**. The v1.0 **sleep-debt ledger** and the old two-process energy curve are **gone**
+> — replaced in Phase 1+2 (decisions **D-020–D-037**). Forward-looking work (chronotype, gap
+> handling, the honesty UI) lives in [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md).
 
-This document describes **exactly** what Sleep Ledger computes, so the numbers are never a
-black box. Everything here is implemented in `domain/SleepMath.kt` and
-`domain/EnergyModel.kt`. Constants are named in code and are meant to be tuned.
+This document describes **exactly** what Sleep Ledger computes, so the numbers are never a black
+box. Everything here is implemented in `domain/Homeostat.kt`, `domain/EnergyModel.kt` and
+`domain/SleepMath.kt`. Constants are named in code and are meant to be tuned.
 
-> **Clean-room note.** This is a transparent model built on *public, documented* sleep
-> science. It is **not** any commercial product's algorithm, and it will produce **different
-> numbers** than other apps. It is an educational guide, **not a medical device**.
+> **Clean-room note.** This is a transparent model built on *public, documented* sleep science. It
+> is **not** any commercial product's algorithm, and it will produce **different numbers** than
+> other apps. It is an educational guide, **not a medical device**.
 
 ---
 
-## 1. Sleep need
+## 1. Sleep need — shown as a range
 
-Your personal nightly target, in minutes.
+Your personal nightly target, presented as a **range**, never a single target.
 
-- **Auto (default):** take the nightly durations of up to the **30 most recent** main
-  (non-nap) sleeps, sort them, and pick the **75th percentile**. Rationale: on unrestricted
-  nights people drift toward their true need, so the upper end approximates it.
-- Requires **at least 7 nights** of history; otherwise falls back to **8h**.
-- Clamped to **6.5h – 10h** (`MIN_NEED_MIN` .. `MAX_NEED_MIN`).
+- **Auto (default):** take the nightly durations of up to the **30 most recent** main (non-nap)
+  sleeps, sort them, and pick the **75th percentile**. Rationale: on unrestricted nights people
+  drift toward their true need, so the upper end approximates it.
+- Requires **at least 7 nights** of history; otherwise falls back to **8 h**.
+- Clamped to **6.5 h – 10 h** (`MIN_NEED_MIN` .. `MAX_NEED_MIN`).
 - **Manual override:** the user can set any value; this wins over the estimate.
+- **Displayed range:** the estimate ± **30 min** (`NEED_BAND_HALF_WIDTH_MIN`), clamped — a
+  *personal band*, shown alongside the population range **7–9 h** (`POPULATION_NEED_MIN/MAX`).
 
 Constants: `DEFAULT_NEED_MIN = 480`, `MIN_NEED_MIN = 390`, `MAX_NEED_MIN = 600`.
 
-Source: duration guidance from the National Sleep Foundation / AASM (roughly 7-9h for
-adults). The *estimation method* is this app's own design.
+Source: duration guidance from the National Sleep Foundation / AASM (roughly 7–9 h for adults).
+The *estimation method* and the ± 30 min band are this app's own design.
 
-## 2. Sleep debt
+## 2. Homeostatic alertness (Process S)
 
-A rolling, **recency-weighted** total of missed sleep, in minutes.
-
-```
-debt = sum over n in 0..13 of  weight(n) * (need - sleptOnDay[n])
-weight(n) = 0.9 ^ n          # today's night weighs 1.0, 13 nights ago weighs ~0.25
-debt = max(debt, 0)          # no negative debt
-```
-
-- Window: **14 nights** (`DEBT_WINDOW_NIGHTS`).
-- Decay: **0.9** per night (`RECENCY_DECAY`) — recent nights count more.
-- Nights are keyed by the **local calendar date the sleep *ended*** (the "wake date").
-- **Un-logged nights are skipped**, not imputed. A gap neither adds nor subtracts debt.
-- Floored at 0 — surplus sleep reduces debt but never goes negative.
-
-Status labels (`debtLabel`): `<= 1h` "Rested", `<= 5h` "Low", `<= 8h` "Moderate", else "High".
-`GOOD_DEBT_HOURS = 5.0` is the "aim under" guidance shown in the UI.
-
-## 3. Melatonin window
-
-An estimate of the ~2h window before habitual sleep onset when sleep comes easiest — a proxy
-for **DLMO** (dim-light melatonin onset).
-
-- Take the **last 7** main bedtimes and compute their **circular mean** (so 11:30pm and
-  12:30am average correctly across midnight).
-- Window = `[bedtime - 120min, bedtime)`.
-- Falls back to a **23:00** bedtime if there is no history.
-
-Source: DLMO / melatonin timing research. Using habitual sleep onset as a DLMO proxy is a
-standard simplification.
-
-## 4. Recommended bedtime, caffeine cutoff
-
-- `recommendedBedtime = targetWake - sleepNeed` (mod 24h).
-- `caffeineCutoff = recommendedBedtime - 8h` (`CAFFEINE_LEAD_MIN = 480`).
-
-Source: caffeine half-life is roughly 5-6h, so an 8h lead keeps most of it out of sleep.
-
-## 5. Energy Potential (0-100) — the two-process model
-
-Combines three terms:
+The homeostatic half of the model. **Convention (D-036):** S is a homeostatic **alertness level** —
+*high* after sleep, **easing while awake**. It is therefore **not "sleep pressure"** in the Borbély
+sense: Borbély's Process S *rises* during wakefulness; on an *alertness* scale the wake-dependence
+runs the other way. Ingre et al. (2014) call it "the decline of alertness with time awake."
 
 ```
-C        = circadian alertness at the current hour (0..1, interpolated from a 24-value table)
-base     = 30 + 70 * C
-homeo    = 25 * clamp(hoursAwake / 16, 0..1)      # Process S: sleep pressure grows while awake
-debtPen  = 30 * clamp(debtHours / 10, 0..1)       # debt lowers the whole curve
-energy   = clamp(base - homeo - debtPen, 0, 100)
+wake  (eases):  S = L + (SA - L) * e^(-S_WAKE_RATE * t_wake)      # t_wake = h since waking
+sleep (repairs): S = HA - (HA - SR) * e^(-S_SLEEP_RATE * t_onset) # t_onset = h since sleep onset
 ```
 
-- **Process C (circadian):** a fixed 24-value qualitative template with an early-morning
-  trough (~04:00), a late-morning peak (~10:00), a post-lunch dip (~14:00), and a second
-  wind (~17:00). It is **not personalized** to the user's chronotype.
-- **Process S (homeostatic):** grows linearly with hours awake, saturating at 16h.
-- **Debt penalty:** higher debt lowers overall energy and damps the peaks.
+- `S_WAKE_RATE = 0.0353`, `L = 2.4` (lower asymptote), `SA = 14.0` (level at awakening).
+- `S_SLEEP_RATE = 0.381`, `HA = 14.3` (upper asymptote), `SR = 7.96` (level at retiring).
 
-Source: the two-process model of sleep regulation (Borbely, 1982). The specific constants
-(base 30, 70, 25, 30, saturations) are **illustrative** and chosen to produce sane-looking
-0-100 output, not fit to data.
+**Recomputed from history, never stored (D-035).** S is replayed deterministically from the logged
+sessions on demand: seed at the earliest main sleep onset (`SR`), run the sleep branch to its wake,
+run the wake branch forward, continue session by session. Because S resets at each sleep/wake
+transition, its value at any instant depends only on the most recent transition. The JSON store is
+unchanged by this choice.
+
+**Cumulative effect emerges for free.** A short night means S does not fully recover, so the next
+day starts lower. "Sleep pressure across nights" is thus a *property of the model*, not a separate
+14-night ledger — which is how the v1.0 **debt ledger was deleted** (and with it the old
+homeo/debt double-count). Naps are stored but **not** modelled here.
+
+Source: Åkerstedt, Folkard & Portin (2004) constants; Ingre et al. (2014) validation. See
+[`CITATIONS.md`](CITATIONS.md) group A.
+
+## 3. Circadian alertness (Process C)
+
+A plain **24 h cosine** — one peak per day.
+
+```
+C = C_AMP * cos((t - C_ACROPHASE) * 2π/24)     # t = time of day, decimal hours
+```
+
+- `C_AMP = 2.5` (amplitude), `C_ACROPHASE = 16.8` (default peak, decimal hours).
+- So the modelled circadian **peak is mid-afternoon** (~16:48), the trough pre-dawn (~04:48).
+
+**No 12 h harmonic (D-037).** The post-lunch dip is **not** separately modelled. Ingre et al. (2014)
+found the 12 h ultradian term (U) was needed only to patch misfit in the *default-phase* C, and that
+it "dropped out" under a phase-adjusted C — *"questioning the validity of a 12 h-ultradian
+component."* Reusing the 24 h acrophase also mis-phased the dip (~11:00, not post-lunch). The dip
+itself is real (Monk 2005); it is simply not claimed by this model.
+
+The template is **not personalised** to the user's chronotype yet — that is Phase 4 (D-022).
+
+## 4. Alertness and the energy index
+
+```
+A     = S + C                                     # alertness, published 1–21 scale (higher = more alert)
+index = clamp((A - INDEX_MIN_A) / INDEX_SPAN * 100, 0, 100)   # 0–100 "energy index"
+```
+
+- `INDEX_MIN_A = 1.0`, `INDEX_SPAN = 20.0` — a linear map of the 1–21 alertness scale. **[design]**
+- **Band** (`energyBand`): `≤ 33` "Lower", `≤ 66` "Steady", else "Higher" — neutral words, no colour,
+  no grade (G2/G3). The index is a **relative** reading, shown as a band; the bare integer appears
+  only when labelled (D-021, D-034).
+
+**Process W (sleep inertia) is not applied (D-036).** A is an alertness scale, so layering a
+decaying *positive* term spuriously peaked alertness at waking; Ingre et al. (2014) could not
+validate W ("*We could not validate that the sleep inertia function (process W) adds to the
+model*"). If ever reinstated, it must be **subtracted**. The brief post-waking fog is real but
+short-lived and is **not modelled**.
 
 ### The 24-hour curve
 
-`EnergyModel.dayCurve(hoursAwakeNow, nowHourFraction, debtHours)`:
+`EnergyModel.dayCurve(sessions, nowMillis, zone)` builds a 24-point index curve for the local day:
+each hour **recomputes S from history** at that instant, then applies `A = S + C`. Hours inside a
+logged sleep run use the sleep branch (S repairing), so the pre-wake hours show the circadian shape
+with a recovering S; once awake, S eases and the curve tracks the day. The curve is a **pattern**
+(for peak/scrubbing), **not a score**. `peakHour` searches **06:00–21:00** for the maximum.
 
-1. Infer the day's wake time-of-day: `wakeTod = now - hoursAwake (mod 24)`.
-2. For each hour `h` in 0..23:
-   - if `h < wakeTod` (before today's wake — you were asleep): `awake = 0`;
-   - otherwise: `awake = h - wakeTod`.
-   Then `energy(h, awake, debt)`.
+## 5. Melatonin window, recommended bedtime, caffeine cutoff
 
-So hours **before** you woke carry **no** homeostatic penalty — they show only the circadian
-shape (Process C) and the curve rises steadily once the day's wake time is reached. (Earlier
-builds applied a large "hours awake" value to the pre-wake hours, which wrongly flattened the
-early-morning part of the curve; a unit test now guards this.)
+- **Melatonin window.** Take the **last 7** main bedtimes and compute their **circular mean** (so
+  11:30 pm and 12:30 am average correctly across midnight). Window = `[bedtime − 120 min, bedtime)`.
+  Falls back to a **23:00** bedtime with no history. A proxy for **DLMO**.
+- **Recommended bedtime** = `targetWake − sleepNeed` (mod 24 h) — arithmetic, no independent source.
+- **Caffeine cutoff** = `recommendedBedtime − 8 h` (`CAFFEINE_LEAD_MIN = 480`). Caffeine half-life
+  is ~5–6 h, so an 8 h lead keeps most of it out of sleep.
 
-`peakHour` searches 06:00-21:00 for the max; `dipHour` searches 11:00-17:00 for the min.
+Source: DLMO / melatonin timing research; caffeine pharmacokinetics. Using habitual sleep onset as
+a DLMO proxy is a standard simplification.
 
 ---
 
 ## Known simplifications & caveats (read before trusting a number)
 
-1. **Fixed circadian template.** Everyone gets the same shape; real chronotypes differ
-   (morning larks vs night owls). A future version could shift the template by habitual
-   bedtime.
-2. **Homeostatic + debt double-count.** Time awake and debt both reduce energy, and they are
-   correlated, so the penalty is somewhat conservative.
-3. **No next-sleep modeling.** The curve assumes you stay awake; it does not show the energy
-   you'd have after a nap or a full night.
-4. **Debt ignores gaps.** Missing nights are skipped. A user who logs sporadically will see a
-   debt that reflects only the nights they logged.
-5. **Sleep need is a heuristic.** The 75th-percentile-of-30-nights rule is a reasonable proxy,
-   not a measurement.
-6. **Naps are stored but not yet modeled.** They are excluded from need estimation and do not
-   currently reduce debt or boost energy.
-7. **Timezone/DST.** Times are stored as epoch millis; day bucketing uses the device's current
-   zone. Traveling across zones can re-bucket old nights.
+1. **Fixed circadian template.** Everyone gets the same C shape; real chronotypes differ. A
+   chronotype phase-shift is planned (Phase 4, D-022) but not yet shipped.
+2. **Post-lunch dip not modelled.** The 12 h harmonic was dropped (D-037); C carries only the 24 h
+   fundamental. The dip is real but unclaimed by this model.
+3. **No sleep inertia.** W is dropped (D-036); the app does not model the post-waking fog.
+4. **No next-sleep modelling.** The curve assumes you stay awake; it does not show the energy you'd
+   have after a nap or a full night.
+5. **Gaps are skipped.** Un-logged nights are skipped, not imputed, so S is replayed from whatever
+   was logged. (Imputation is Phase 5.)
+6. **Sleep need is a heuristic.** The 75th-percentile-of-30-nights rule is a reasonable proxy, not a
+   measurement; the ± 30 min band is a design choice.
+7. **Naps stored but not modelled.** Excluded from need estimation; do not affect S or the curve.
+8. **Timezone/DST.** Times are stored as epoch millis; day bucketing uses the device's current zone.
+   Travelling across zones can re-bucket old nights.
 
 ## Provenance (claim → source → confidence)
 
-What each shipped v1.0 output rests on, and how much to trust it. **Confidence grades our use of
-the evidence for *this app*** — it is not a grade of the underlying study quality. The full
-claim-by-claim ledger is [`CITATIONS.md`](CITATIONS.md); this is the reader's summary.
+What each shipped output rests on, and how much to trust it. **Confidence grades our use of the
+evidence for *this app*** — not the study quality. The full ledger is
+[`CITATIONS.md`](CITATIONS.md).
 
 | Output | Source | Confidence |
 |---|---|---|
-| Sleep-need estimate (75th pct of ~30 nights) | Duration guidance: NSF/AASM; *estimation method* = this app | **Design choice, not literature** |
-| "Sleep debt" (recency-weighted 14-night total) | "Sleep debt" is poorly defined (Van Dongen 2003) | Low (construct); model = **design choice** |
+| Homeostatic alertness S (rates/asymptotes) | Åkerstedt, Folkard & Portin 2004; Ingre 2014 | **High** (published constants) |
+| Circadian C (amplitude/acrophase) | Åkerstedt 2004 | **High** (published) — but *fixed*, not personalised |
+| Alertness `A = S + C` | TPMA (Åkerstedt & Folkard) | **High** (model); index map = **design choice** |
+| Energy index & bands | This app's linear transform + cuts | **Design choice, not literature** |
+| Sleep-need estimate (75th pct of ~30 nights) + ± 30 min band | Duration guidance: NSF/AASM; *method/band* = this app | **Design choice, not literature** |
 | Melatonin window (bedtime − 2 h as a DLMO proxy) | Lewy & Sack 1989; Burgess & Eastman 2005 | Medium |
 | Caffeine cutoff (bedtime − 8 h) | Caffeine half-life ≈ 5–6 h | Medium |
 | Recommended bedtime (wake − need) | Arithmetic; no independent source | **Design choice** |
-| Energy Potential (two-process model + constants) | Borbély 1982; constants = this app | Model High; constants **design choice** |
-| Fixed circadian template (not personalised) | Simplification — see caveat #1 | **Design choice** |
-
-> **Phase 1–2 note:** the debt ledger and the two-process energy model will be replaced by the
-> three-process (TPMA) approach. This table will be rewritten at that point — see
-> [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md).
 
 ## If you change the model
 
 - Keep constants **named** and documented here.
 - Prefer transparent, explainable changes over "fitted" ones.
-- Update this file and the in-app `ScienceContent.kt` text together, so the app and docs agree.
+- Update this file and the in-app `ScienceContent.kt` text **together**, so the app and docs agree.
 
 ---
 
@@ -166,22 +170,22 @@ Canonical works behind the model. Standard, publicly documented sources — cite
 from them (clean-room). **Verified 2026-12-09** against primary records (PubMed / Europe PMC /
 publisher metadata); full provenance ledger in [`CITATIONS.md`](CITATIONS.md).
 
-**Two-process model**
-- Borbély, A. A. (1982). *A two process model of sleep regulation.* Human Neurobiology,
-  1(3), 195–204.
-- Borbély, A. A., Daan, S., Wirz-Justice, A., & Deboer, T. (2016). *The two-process model of
-  sleep regulation: a reappraisal.* Journal of Sleep Research, 25(2), 131–143. doi:10.1111/jsr.12371
-
-**Three-process model (TPMA)**
+**Three-process model of alertness (TPMA)**
 - Åkerstedt, T., & Folkard, S. (1995). *Validation of the S and C components of the three-process
   model of alertness regulation.* Sleep, 18(1), 1–6. doi:10.1093/sleep/18.1.1
 - Åkerstedt, T., Folkard, S., & Portin, C. (2004). *Predictions from the three-process model of
   alertness.* Aviation, Space, and Environmental Medicine, 75(3, Suppl.), A75–A83.
+- Ingre, M., et al. (2014). *Validating and extending the three-process model of alertness in
+  airline operations.* PLoS ONE, 9(10), e108679. doi:10.1371/journal.pone.0108679
+
+**Two-process basis**
+- Borbély, A. A. (1982). *A two process model of sleep regulation.* Human Neurobiology, 1(3), 195–204.
+- Borbély, A. A., Daan, S., Wirz-Justice, A., & Deboer, T. (2016). *The two-process model of sleep
+  regulation: a reappraisal.* Journal of Sleep Research, 25(2), 131–143. doi:10.1111/jsr.12371
 
 **Recommended sleep duration**
-- Hirshkowitz, M., et al. (2015). *National Sleep Foundation's sleep time duration
-  recommendations: methodology and results summary.* Sleep Health, 1(1), 40–43.
-  doi:10.1016/j.sleh.2014.12.010
+- Hirshkowitz, M., et al. (2015). *National Sleep Foundation's sleep time duration recommendations:
+  methodology and results summary.* Sleep Health, 1(1), 40–43. doi:10.1016/j.sleh.2014.12.010
 - Watson, N. F., et al. (2015). *Recommended Amount of Sleep for a Healthy Adult* (AASM/SRS
   consensus). Sleep, 38(6), 843–844. doi:10.5665/sleep.4716
 
@@ -192,15 +196,15 @@ publisher metadata); full provenance ledger in [`CITATIONS.md`](CITATIONS.md).
   sleep schedules.* Journal of Sleep Research, 14(3), 229–237.
 
 **Caffeine and sleep**
-- Drake, C., et al. (2013). *Caffeine effects on sleep taken 0, 3, or 6 hours before going to
-  bed.* Journal of Clinical Sleep Medicine, 9(11), 1195–1200.
+- Drake, C., et al. (2013). *Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed.*
+  Journal of Clinical Sleep Medicine, 9(11), 1195–1200.
 
-**Circadian alertness / dip**
-- Åkerstedt & Folkard (1995) for the S/C validation (above); **Monk, T. H. (2005).** *The
-  post-lunch dip in performance.* Clinics in Sports Medicine, 24(2), e15–e23 — the dip is linked to the
-  **12 h harmonic of the circadian system** (see `SCIENCE_PLAN.md` §2.2a) — *the app does **not**
-  model it: the harmonic was dropped (D-037)*.
+**Circadian alertness / post-lunch dip**
+- Monk, T. H. (2005). *The post-lunch dip in performance.* Clinics in Sports Medicine, 24(2),
+  e15–e23 — the dip is linked to the 12 h harmonic of the circadian system. *The app does **not**
+  model it: the harmonic was dropped (D-037).*
 
-> Reminder: the **specific constants** in this app (decay 0.9, 75th-percentile need, 120-min
-> melatonin window, energy coefficients) are **this project's own illustrative design**, not
-> values taken from the literature. See "Known simplifications & caveats" above.
+> Reminder: the **specific constants** in this app that are *not* in the table above (the ± 30 min
+> need band, the index transform and band cuts, the 120-min melatonin window) are **this project's
+> own illustrative design**, not values taken from the literature. See "Known simplifications &
+> caveats".

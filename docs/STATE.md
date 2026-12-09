@@ -14,7 +14,7 @@ of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
 |---|---|
 | Core sleep math (need, debt, melatonin) | Done, documented, **unit-tested** |
 | Energy model + interactive curve | Done, documented, **unit-tested** |
-| Science framing & model | **v2 core shipped** — TPMA **`A = S + C`**; debt→**homeostatic alertness**, energy%→**energy index**, need→**range**. See [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) / [`V2_SPEC.md`](V2_SPEC.md) (D-020–D-036) |
+| Science framing & model | **v2 core shipped** — TPMA **`A = S + C`**; debt→**homeostatic alertness**, energy%→**energy index**, need→**range**. Shipped in [`SCIENCE.md`](SCIENCE.md); plan in [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) (D-020–D-037) |
 | Purpose & philosophy | **Plan written** — acceptance reframe (mirror, not scoreboard); guardrails + anti-features. See [`PURPOSE.md`](PURPOSE.md) (D-024–D-027) |
 | Logging (add / **edit** / delete, with date) | Done |
 | History (grouped by date, edit/delete) | Done |
@@ -24,24 +24,24 @@ of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
 | Zero permissions / offline | Done, verified via `apkanalyzer manifest print` (no INTERNET; only a self-scoped AndroidX receiver perm) |
 | No silent backup (`allowBackup="false"`) | Done |
 | **Debug build** | **Verified working** — assembles clean; user-installed earlier |
-| **Unit tests** | **Passing** — 25 JVM tests (SleepMath 14, EnergyModel 6, SessionFactory 5) |
+| **Unit tests** | **Passing** — 36 JVM tests (SleepMath 11, EnergyModel 9, Homeostat 5, SafetyContent 6, SessionFactory 5) |
 | **Release build (signed)** | **Built & verified** — `app-release.apk` (1.4 MB), v2-signed (D-018); cert SHA-256 `85da1fc6…a069e0` |
-| **CI** | **GitHub Actions — green** — debug APK + 25 JVM tests + offline-posture check on push/PR (D-019) |
+| **CI** | **GitHub Actions — green** — debug APK + 36 JVM tests + offline-posture check on push/PR (D-019) |
 | F-Droid | Not started — see [`FDROID.md`](FDROID.md) |
 | GitHub repo | **Live** — `github.com/gh-mmq37/sleep-ledger` |
 
 ## Next task
 
-**Phases −1, 0.5a, 0.5b and 1+2 have shipped.** TPM constants confirmed (**D-033**); v2 spec drafted
-(`docs/V2_SPEC.md`, 0.5a); the Today surface de-scored (**D-034**, 0.5b); and the **TPMA core**
-implemented — debt→**homeostatic alertness**, energy%→**energy index**, need→range, model
-**`A = S + C`** (**D-036** drops Process W as unvalidated and wrong-signed on an alertness scale).
-Full plan: `SCIENCE_PLAN.md` §9.
+**Phases −1, 0.5a, 0.5b, 1+2 have shipped and merged to `main`** (PRs #1–#3). TPM constants
+confirmed (**D-033**); the Today surface de-scored (**D-034**, 0.5b); the **TPMA core** implemented —
+debt→**homeostatic alertness**, energy%→**energy index**, need→**range**, model **`A = S + C`**
+(**D-036** drops Process W as unvalidated and wrong-signed on an alertness scale; **D-037** drops the
+12 h harmonic — C is a plain 24 h cosine). **The `SCIENCE_PLAN` → `SCIENCE.md` merge is done:**
+`SCIENCE.md` now documents the shipped model. Full plan: `SCIENCE_PLAN.md` §9.
 
-**Next: Phase 3 (honesty UI) → 4 (chronotype) → 5 (gap handling) → H (hygiene).** First housekeeping
-item is the **`SCIENCE_PLAN` → `SCIENCE.md` merge** (fold the v2 model into the shipped-model doc),
-plus a **terminology sweep** so no doc still calls Process S "sleep pressure" or lists Process W.
-Decisions **D-020–D-036 are locked.** Working draft of the plan: `scratch/PHASE_PLAN_DRAFT.md`.
+**Next: Phase 3 (honesty UI) → 4 (chronotype) → 5 (gap handling) → H (hygiene).** Remaining
+housekeeping: remove the transient `scratch/` draft. (**`V2_SPEC.md`** was folded into
+`README`/`ARCHITECTURE`/`ROADMAP` and deleted.) Decisions **D-020–D-037 are locked.**
 
 ---
 
@@ -73,7 +73,7 @@ Do **not** silently fix these without reading the linked decision. Listed honest
   option is future work.
 - **[to improve] No CSV export.** JSON only today; CSV is a roadmap item.
 - **[to improve] UI is untested.** Only `domain/` has unit tests, not Compose screens.
-- **[done] CI added** (2026-12-09). GitHub Actions builds the debug APK, runs the 25 JVM tests,
+- **[done] CI added** (2026-12-09). GitHub Actions builds the debug APK, runs the 36 JVM tests,
   and asserts the offline posture (no `INTERNET`, `allowBackup="false"`) on the built artifact.
   Dependency-light and secret-free. (D-019)
 - **[to improve] Two build warnings.** `JsonStore.kt:18` unused `runCatching` result;
@@ -100,6 +100,13 @@ Do **not** silently fix these without reading the linked decision. Listed honest
 ---
 
 ## Changelog
+
+### Doc merge — `SCIENCE.md` now documents the shipped model — 2026-12-09
+- **`SCIENCE.md` rewritten** to describe the shipped TPMA core (**`A = S + C`**): homeostatic
+  alertness (S, recomputed from history), circadian (C, plain 24 h cosine), the energy index +
+  bands, and the retired terms (debt ledger, Process W, 12 h harmonic). The `SCIENCE_PLAN` →
+  `SCIENCE.md` merge is **complete**; `SCIENCE_PLAN` retains the forward-looking phases
+  (D-020–D-037).
 
 ### Phase 0 — safety & transparency shipped — 2026-12-09
 - Non-diagnostic **disclaimer** + **CBT-I signpost**, single-sourced in `ScienceContent.kt`
