@@ -1,8 +1,8 @@
 # Science Plan — Framing, Model, and Implementation
 
-**Status:** Draft for review (decisions D-020…D-023 locked).
+**Status:** Draft for review (decisions **D-020…D-027** locked).
 **Supersedes:** the "sleep-debt" framing described in [`SCIENCE.md`](SCIENCE.md).
-**Companion docs:** [`SCIENCE.md`](SCIENCE.md) (model detail), [`DECISIONS.md`](DECISIONS.md) (rationale), [`ARCHITECTURE.md`](ARCHITECTURE.md) (values).
+**Companion docs:** [`PURPOSE.md`](PURPOSE.md) (**why — problem, philosophy, guardrails; authoritative on framing**), [`SCIENCE.md`](SCIENCE.md) (model detail), [`DECISIONS.md`](DECISIONS.md) (rationale), [`ARCHITECTURE.md`](ARCHITECTURE.md) (values).
 
 > **Premise.** Make Sleep Ledger *accurate to the science* and *honest about its limits*, while
 > keeping the **end-user experience** simple. KISS applies to the **interface**, not the
@@ -19,6 +19,36 @@ tests updated together · every decision logged.
 The app used to compute a **sleep-debt ledger** and justify it with the **two-process model**.
 This plan replaces both with the **three-process model of alertness (TPMA)** and reframes the
 whole app around **energy**, not obligation.
+
+**But the model is only half the fix.** A research review (2026-12-09) found the larger risk is the
+**frame**, not the math: sleep tracking has a documented anxiety/effort failure mode that a correct
+model does not cure. So this plan is now *constrained* by [`PURPOSE.md`](PURPOSE.md), which is
+**authoritative on framing** (problem, philosophy, guardrails, anti-features).
+
+### 0.1 The stance this plan must serve — mirror, not scoreboard
+
+Self-monitoring helps as **behavioural support** (sleep diaries are core to CBT-I) and harms as a
+**score to optimise** (orthosomnia; sleep effort; lost intrinsic motivation). We choose the first.
+The app **reflects** a pattern; it never **grades** it. Consequences throughout this plan:
+
+- **No scores, streaks, grades, badges, or social comparison** (guardrails G1–G10, `PURPOSE.md` §4).
+- **Ranges and neutral readings, never targets-as-obligations** (reinforces D-021).
+- **Guidance, not verdicts.**
+
+### 0.2 North star (revised)
+
+> *"Meet your sleep with curiosity, not control — notice your rhythms, accept the night you had,
+> and change only what helps."*
+
+(Was: *"See your sleep pressure and your body clock — and how they shape your energy."* The old
+star was observational, which is good; the new one adds **acceptance** and **restraint**.)
+
+### 0.3 Safety & transparency (new)
+
+- **Not a medical device.** A visible, honest disclaimer + a **CBT-I signpost** (D-026). No
+  diagnosis, no treatment claim.
+- **Every number is an estimate.** Claims trace to a provenance ledger; app-invented constants are
+  tagged *"design choice, not literature"* (D-027).
 
 ---
 
@@ -38,7 +68,7 @@ wrong model's authority** for what it computed (a sleep-*regulation* model used 
 drive alertness, and the app shows how they move through the day. It stops presenting a
 heuristic as a bill.
 
-**North star:** *"See your sleep pressure and your body clock — and how they shape your energy."*
+**North star:** see §0.2 (revised for acceptance).
 
 ---
 
@@ -111,6 +141,20 @@ as *"our design,"* never attributed to the literature.
 
 The math is largely reused; **labels, units, and framing** change from accounting to physiology.
 
+### 3.1 Defaults audit ("initial values")
+
+Defaults shape first impressions, and some silently encode **targets**. Reassess so first-run is
+already acceptance-shaped:
+
+| Default today | Problem | Change to |
+|---|---|---|
+| Sleep need = a single number | Reads as "your target" | **A range (7–9 h)** as a *reference band*, labelled population-typical |
+| Target wake time | Reads as a rule you must hit | **An intention you set**, phrased as an aim ("aiming for ~7:00"), not a constraint |
+| Caffeine lead = 8 h | False precision | Present the **real spread** (mean ~5–6 h; range 1.5–9.5 h); keep 8 h only as a conservative *choice* |
+| Energy as a bare integer | Implies measured alertness | Keep the **energy index**, but **banded** and labelled "relative estimate" |
+
+Guiding test: *on first launch, does anything imply the user can "fail"?* If yes, reword it.
+
 ---
 
 ## 4. Removing the debt metaphor — and the nuance policy
@@ -138,6 +182,9 @@ definition + limitation. Template:
 
 **Terms that must trigger a `NuanceNote`:** "sleep debt," "sleep need," "energy index," "peak
 time," "chronotype." One short definition + limitation each.
+
+**No scoreboard.** Per §0.1, none of these terms may be used to build a score, streak, or grade
+(`PURPOSE.md` §4.1). The rename must not become *pressure → score*.
 
 ---
 
@@ -208,6 +255,7 @@ land together in one release that re-baselines the tests and updates `SCIENCE.md
 | Explainability | Strong | ✅ stronger (physiology, not bookkeeping) |
 | **Honest uncertainty** | **Weak** | ✅ bands + confidence |
 | Mental-health safety | Unaddressed | ✅ pressure framing + nuance notes |
+| **Acceptance over optimisation** (new, D-024) | **Absent (debt/score frame)** | ✅ mirror, not scoreboard — guardrails G1–G10 |
 | KISS (end user) | ✅ | ✅ preserved — complexity lives in `domain/` |
 
 ---
@@ -246,9 +294,17 @@ recorded as a numbered decision.
 - Hilditch, C. J., & McHill, A. W. (2019). *Sleep inertia: current insights.* Nat Sci Sleep, 11, 155–165.
 - Kitamura, S., et al. (2016). *Sci Rep.* *(need-estimation concept)*
 
+**Purpose & framing evidence** (full table with confidence in [`PURPOSE.md`](PURPOSE.md) §6.1):
+- Baron, K. G., et al. (2017). *Orthosomnia: Are Some Patients Taking the Quantified Self Too
+  Far?* J Clin Sleep Med, 13(2), 351–354. doi:10.5664/jcsm.6472
+- Espie, C. A., et al. (2006). *The attention–intention–effort pathway …* Sleep Med Rev, 10(4).
+- Etkin, J. (2016). *The Hidden Cost of Personal Quantification.* J Consumer Research, 42(6).
+- Chinoy, E. D., et al. (2021). *Performance of seven consumer sleep-tracking devices …* Sleep, 44(4).
+- Kabat-Zinn, J. — MBSR attitudinal foundations. ACT-for-insomnia trials (CBT-I first-line).
+
 **To verify before coding:** Åkerstedt & Folkard (1990 / 1995) exact TPMA formulations;
-chronotype phase-offset magnitude; Baron et al. (2017) orthosomnia page range; exact page
-ranges throughout; the OCR caveat in §2.1.
+chronotype phase-offset magnitude; exact page ranges throughout; the OCR caveat in §2.1;
+Chinoy et al. 2021 page/number; Kabat-Zinn MBSR edition.
 
 ---
 

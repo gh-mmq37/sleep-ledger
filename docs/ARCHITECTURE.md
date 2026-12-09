@@ -141,7 +141,7 @@ documented decision in [`DECISIONS.md`](DECISIONS.md).
 1. **Offline & private by construction.** No network code exists; the manifest has zero
    permissions; `allowBackup="false"` so data is never silently uploaded. The app *cannot*
    leak data, even if compromised. (D-004, D-014)
-2. **Progressive disclosure / minimalism.** Core value first (debt, energy, logging);
+2. **Progressive disclosure / minimalism.** Core value first (pressure, energy, logging);
    explanations and advanced controls live behind a tap (Learn tab, inline "Why?" snippets,
    Settings overrides). Every new feature must justify a place on the primary surface or be
    hidden/opt-in by default. (D-015)
@@ -155,12 +155,17 @@ documented decision in [`DECISIONS.md`](DECISIONS.md).
    deps (JUnit) are allowed because they never ship. (D-003, D-016)
 7. **Research over assumption.** Prefer canonical, cited sources to defaulting to habit; label
    anything that is our own design honestly. (D-017)
+8. **Acceptance over optimisation — a mirror, not a scoreboard.** The app reflects; it never
+   grades. No scores, streaks, badges, or social comparison; ranges and neutral readings, never
+   targets-as-obligations; guidance, not verdicts. Nothing should make a person feel they *failed
+   at sleep*. Binds to guardrails G1–G10. (D-024, [`PURPOSE.md`](PURPOSE.md) §4)
 
 ### How to apply the minimalism principle (D-015)
 
 When adding a feature, ask, in order:
 
-- Is this **core** (runs the loop: log sleep → see debt/energy)? → may live on the main screen.
+- Is this **core** (runs the loop: log sleep → see pressure/energy)? → may live on the main screen.
+- Does it imply a **score, streak, or "fail"**? → it does **not** ship (value 8, D-024).
 - Is it **explanatory**? → put it behind a tap (snippet or Learn), not in the user's face.
 - Is it **advanced/optional**? → hide behind an opt-in, off by default.
 - None of the above? → it probably shouldn't ship. Keep the roadmap as a *menu*, not a queue.

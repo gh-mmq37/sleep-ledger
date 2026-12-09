@@ -15,6 +15,7 @@ of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
 | Core sleep math (need, debt, melatonin) | Done, documented, **unit-tested** |
 | Energy model + interactive curve | Done, documented, **unit-tested** |
 | Science framing & model | **Plan written** — reframe debt→pressure; adopt three-process model (TPMA). See [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) (D-020–D-023) |
+| Purpose & philosophy | **Plan written** — acceptance reframe (mirror, not scoreboard); guardrails + anti-features. See [`PURPOSE.md`](PURPOSE.md) (D-024–D-027) |
 | Logging (add / **edit** / delete, with date) | Done |
 | History (grouped by date, edit/delete) | Done |
 | Learn tab + inline "Why?" snippets | Done |
@@ -84,6 +85,19 @@ Do **not** silently fix these without reading the linked decision. Listed honest
 ---
 
 ## Changelog
+
+### Purpose & philosophy reframe (acceptance) — 2026-12-09
+- **New doc [`PURPOSE.md`](PURPOSE.md).** Fixes *what problem we are solving*, the philosophy
+  (presence, letting go, acceptance), the guardrails, the anti-features, and the evidence base.
+- **Reframe: mirror, not scoreboard.** Research review found the app's real risk is the *frame*
+  (orthosomnia; sleep effort; measurement undermines motivation), not the model. Added value 8
+  (acceptance over optimisation) + guardrails G1–G10. (D-024)
+- **Revised problem statement & north star** — *"curiosity, not control"*; defaults audit so
+  first-run implies no "fail." (D-025)
+- **Safety:** non-diagnostic disclaimer + CBT-I signpost. (D-026)
+- **Transparency:** provenance discipline (claim → source → confidence); tag invented constants. (D-027)
+- **Docs updated in lockstep:** `SCIENCE_PLAN.md` (§0 stance, §3.1 defaults, refs),
+  `ARCHITECTURE.md` (value 8), `DECISIONS.md` (D-024–D-027).
 
 ### Science plan (reframe + three-process model) — 2026-12-09
 - **Premise fix.** Audit found the app cited a sleep-*regulation* model (Borbély two-process) to

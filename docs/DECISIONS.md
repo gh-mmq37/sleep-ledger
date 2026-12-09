@@ -211,3 +211,56 @@ where it actually matters — rather than as a permanent headline. Caveat in UI:
 stage sensing the inertia magnitude is a rough estimate.
 **Consequences.** The model gains a real third process; the UI stays simple (per the
 progressive-disclosure principle, D-015).
+
+## D-024: Acceptance over optimisation — a mirror, not a scoreboard
+**Context.** A research review (2026-12-09) found the bigger risk to the app is not the *model*
+(the science plan already fixes that) but the *frame*: sleep tracking has a documented
+anxiety/effort failure mode. Fixation on tracker scores can *worsen* sleep (**orthosomnia**, Baron
+et al. 2017, *JCSM* 13(2):351–354); *trying* to sleep is a mechanism of psychophysiological
+insomnia (**attention–intention–effort**, Espie et al. 2006); and **measurement can undermine
+intrinsic motivation** by shifting attention to output (Etkin 2016, *J. Consumer Research*
+42(6):967–980). Meanwhile self-monitoring genuinely helps behaviour (sleep diaries are core to
+CBT-I). Same data, opposite effect — the difference is the frame.
+**Decision.** Add a **new non-negotiable value** ("Acceptance over optimisation — a mirror, not a
+scoreboard") and bind it to **guardrails G1–G10** (`PURPOSE.md` §4): **no scores, streaks, badges,
+grades or social comparison; ranges and neutral readings, never targets-as-obligations; neutral
+voice/colour; opt-in non-anxiety notifications; normalise variability; guidance not verdicts.**
+Carry behavioural support, refuse the scoreboard.
+**Consequences.** Some intuitive features are now *banned* (see the anti-features list,
+`PURPOSE.md` §4.1) — a deliberate scope reduction for mental-health safety. UI changes are checked
+against the guardrails. The "Mental-health safety" value moves from *addressed* to *defended*.
+
+## D-025: Revised problem statement & north star ("curiosity, not control")
+**Context.** The app's implicit problem was "help me optimise my sleep." The evidence says sleep
+*resists* control — so the defensible problem is helping people stop fighting it: awareness +
+behavioural support + normalising variability. The old north star ("see your sleep pressure …")
+was already observational but carried no acceptance or restraint.
+**Decision.** Restate the problem honestly (`PURPOSE.md` §1) and revise the north star to:
+*"Meet your sleep with curiosity, not control — notice your rhythms, accept the night you had, and
+change only what helps."* Audit **defaults that silently encode targets** and re-shape them
+(sleep "need" → a reference **range**; target wake time → an **intention**; caffeine lead shown with
+its real **spread**) — `SCIENCE_PLAN.md` §3.1.
+**Consequences.** First-run experience is acceptance-shaped; no default implies the user can "fail."
+Aligns purpose with the philosophy the maintainer asked for (presence, letting go, acceptance) and
+with ACT's pairing of acceptance + committed action.
+
+## D-026: Product safety — non-diagnostic disclaimer + CBT-I signpost
+**Context.** The target user includes the "worried well," and tracking can surface or aggravate
+sleep anxiety. Presenting model estimates as measurement, or implying diagnosis, would be both
+inaccurate and unsafe. Transparency is a stated ask.
+**Decision.** Ship a **visible, honest disclaimer** ("estimated, not measured; not a medical
+device; not a substitute for care") and a **CBT-I signpost** for anyone with persistent sleep
+problems. Treat the anti-scoreboard guardrails (D-024) as a **safety** requirement, not just taste.
+**Consequences.** The app declines to make diagnostic claims; it points users to first-line care
+instead of trying to be it. Adds one small, permanent piece of copy; no functionality lost.
+
+## D-027: Evidence provenance & transparency policy
+**Context.** "Research over assumption" is a value (D-017), but references were previously listed
+without confidence or verification status, and app-invented constants were not always flagged.
+**Decision.** Maintain a **provenance discipline**: cite the sciences and studies we derive from
+with **what we take + confidence + caveat**; **tag every app-invented constant** (display
+coefficients, 0.9 recency decay, 14-night window, 8 h caffeine lead) as *"design choice, not
+literature."* Publish the **aspects considered**, including evidence that argues *against* our
+direction (`PURPOSE.md` §6). Never invent citations — say "unverified" when it is.
+**Consequences.** `PURPOSE.md` becomes the public transparency ledger; `SCIENCE.md` gains a
+provenance table; docs are auditable. Slightly more doc overhead, materially more trust.

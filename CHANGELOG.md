@@ -11,6 +11,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); this project use
   runs the 25 JVM unit tests, and verifies the offline posture on the built artifact (no
   `INTERNET`; `allowBackup="false"`). Dependency-light and secret-free, so forks and pull
   requests run it unchanged. (D-019)
+- **Docs:** `docs/PURPOSE.md` — purpose, philosophy (acceptance/presence/letting go), guardrails,
+  anti-features, and the evidence base (studies + confidence + caveats). (D-024–D-027)
+
+### Changed
+- **Reframed the product around acceptance** — a mirror, not a scoreboard. New value 8 +
+  guardrails G1–G10 (no scores/streaks/grades/social comparison; ranges not targets). (D-024)
+- **Revised problem statement & north star** to *"curiosity, not control"*; defaults audit so the
+  first-run experience implies no "fail." (D-025)
+- **`SCIENCE_PLAN.md`** gained §0 (mirror-not-scoreboard stance, revised north star, safety) and
+  §3.1 (defaults audit), and now defers to `PURPOSE.md` on framing. (D-020–D-027)
 
 ### Fixed
 - CI: `android-actions/setup-android`'s `packages` input is now space-separated on a single
