@@ -11,7 +11,8 @@ runs entirely on your device, and asks for no permissions at all.
 > model of alertness (TPMA)**, reduced to its core **`A = S + C`**: **homeostatic alertness**
 > replaces the old "sleep-debt" ledger, and **energy %** is now the **energy index**, shown as
 > *bands* (no scores, streaks, or grades; **ranges, not targets** — *"mirror, not scoreboard"*).
-> Chronotype, gap handling, and the honesty UI are the remaining phases. Model:
+> The **honesty UI** (Phase 3) and the **chronotype** phase-shift (Phase 4) have shipped on top;
+> **gap handling** and **hygiene** remain. Model:
 > [`docs/SCIENCE.md`](docs/SCIENCE.md); plan: [`docs/SCIENCE_PLAN.md`](docs/SCIENCE_PLAN.md)
 > (decisions **D-020–D-037**).
 
@@ -112,7 +113,7 @@ AI agent or a new maintainer picking this up, start with
 |---|---|
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Module layout, data flow, layers, values & principles |
 | [`docs/SCIENCE.md`](docs/SCIENCE.md) | The **shipped model** (TPMA `A = S + C`), formulas, constants, sources, caveats |
-| [`docs/SCIENCE_PLAN.md`](docs/SCIENCE_PLAN.md) | **Forward-looking plan** for the remaining TPMA phases (chronotype, gaps, honesty UI) |
+| [`docs/SCIENCE_PLAN.md`](docs/SCIENCE_PLAN.md) | **Forward-looking plan** for the remaining TPMA phases (gap handling, hygiene) |
 | [`docs/PURPOSE.md`](docs/PURPOSE.md) | **Why the app exists** — acceptance philosophy, guardrails, anti-features |
 | [`docs/CITATIONS.md`](docs/CITATIONS.md) | **Master provenance ledger** — every source, claim → citation → confidence |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Why things are the way they are (decision log) |

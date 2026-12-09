@@ -3,8 +3,9 @@
 > **Documents the *shipped* model (v2 core).** This file describes **exactly what the app computes
 > today**: the **three-process model of alertness (TPMA)**, reduced to its two-process core
 > **`A = S + C`**. The v1.0 **sleep-debt ledger** and the old two-process energy curve are **gone**
-> — replaced in Phase 1+2 (decisions **D-020–D-037**). Forward-looking work (chronotype, gap
-> handling, the honesty UI) lives in [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md).
+> — replaced in Phase 1+2 (decisions **D-020–D-037**). The **honesty UI** (Phase 3, D-021) and the
+> **chronotype** phase-shift (Phase 4, D-022) have since shipped on top. Forward-looking work (gap
+> handling, hygiene) lives in [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md).
 
 This document describes **exactly** what Sleep Ledger computes, so the numbers are never a black
 box. Everything here is implemented in `domain/Homeostat.kt`, `domain/EnergyModel.kt` and
@@ -80,7 +81,11 @@ it "dropped out" under a phase-adjusted C — *"questioning the validity of a 12
 component."* Reusing the 24 h acrophase also mis-phased the dip (~11:00, not post-lunch). The dip
 itself is real (Monk 2005); it is simply not claimed by this model.
 
-The template is **not personalised** to the user's chronotype yet — that is Phase 4 (D-022).
+**Personalised by a coarse chronotype (D-022).** A 3-way **Early / Intermediate / Late** setting
+phase-shifts the acrophase: `acrophase = C_ACROPHASE + shift`, `shift ∈ {−1, 0, +1}` h — i.e. ≈2 h
+between the extremes (Mongrain et al. 2004; the exact magnitude is a design choice). So an "Early"
+user peaks ≈15:48 and a "Late" user ≈17:48. It is a *population-typical nudge*, not a measurement:
+true chronotype needs a clinical marker (DLMO) or the MEQ.
 
 ## 4. Alertness and the energy index
 
@@ -124,8 +129,9 @@ a DLMO proxy is a standard simplification.
 
 ## Known simplifications & caveats (read before trusting a number)
 
-1. **Fixed circadian template.** Everyone gets the same C shape; real chronotypes differ. A
-   chronotype phase-shift is planned (Phase 4, D-022) but not yet shipped.
+1. **Coarse chronotype only.** C's shape is fixed; only its phase moves, and only in three steps
+   (±1 h, D-022). Real chronotypes vary continuously, so the peak can still be off by an hour or
+   two. A measured chronotype (DLMO/MEQ) is future work.
 2. **Post-lunch dip not modelled.** The 12 h harmonic was dropped (D-037); C carries only the 24 h
    fundamental. The dip is real but unclaimed by this model.
 3. **No sleep inertia.** W is dropped (D-036); the app does not model the post-waking fog.
@@ -148,7 +154,7 @@ evidence for *this app*** — not the study quality. The full ledger is
 | Output | Source | Confidence |
 |---|---|---|
 | Homeostatic alertness S (rates/asymptotes) | Åkerstedt, Folkard & Portin 2004; Ingre 2014 | **High** (published constants) |
-| Circadian C (amplitude/acrophase) | Åkerstedt 2004 | **High** (published) — but *fixed*, not personalised |
+| Circadian C (amplitude/acrophase) | Åkerstedt 2004; Mongrain 2004 (chronotype shift) | **High** (published) — phase coarse (3-way, D-022) |
 | Alertness `A = S + C` | TPMA (Åkerstedt & Folkard) | **High** (model); index map = **design choice** |
 | Energy index & bands | This app's linear transform + cuts | **Design choice, not literature** |
 | Sleep-need estimate (75th pct of ~30 nights) + ± 30 min band | Duration guidance: NSF/AASM; *method/band* = this app | **Design choice, not literature** |

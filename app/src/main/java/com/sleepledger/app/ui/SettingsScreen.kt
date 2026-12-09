@@ -31,6 +31,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sleepledger.app.data.SleepRepository
+import com.sleepledger.app.domain.Chronotype
 import com.sleepledger.app.domain.Safety
 import com.sleepledger.app.domain.SleepMath
 import com.sleepledger.app.domain.formatDuration
@@ -113,6 +114,29 @@ fun SettingsScreen(repo: SleepRepository) {
                 Button(onClick = {
                     parseHHMM(wakeText)?.let { repo.updateSettings(state.settings.copy(targetWakeMinutes = it)) }
                 }) { Text("Save") }
+            }
+        }
+
+        ElevatedCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Body clock", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "A population-typical nudge for when your alertness peaks. It is not a " +
+                        "measured chronotype and can be off by an hour or two.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Chronotype.values().forEach { ct ->
+                        val onClick = { repo.updateSettings(state.settings.copy(chronotype = ct)) }
+                        if (state.settings.chronotype == ct) {
+                            Button(onClick = onClick, modifier = Modifier.weight(1f)) { Text(ct.label) }
+                        } else {
+                            OutlinedButton(onClick = onClick, modifier = Modifier.weight(1f)) { Text(ct.label) }
+                        }
+                    }
+                }
+                NuanceNote("chronotype")
             }
         }
 

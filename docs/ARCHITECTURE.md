@@ -23,7 +23,7 @@ app/
       MainActivity.kt            # entry point; builds repo, sets Compose content
       data/                      # persistence + state
         SleepSession.kt          # one sleep interval (night or nap)
-        AppSettings.kt           # user settings (need override, target wake)
+        AppSettings.kt           # user settings (need override, target wake, chronotype)
         AppState.kt              # root state = sessions + settings
         JsonStore.kt             # JSON (de)serialization to app-private storage
         SleepRepository.kt       # single source of truth; Compose-observable
@@ -88,13 +88,14 @@ A single file: `filesDir/sleep_ledger.json`.
   "sessions": [
     { "id": 1700000000000, "start": 1699990000000, "end": 1700020000000, "nap": false }
   ],
-  "settings": { "targetWakeMinutes": 420, "sleepNeedOverrideMinutes": 480 }
+  "settings": { "targetWakeMinutes": 420, "sleepNeedOverrideMinutes": 480, "chronotype": "intermediate" }
 }
 ```
 
 - `start` / `end` are **epoch milliseconds**.
 - `nap` marks short sleeps (excluded from sleep-need estimation).
 - `sleepNeedOverrideMinutes` is **omitted** when null (auto-estimate mode).
+- `chronotype` is `early` / `intermediate` / `late` (default `intermediate`); unknown values fall back.
 - `version` exists for future migrations; there is currently only v1.
 
 Export uses the same JSON (pretty-printed, indent=2). Import replaces the entire state.
