@@ -14,7 +14,10 @@ import org.junit.Test
  */
 class SafetyContentTest {
 
-    private val bannedWords = listOf("score", "streak", "grade", "leaderboard")
+    // Scoreboard lexicon — banned app-wide (G1/G7), not just the Safety strings.
+    private val bannedWords = listOf(
+        "score", "streak", "grade", "leaderboard", "badge", "achievement", "percentile", "ranking",
+    )
 
     @Test
     fun disclaimerIsNonDiagnostic() {
@@ -36,12 +39,21 @@ class SafetyContentTest {
     }
 
     @Test
-    fun safetyCopyHasNoScoreboardLanguage() {
-        val texts = listOf(Safety.DISCLAIMER, Safety.DISCLAIMER_SHORT, Safety.CBTI_SIGNPOST)
+    fun allCopyHasNoScoreboardLanguage() {
+        // Widened (Phase 0.5b): scan every user-facing string the app ships, not just the 3 Safety
+        // strings. Enforces G1/G7 app-wide. (UI-literal extraction is a Phase 1+2 follow-up.)
+        val texts = buildList {
+            add(Safety.DISCLAIMER)
+            add(Safety.DISCLAIMER_SHORT)
+            add(Safety.CBTI_SIGNPOST)
+            for (t in Science.all) {
+                add(t.title); add(t.short); add(t.body); add(t.source)
+            }
+        }
         for (text in texts) {
             val lower = text.lowercase()
             for (word in bannedWords) {
-                assertFalse("safety copy must not contain '$word'", lower.contains(word))
+                assertFalse("copy must not contain '$word'", lower.contains(word))
             }
         }
     }

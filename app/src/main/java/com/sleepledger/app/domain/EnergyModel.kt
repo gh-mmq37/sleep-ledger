@@ -45,6 +45,13 @@ object EnergyModel {
         }
     }
 
+    /** Coarse, non-graded band for the 0..100 index. Neutral words only (guardrails G2/G3). */
+    fun energyBand(index: Int): String = when {
+        index <= 33 -> "Lower"
+        index <= 66 -> "Steady"
+        else -> "Higher"
+    }
+
     fun peakHour(curve: IntArray, from: Int = 6, to: Int = 21): Int =
         (from..to).maxByOrNull { curve[it] } ?: 10
 
