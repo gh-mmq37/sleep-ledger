@@ -36,7 +36,9 @@ treat the plan docs as the spec. Sources of truth: [`SCIENCE_PLAN.md`](SCIENCE_P
 
 - **`data/`** = state + persistence. `SleepRepository` is the single source of truth.
 - **`domain/`** = pure math. `SleepMath` (need/debt/bedtime/melatonin), `EnergyModel`
-  (the 0-100 curve). No Android imports. This is where the "science" lives.
+  (the 0-100 curve). No Android imports. This is where the "science" lives. *(The reframe adds a
+  TPMA model (S/C/W), a chronotype input, and renames debt→pressure / energy→index — see
+  [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md).)*
 - **`ui/`** = Compose screens. They read `repo.state` and call `domain/` functions.
 - Data flows one way: `ui -> data -> (json file)`, and `ui -> domain` for computation.
 
@@ -52,13 +54,17 @@ treat the plan docs as the spec. Sources of truth: [`SCIENCE_PLAN.md`](SCIENCE_P
 4. **Keep it explainable.** Any new derived number needs a formula in
    [`SCIENCE.md`](SCIENCE.md) and, if user-facing, text in `domain/ScienceContent.kt`.
 5. **Clean-room.** Do not copy code, text, assets, or algorithm specifics from any commercial
-   sleep app. Build only on public science. Cite canonically, never invent sources. (D-017)
+   sleep app. Build only on public science. Cite canonically, never invent sources — record each
+   source and its confidence in [`CITATIONS.md`](CITATIONS.md). (D-017, D-027)
 6. **`domain/` stays pure.** No `android.*` imports there.
 7. **Minimalism / progressive disclosure.** Core value on the main screen; explanations behind
    a tap; advanced/optional features opt-in, off by default. A new feature must earn its
    surface or be hidden. (D-015)
 8. **Values win.** If a change conflicts with a value in `ARCHITECTURE.md`, record a decision
    rather than quietly breaking it.
+9. **No scoreboard.** Never add scores, streaks, grades, badges, or social comparison, and never
+   frame sleep as a target to hit — **ranges, not targets.** This is a *safety* constraint, not a
+   style preference (orthosomnia). If a feature would let a user "fail," it's wrong. (D-024–D-026)
 
 ## How to build
 
@@ -71,7 +77,7 @@ build-tools `37.0.0`, Gradle 9.9.3, then `./gradlew :app:assembleDebug`. Run the
 - [ ] Read the relevant file(s) fully before editing.
 - [ ] Keep the layering (don't call `JsonStore` from `ui/`; go through `SleepRepository`).
 - [ ] If you change the model, update `SCIENCE.md` **and** `ScienceContent.kt`, and update or
-      add a unit test in `app/src/test/`.
+      add a unit test in `app/src/test/`. (The reframe itself is governed by `SCIENCE_PLAN.md`.)
 - [ ] If you make an architectural choice, add a `D-0xx` entry to [`DECISIONS.md`](DECISIONS.md).
 - [ ] Update [`STATE.md`](STATE.md) (status + changelog) and [`CHANGELOG.md`](../CHANGELOG.md).
 - [ ] Build **and test** it. If you can't run it, say so honestly — don't claim it works.

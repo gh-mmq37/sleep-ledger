@@ -22,6 +22,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); this project use
 - **Synced the entry docs to the reframe.** `docs/AGENTS.md` now lists the plan docs in its
   read order, states that **D-020–D-030 are locked**, and warns that v1.0 still ships the old
   debt model; `README.md` carries a "being reframed" status banner. (D-030)
+- **Entry-doc alignment audit.** Added a **"Next task"** section to `docs/STATE.md` (which
+  `AGENTS.md` already promised it had); `AGENTS.md` gained a **"no scoreboard" ground rule**
+  (safety, D-024–D-026), a planned-domain annotation, and a CITATIONS.md pointer. (D-030)
 - **Retired the separate Ultradian (U) process.** The post-lunch dip is modelled as the 12 h
   **harmonic of C** (bi-circadian), not a standalone oscillator — removes an invented constant and
   aligns with chronotype-adjusted C. Model is now A = S + C + W. (D-029)

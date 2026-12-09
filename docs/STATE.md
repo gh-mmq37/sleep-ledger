@@ -30,6 +30,20 @@ of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
 | F-Droid | Not started — see [`FDROID.md`](FDROID.md) |
 | GitHub repo | **Live** — `github.com/gh-mmq37/sleep-ledger` |
 
+## Next task
+
+**Open Phase 0 of the science/purpose reframe** — planned; **nothing in `app/` has changed yet.**
+Phase 0 = **safety & transparency** (no model changes):
+
+- Add the **non-diagnostic disclaimer** + **CBT-I signpost** (D-026).
+- Add a **provenance table** to `SCIENCE.md` (claim → source → confidence; ledger: `CITATIONS.md`).
+
+Then **Phases 1 + 2 together** (rename debt→pressure, energy%→energy index; implement the TPMA core
+`S + C (+12 h harmonic) + W` in `domain/` under the no-scoreboard guardrails). Full plan:
+[`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) §9. Decisions **D-020–D-030 are locked.**
+
+---
+
 ## Value alignment (audit of project values vs. reality)
 
 Stated values (full text in [`ARCHITECTURE.md`](ARCHITECTURE.md) → "Values & design principles").
