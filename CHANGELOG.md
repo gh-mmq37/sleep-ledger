@@ -6,7 +6,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); this project use
 
 ## [Unreleased]
 
-_Nothing yet._
+### Added
+- **CI:** a GitHub Actions workflow (`.github/workflows/ci.yml`) that builds the debug APK,
+  runs the 25 JVM unit tests, and verifies the offline posture on the built artifact (no
+  `INTERNET`; `allowBackup="false"`). Dependency-light and secret-free, so forks and pull
+  requests run it unchanged. (D-019)
 
 ## [1.0] - 2026-12-08
 

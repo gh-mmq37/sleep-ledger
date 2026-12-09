@@ -1,0 +1,90 @@
+name: CI
+
+# Build the debug APK and run the domain unit tests on every push and pull request.
+#
+# Deliberately dependency-light and secret-free: it uses three well-known actions and
+# needs no signing keystore, so forks and pull requests run it unchanged. Per D-018 a
+# release build would be left unsigned here anyway; CI only ever builds *debug* + tests.
+#
+# The last step asserts the project's core privacy value (D-004, D-014) on the real
+# artifact: no INTERNET permission, and allowBackup="false". If someone ever regresses
+# that, CI fails loudly instead of the docs quietly lying.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+# Least privilege: CI only needs to read the repository.
+permissions:
+  contents: read
+
+# Cancel superseded runs on the same ref — saves minutes, avoids stale red checks.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build & test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        # Pinned to an exact release (matches this project's pin-the-toolchain ethos;
+        # see docs/BUILD.md). Bump deliberately when you want the update.
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # Installs the Android SDK plus the exact platform/build-tools BUILD.md pins.
+      # (cmdline-tools/latest is installed automatically and sets ANDROID_HOME.)
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4.0.4
+        with:
+          packages: |
+            platform-tools
+            platforms;android-37.2
+            build-tools;37.0.0
+
+      # Caches ~/.gradle (Gradle distribution, resolved deps, build cache) between runs.
+      # Prefer this over setup-java's `cache: gradle` — running both double-caches.
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6.4.1
+
+      - name: Run domain unit tests
+        run: ./gradlew :app:testDebugUnitTest --stacktrace
+
+      - name: Assemble debug APK
+        run: ./gradlew :app:assembleDebug --stacktrace
+
+      # Guard the privacy posture on the actual APK, not just in the source/docs.
+      - name: Verify offline posture (no INTERNET, backup off)
+        run: |
+          set -euo pipefail
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          AK="${ANDROID_HOME}/cmdline-tools/latest/bin/apkanalyzer"
+          "$AK" manifest print "$APK" > manifest.txt
+          echo "--- uses-permission / allowBackup ---"
+          grep -Ei "uses-permission|allowBackup" manifest.txt || echo "(none found)"
+          if grep -Eqi "android.permission.INTERNET" manifest.txt; then
+            echo "::error::INTERNET permission present — violates D-004 (zero-permission)."
+            exit 1
+          fi
+          if ! grep -Eqi 'allowBackup="false"' manifest.txt; then
+            echo "::error::allowBackup is not \"false\" — violates D-014."
+            exit 1
+          fi
+          echo "OK: no INTERNET permission; allowBackup=false."
+
+      - name: Upload unit-test report
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: unit-test-report
+          path: app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: ignore

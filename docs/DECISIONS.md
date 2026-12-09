@@ -149,3 +149,16 @@ release build is left **unsigned** rather than falling back to the debug key.
 `assembleRelease` yields `app-release.apk` when configured, else `app-release-unsigned.apk`.
 The maintainer owns the keystore; losing it forfeits the ability to update the same
 `applicationId`. Documented end-to-end in [`RELEASE.md`](RELEASE.md).
+
+## D-019: Continuous integration via GitHub Actions
+**Context.** Tests existed (D-016) but nothing ran them automatically, so a regression could
+reach `main` unnoticed; the zero-permission / `allowBackup=false` posture (D-004, D-014) was
+only ever checked by hand.
+**Decision.** Add a dependency-light, secret-free GitHub Actions workflow
+(`.github/workflows/ci.yml`) that, on every push to `main` and every pull request, builds the
+**debug** APK, runs the JVM unit tests, and asserts the offline posture on the built artifact
+(fails if `INTERNET` appears or `allowBackup` is not `false`).
+**Consequences.** Model and privacy regressions now fail CI loudly instead of being noticed
+later. CI only ever builds *debug* (+ tests) — a release build would be unsigned here anyway
+(D-018), so no signing secret is needed and forks/PRs run the same job. Closes the "no CI" gap
+previously recorded in STATE.md / ROADMAP.md.
