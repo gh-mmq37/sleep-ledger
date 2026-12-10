@@ -17,6 +17,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); this project use
 - **Folded `SCIENCE_PLAN.md` into `SCIENCE.md`.** With every phase shipped, the plan's constants
   table + verbatim equation extract moved into `SCIENCE.md`, its values scorecard into `PURPOSE.md`
   §4.3, and the file was **removed**; all references rewired.
+- **Value echoes collapsed.** The **no-scoreboard** rule is single-sourced to
+  `PURPOSE.md` §4 (guardrails G1–G10): `AGENTS.md`'s status bullet (which duplicated its own ground
+  rule 9) and `README.md`'s values intro now **link** the canonical list instead of restating it,
+  and rule 9 points at the same canonical list.
 
 ### Added
 - **Gap handling (Phase 5).** Un-logged nights no longer silently vanish: a wake gap longer than

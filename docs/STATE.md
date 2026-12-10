@@ -122,6 +122,10 @@ Do **not** silently fix these without reading the linked decision. Listed honest
   **constants table + verbatim equation extract** moved into `SCIENCE.md` (§ "Model constants &
   equations"), its **values scorecard** into `PURPOSE.md` §4.3, and the file was **deleted** — all
   references rewired.
+- **Value echoes collapsed:** the **no-scoreboard** rule is single-sourced to
+  [`PURPOSE.md`](PURPOSE.md) §4 (guardrails G1–G10). `AGENTS.md`'s status bullet (which duplicated
+  its own ground rule 9) and `README.md`'s values intro now **link** the canonical list instead of
+  restating it.
 
 ### Phase 5 — gap handling (un-logged nights) — 2026-12-09
 - `Homeostat.snapshotAt` treats a wake period longer than **`MAX_RELIABLE_WAKE_HOURS` (20 h, design)**
