@@ -174,45 +174,16 @@ evidence for *this app*** — not the study quality. The full ledger is
 
 ## References
 
-Canonical works behind the model. Standard, publicly documented sources — cite them, don't copy
-from them (clean-room). **Verified 2026-12-09** against primary records (PubMed / Europe PMC /
-publisher metadata); full provenance ledger in [`CITATIONS.md`](CITATIONS.md).
+All sources — full bibliographic detail, each one's **verification status**, and the corrections
+applied — are **single-sourced** in the provenance ledger: [`CITATIONS.md`](CITATIONS.md)
+(claim → source → confidence; doc-precedence rule in [`AGENTS.md`](AGENTS.md)).
 
-**Three-process model of alertness (TPMA)**
-- Åkerstedt, T., & Folkard, S. (1995). *Validation of the S and C components of the three-process
-  model of alertness regulation.* Sleep, 18(1), 1–6. doi:10.1093/sleep/18.1.1
-- Åkerstedt, T., Folkard, S., & Portin, C. (2004). *Predictions from the three-process model of
-  alertness.* Aviation, Space, and Environmental Medicine, 75(3, Suppl.), A75–A83.
-- Ingre, M., et al. (2014). *Validating and extending the three-process model of alertness in
-  airline operations.* PLoS ONE, 9(10), e108679. doi:10.1371/journal.pone.0108679
+In one line each: the **constants** are Åkerstedt, Folkard & Portin (2004), validated by Ingre et
+al. (2014); the **model** is the three-process model of alertness (Åkerstedt & Folkard, 1995); the
+**need range** rests on NSF/AASM duration guidance; **melatonin/DLMO** timing is Lewy & Sack (1989)
++ Burgess & Eastman (2005); the **caffeine** lead-time is Drake et al. (2013). The post-lunch
+**dip** (Monk 2005) is real but **not modelled** here (D-037).
 
-**Two-process basis**
-- Borbély, A. A. (1982). *A two process model of sleep regulation.* Human Neurobiology, 1(3), 195–204.
-- Borbély, A. A., Daan, S., Wirz-Justice, A., & Deboer, T. (2016). *The two-process model of sleep
-  regulation: a reappraisal.* Journal of Sleep Research, 25(2), 131–143. doi:10.1111/jsr.12371
-
-**Recommended sleep duration**
-- Hirshkowitz, M., et al. (2015). *National Sleep Foundation's sleep time duration recommendations:
-  methodology and results summary.* Sleep Health, 1(1), 40–43. doi:10.1016/j.sleh.2014.12.010
-- Watson, N. F., et al. (2015). *Recommended Amount of Sleep for a Healthy Adult* (AASM/SRS
-  consensus). Sleep, 38(6), 843–844. doi:10.5665/sleep.4716
-
-**Melatonin timing / DLMO**
-- Lewy, A. J., & Sack, R. L. (1989). *The dim light melatonin onset (DLMO) as a marker for
-  circadian phase position.* Chronobiology International, 6(1), 93–102.
-- Burgess, H. J., & Eastman, C. I. (2005). *The dim light melatonin onset following fixed and free
-  sleep schedules.* Journal of Sleep Research, 14(3), 229–237.
-
-**Caffeine and sleep**
-- Drake, C., et al. (2013). *Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed.*
-  Journal of Clinical Sleep Medicine, 9(11), 1195–1200.
-
-**Circadian alertness / post-lunch dip**
-- Monk, T. H. (2005). *The post-lunch dip in performance.* Clinics in Sports Medicine, 24(2),
-  e15–e23 — the dip is linked to the 12 h harmonic of the circadian system. *The app does **not**
-  model it: the harmonic was dropped (D-037).*
-
-> Reminder: the **specific constants** in this app that are *not* in the table above (the ± 30 min
-> need band, the index transform and band cuts, the 120-min melatonin window) are **this project's
-> own illustrative design**, not values taken from the literature. See "Known simplifications &
-> caveats".
+> Reminder: the constants that are **not** literature (the ± 30 min need band, the index transform
+> and band cuts, the 120-min melatonin window) are **this project's own design**. See "Known
+> simplifications & caveats" above.

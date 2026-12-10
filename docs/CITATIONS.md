@@ -4,6 +4,9 @@
 each is used for, and how far it has been verified. This implements the **provenance discipline**
 of **D-027** (claim → source → confidence) and records the **citation verification pass** (**D-030**).
 
+**Single source.** By the doc-precedence rule ([`AGENTS.md`](AGENTS.md)), other docs **link here**
+instead of repeating these references.
+
 **Method.** Verified **2026-12-09** against primary/authoritative records via **PubMed /
 Europe PMC / Semantic Scholar** and **publisher metadata** (not search snippets alone). This is a
 **verification pass**, *not* a PRISMA systematic review — we confirmed the specific works we cite;

@@ -11,7 +11,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); this project use
   "planned, not yet implemented" and locked "D-020–D-031"); it now reflects the shipped model and
   carries a **documentation map + precedence block** (which doc wins on conflict). Refreshed
   `README.md` (test count **36 → 47**; status through Phase 5), `ROADMAP.md`, and the `SCIENCE.md`
-  banner. Provenance stays single-sourced in `CITATIONS.md`.
+  banner. Provenance stays single-sourced in `CITATIONS.md`; a **de-dup pass** collapsed the
+  repeated bibliographies in `SCIENCE.md`, `SCIENCE_PLAN.md`, and `PURPOSE.md` to links to the
+  ledger.
 
 ### Added
 - **Gap handling (Phase 5).** Un-logged nights no longer silently vanish: a wake gap longer than

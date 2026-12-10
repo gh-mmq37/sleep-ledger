@@ -316,42 +316,11 @@ recorded as a numbered decision.
 
 ## 12. References
 
-**Verified this session** (deep-linked or primary-extracted):
-- Borbély, A. A. (1982). *A two process model of sleep regulation.* Human Neurobiology, 1(3), 195–204.
-- Borbély, A. A., Daan, S., Wirz-Justice, A., & Deboer, T. (2016). *The two-process model of sleep regulation: a reappraisal.* J Sleep Res, 25(2), 131–143.
-- **Åkerstedt, T., Folkard, S., & Portin, C. (2004).** *Predictions from the three-process model of alertness.* Aviat Space Environ Med, 75(3 Suppl), A75–A83. *(constants extracted)*
-- Drake, C., et al. (2013). *Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed.* J Clin Sleep Med, 9(11), 1195–1200.
-- Hirshkowitz, M., et al. (2015). *NSF sleep time duration recommendations.* Sleep Health, 1(1), 40–43.
-- Watson, N. F., et al. (2015). *Recommended Amount of Sleep for a Healthy Adult* (AASM/SRS). Sleep, 38(6), 843–844.
-- Van Dongen, H. P. A., et al. (2003). *Sleep debt: Theoretical and empirical issues.* Sleep and Biological Rhythms, 1, 5–13.
-- Fjell, A. M., & Walhovd, K. B. (2024). *Individual sleep need is flexible and dynamically related to cognitive function.* Nat Hum Behav, 8(3), 422–430.
-- Scott, H., & Perlis, M. (2025). *The Sleep Opportunity, Need and Ability (SONA) Theory.* J Sleep Res, 34. *(need "cannot currently be directly measured")*
-- Lewy, A. J., & Sack, R. L. (1989). *The dim light melatonin onset (DLMO) as a marker for circadian phase position.* Chronobiol Int, 6(1), 93–102.
-- Burgess, H. J., & Eastman, C. I. (2005). *The dim light melatonin onset following fixed and free sleep schedules.* J Sleep Res, 14(3), 229–237.
-- Ingre, M., et al. (2014). *Validating and Extending the Three Process Model of Alertness in Airline Operations.* PLoS ONE, 9(10), e108679. *(U caveat, §2)*
-- Guzzetti, J. R., & Banks, S. (2023). *Dynamics of recovery sleep from chronic sleep restriction.* Sleep Advances, 4, zpac044. doi:10.1093/sleepadvances/zpac044 *(recovery not 1:1)*
-- Monk, T. H. (2005). *The post-lunch dip in performance.* Clin Sports Med, 24(2), e15–e23. *(dip = 12 h harmonic of the circadian system)*
-- PLoS ONE (2015). *Afternoon nap and bright light exposure improve cognitive flexibility post lunch*, 10(5):e0125359. *(corroborates: dip reflects the 12 h harmonic, not meal)* `[verify author]`
-- Hilditch, C. J., & McHill, A. W. (2019). *Sleep inertia: current insights.* Nat Sci Sleep, 11, 155–165.
-- Kitamura, S., et al. (2016). *Estimating individual optimal sleep duration and potential sleep debt.* Sci Rep, 6, 35812. doi:10.1038/srep35812 *(need-estimation concept)*
-
-**Purpose & framing evidence** (full table with confidence in [`PURPOSE.md`](PURPOSE.md) §6.1):
-- Baron, K. G., et al. (2017). *Orthosomnia: Are Some Patients Taking the Quantified Self Too
-  Far?* J Clin Sleep Med, 13(2), 351–354. doi:10.5664/jcsm.6472
-- Espie, C. A., et al. (2006). *The attention–intention–effort pathway …* Sleep Med Rev, 10(4).
-- Etkin, J. (2016). *The Hidden Cost of Personal Quantification.* J Consumer Research, 42(6).
-- Chinoy, E. D., et al. (2021). *Performance of seven consumer sleep-tracking devices …* Sleep, 44(4).
-- Kabat-Zinn, J. (2013). *Full Catastrophe Living* (rev. ed.; orig. 1990). Bantam. — MBSR
-  attitudinal foundations.
-- ACT for insomnia: El Rafihi-Ferreira, R., et al. (2023). *… pilot RCT of ACT vs CBT for chronic
-  insomnia.* Behav Sleep Med, 21(2), 193–207; Barroso, D., et al. (2026). *… updated meta-analysis
-  of RCTs.* J Clin Sleep Med, 22, 132. (CBT-I remains first-line — D-026.)
-
-**Verification status (2026-12-09):** ✅ Åkerstedt & Folkard (1995) = Sleep 18(1):1–6;
-✅ Chinoy 2021 = Sleep 44(4):zsaa291; ✅ Kabat-Zinn MBSR = *Full Catastrophe Living* (rev. ed.,
-2013, Bantam); ✅ Hirshkowitz 2015 pages confirmed 40–43. **Still open:** the **OCR caveat** in §2.1
-(chronotype offset now anchored to Mongrain et al. 2004, ≈2 h between extremes) (re-read the printed
-table before coding). Full ledger: [`CITATIONS.md`](CITATIONS.md).
+Sources are **single-sourced** in the provenance ledger [`CITATIONS.md`](CITATIONS.md) (claim →
+source → confidence, including the 2026-12-09 verification pass and its corrections). The
+**constants** extracted during planning — reproduced verbatim in **Appendix A** below — come from
+Åkerstedt, Folkard & Portin (2004); the model and its validation are Åkerstedt & Folkard (1995) and
+Ingre et al. (2014). Full bibliographic detail is in the ledger, not repeated here.
 
 ---
 

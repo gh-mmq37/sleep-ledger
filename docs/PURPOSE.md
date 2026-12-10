@@ -233,29 +233,9 @@ If (3) appears in use, the fix is tone and signposting — not abandoning awaren
 
 ### 6.4 Citation verification log (2026-12-09)
 
-Bibliographic details re-checked against primary records (PubMed / PMC / publisher pages).
-
-| Item | Before | After | Status |
-|---|---|---|---|
-| Etkin 2016 pages | 42(6):967–**980** | 42(6):**967–984**, doi:10.1093/jcr/ucv095 | **Corrected** |
-| Fjell & Walhovd 2024 | 8:1476–1488 | **8(3):422–430** | **Corrected** |
-| DLMO "marker" paper | credited to *Burgess & Eastman 2005* | actually **Lewy & Sack 1989**, Chronobiol Int 6(1):93–102 | **Misattribution fixed** |
-| Chinoy 2021 | 44(4) | 44(4):**zsaa291**, doi:10.1093/sleep/zsaa291 | **Completed** |
-| Baron 2017 | 13(2):351–354 | confirmed, doi:10.5664/jcsm.6472 | ✔ verified |
-| Espie 2006 | 10(4) | 10(4):215–245 | ✔ verified |
-| Hirshkowitz 2015 | 1(1):40–43 | confirmed, doi:10.1016/j.sleh.2014.12.010 | ✔ verified |
-| Watson 2015 | 38(6):843–844 | confirmed | ✔ verified |
-| Borbély 1982 | 1(3):195–204 | confirmed | ✔ verified |
-| Van Dongen 2003 | 1(1):5–13 | confirmed | ✔ verified |
-| Drake 2013 | 9(11):1195–1200 | confirmed | ✔ verified |
-| Hilditch & McHill 2019 | 11:155–165 | confirmed | ✔ verified |
-| Åkerstedt, Folkard & Portin 2004 | 75(3 Suppl):A75–83 | confirmed | ✔ verified |
-
-**Also completed this pass:** orthosomnia **prevalence figures** (n = 523; strict 3.0% → looser
-8.6%; APSQ + GAD instruments), corroborated across PubMed/MDPI/ScienceDirect; the Etkin and Fjell
-**page ranges were confirmed from publisher metadata** (Oxford Academic; PMC) — not merely snippets.
-
-**Resolved this pass:** Kabat-Zinn MBSR edition (**2013**, rev., Bantam); ACT-I (**El Rafihi-Ferreira 2023** + **Barroso 2026**); Monk 2005 pages (**24(2):e15–e23**); SONA (**Scott & Perlis 2025**); recovery review (**Guzzetti & Banks 2023**, not 2022). **Still open:** Barroso journal/DOI; Carney pages; chronotype offset (design parameter). **No citation was invented** — anything unconfirmed is tagged `[verify]` in [`CITATIONS.md`](CITATIONS.md).
+Every bibliographic detail was re-checked against primary records (PubMed / PMC / publisher pages).
+The **full log — what changed, what was corrected, and what remains open — is single-sourced in
+[`CITATIONS.md`](CITATIONS.md)** (D-030); it is not repeated here.
 
 ---
 
@@ -269,38 +249,11 @@ Bibliographic details re-checked against primary records (PubMed / PMC / publish
 
 ---
 
-## 8. References (this document)
+## 8. References
 
-Primary/secondary sources are listed with confidence in §6.1. Additional un-verified items marked
-`[verify]`. Canonical model references live in `SCIENCE_PLAN.md` §12 and `SCIENCE.md`.
-
-- Baron, K. G., et al. (2017). *Orthosomnia: Are Some Patients Taking the Quantified Self Too Far?*
-  J Clin Sleep Med, 13(2), 351–354. doi:10.5664/jcsm.6472
-- Espie, C. A., Broomfield, N. M., MacMahon, K. M., Macphee, L. M., & Taylor, L. M. (2006). *The
-  attention–intention–effort pathway in the development of psychophysiologic insomnia.* Sleep Med
-  Rev, 10(4), 215–245.
-- Etkin, J. (2016). *The Hidden Cost of Personal Quantification.* J Consumer Research, 42(6),
-  967–984. doi:10.1093/jcr/ucv095
-- Chinoy, E. D., et al. (2021). *Performance of seven consumer sleep-tracking devices compared with
-  polysomnography and actigraphy.* Sleep, 44(4), zsaa291. doi:10.1093/sleep/zsaa291
-- Jahrami, H., et al. (2024). *Prevalence of Orthosomnia in a General Population Sample: A
-  Cross-Sectional Study.* Brain Sciences, 14(11), 1123. doi:10.3390/brainsci14111123
-- Ingre, M., et al. (2014). *Validating and Extending the Three Process Model of Alertness in
-  Airline Operations.* PLoS ONE, 9(10), e108679. doi:10.1371/journal.pone.0108679
-- Lewy, A. J., & Sack, R. L. (1989). *The dim light melatonin onset (DLMO) as a marker for
-  circadian phase position.* Chronobiol Int, 6(1), 93–102.
-- Burgess, H. J., & Eastman, C. I. (2005). *The dim light melatonin onset following fixed and free
-  sleep schedules.* J Sleep Res, 14(3), 229–237.
-- Fjell, A. M., & Walhovd, K. B. (2024). *Individual sleep need is flexible and dynamically related
-  to cognitive function.* Nat Hum Behav, 8(3), 422–430.
-- Kabat-Zinn, J. (2013). *Full Catastrophe Living: Using the Wisdom of Your Body and Mind to Face
-  Stress, Pain, and Illness* (rev. ed.; orig. 1990). Bantam. — MBSR attitudinal foundations.
-- Acceptance & Commitment Therapy for insomnia (ACT-I): El Rafihi-Ferreira, R., et al. (2023).
-  *A pilot RCT of ACT versus CBT for chronic insomnia.* Behav Sleep Med, 21(2), 193–207; Barroso,
-  D., et al. (2026). *ACT for insomnia: an updated meta-analysis of RCTs.* J Clin Sleep Med, 22, 132.
-- Åkerstedt, T., Folkard, S., & Portin, C. (2004). TPMA (the model: see `SCIENCE_PLAN.md`).
-
-> **Full provenance ledger** (every source, verified status, corrections): [`CITATIONS.md`](CITATIONS.md).
+Full bibliographic detail for every source — with **verification status** and **corrections** — is
+**single-sourced** in the provenance ledger: [`CITATIONS.md`](CITATIONS.md). This document keeps
+only the **evidence → design mapping** (§6.1), which is *its* job.
 
 ---
 
