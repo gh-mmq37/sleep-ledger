@@ -58,6 +58,27 @@ User-requested items (not from an audit), filed as GitHub issues. Brief index he
 
 ---
 
+## UX/UI audit (2026-12-10)
+
+Brief index of items from the **2026-12-10 UX/UI audit**. **Full report: [`UX-AUDIT.md`](UX-AUDIT.md)**;
+each is filed as a GitHub issue (`#33`–`#41`). Contrast ratios are verified against the palette in
+`ui/theme/Color.kt`; practice references are W3C WCAG 2.2, Material 3 guidance, and NN/g.
+
+**Medium**
+- **SL-U01** — Bottom-nav uses emoji instead of icons (selection state lost) · `improvement` `area:ux` `area:accessibility` — [GitHub #33](https://github.com/gh-mmq37/sleep-ledger/issues/33)
+- **SL-U02** — Energy scrub bubble fails WCAG AA contrast (light theme) · `bug` `area:accessibility` — [GitHub #34](https://github.com/gh-mmq37/sleep-ledger/issues/34)
+- **SL-U03** — "Why?" / nuance disclosures below the 48dp touch-target minimum · `improvement` `area:accessibility` — [GitHub #35](https://github.com/gh-mmq37/sleep-ledger/issues/35)
+- **SL-U06** — Energy chart has no hour / axis labels · `improvement` `area:ux` `area:accessibility` — [GitHub #38](https://github.com/gh-mmq37/sleep-ledger/issues/38)
+
+**Low**
+- **SL-U04** — Settings feedback is a bare text line (can be off-screen) · `improvement` `area:ux` — [GitHub #36](https://github.com/gh-mmq37/sleep-ledger/issues/36)
+- **SL-U05** — Log sheet shows a raw ISO date · `improvement` `area:ux` `area:i18n` — [GitHub #37](https://github.com/gh-mmq37/sleep-ledger/issues/37)
+- **SL-U07** — "Now" marker drawn in the error (red) colour · `improvement` `area:ux` `area:accessibility` — [GitHub #39](https://github.com/gh-mmq37/sleep-ledger/issues/39)
+- **SL-U08** — Chronotype selector relies on fill alone; row can overflow · `improvement` `area:accessibility` `area:i18n` — [GitHub #40](https://github.com/gh-mmq37/sleep-ledger/issues/40)
+- **SL-U09** — Optional: adopt Material You dynamic colour (Android 12+) · `enhancement` `area:ux` — [GitHub #41](https://github.com/gh-mmq37/sleep-ledger/issues/41)
+
+---
+
 ## Engineering health (do these first)
 
 - **[S] Screenshots** in `docs/screenshots/` for the README. *(Directory exists; still empty.)*
