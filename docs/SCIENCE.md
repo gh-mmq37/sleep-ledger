@@ -5,8 +5,8 @@
 > **`A = S + C`**. The v1.0 **sleep-debt ledger** and the old two-process energy curve are **gone**
 > — replaced in Phase 1+2. The **honesty UI** (Phase 3, D-021), the **chronotype** phase-shift
 > (Phase 4, D-022), and **gap handling** (Phase 5, D-038) have since shipped on top (decisions
-> **D-020–D-038**). Forward-looking work (docs hygiene) lives in
-> [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md).
+> **D-020–D-038**). The former forward-looking plan (`SCIENCE_PLAN.md`) has been **folded into
+> this document** — every planned phase has shipped.
 
 This document describes **exactly** what Sleep Ledger computes, so the numbers are never a black
 box. Everything here is implemented in `domain/Homeostat.kt`, `domain/EnergyModel.kt` and
@@ -146,6 +146,33 @@ a DLMO proxy is a standard simplification.
 7. **Naps stored but not modelled.** Excluded from need estimation; do not affect S or the curve.
 8. **Timezone/DST.** Times are stored as epoch millis; day bucketing uses the device's current zone.
    Travelling across zones can re-bucket old nights.
+
+## Model constants & equations (primary-source extract)
+
+The exact equations and default constants behind the model, extracted from **Åkerstedt, Folkard &
+Portin (2004)** (defaults in parentheses). Sources: [`CITATIONS.md`](CITATIONS.md).
+
+| Component | Equation (as published) | Defaults |
+|---|---|---|
+| **C** (circadian) | `C = M · cos{ (t − p) · 2π/24 }` | M = **2.5**; p = **16.8** (default acrophase, decimal h); t = time of day |
+| **S** (wake decay) | `S = L + (Sa − L) · e^(−0.0353·t)` | Sa = **14** (level at awakening); L = **2.4** (lower asymptote); t = h since awakening |
+| **S′** (sleep recovery) | `S′ = ha − (ha − Sr) · e^(−0.381·t)` | Sr = **7.96** (at retiring); ha = **14.3** (upper asymptote); t = h since sleep onset |
+| **A** (alertness) | `A = S + C` (excluding W) | scale 1–21; 1 = extreme sleepiness, **7** = sleepiness threshold (EOG slow eye movements), 14 = high alertness |
+
+**Retired — shown for reference only:**
+- ~~`U = Um − Ua·cos{ 2π/12 · [t − (p − pU)] }`~~ — the 12 h ultradian; **U retired (D-029)** and the
+  12 h harmonic **dropped (D-037)** (the dip is not separately modelled). Um = −0.5; Ua = 0.5.
+- ~~`W = WInit · e^(−WDecay·t)`~~ — sleep inertia; **not applied (D-036)** (unvalidated, wrong-signed
+  on an alertness scale). WInit = 5.7; WDecay = 0.65692.
+
+**Named simplifications.** Åkerstedt's *brake function* (recovery split at `bl = 12.2`) is collapsed
+to a single exponential (D-033). The `KSS = a + b·A` transfer (a = 10.6, b = −0.6) is **not shipped**.
+
+> **Constants — verification (2026-12-09).** Cross-checked against **Ingre et al. (2014)**
+> (*PLoS ONE* 9(10):e108679) and the Åkerstedt 2004 caption; **all defaults confirmed** (`0.0353`,
+> `2.4`, `14.3`, `0.381`, `7.96`, `2.5`, `16.8`, `WInit = 5.7`, `WDecay = 0.65692`, `Um = −0.5`).
+> Ingre *re-estimates* the inertia term (`Wc = −5.72`, `Wd = −1.51`) — a different published
+> parameterisation, not a contradiction; we follow the **2004 defaults**.
 
 ## Provenance (claim → source → confidence)
 

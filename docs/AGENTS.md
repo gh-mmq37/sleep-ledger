@@ -4,9 +4,8 @@ You are (probably) an AI agent picking up this project with no memory of how it 
 This file is your map.
 
 **Read in this order:** this file → [`STATE.md`](STATE.md) ("where we are now" + the next task) →
-[`ARCHITECTURE.md`](ARCHITECTURE.md) (layers & values) → then the **plan**:
-[`SCIENCE_PLAN.md`](SCIENCE_PLAN.md), [`PURPOSE.md`](PURPOSE.md), [`DECISIONS.md`](DECISIONS.md),
-[`CITATIONS.md`](CITATIONS.md). That's enough to start making changes safely.
+[`ARCHITECTURE.md`](ARCHITECTURE.md) (layers & values) → then
+[`PURPOSE.md`](PURPOSE.md), [`DECISIONS.md`](DECISIONS.md), [`CITATIONS.md`](CITATIONS.md). That's enough to start making changes safely.
 
 ## What this project is
 
@@ -32,9 +31,8 @@ the **TPMA core** (`A = S + C`), the **honesty UI**, the **chronotype** phase-sh
 - Provenance discipline: every claim = claim → source → confidence; the ledger is
   [`CITATIONS.md`](CITATIONS.md). **(D-027, D-030)**
 
-Do **not** reintroduce the debt/score framing. Model changes must follow
-[`SCIENCE_PLAN.md`](SCIENCE_PLAN.md), update [`SCIENCE.md`](SCIENCE.md), and be recorded in
-[`DECISIONS.md`](DECISIONS.md).
+Do **not** reintroduce the debt/score framing. Model changes must update
+[`SCIENCE.md`](SCIENCE.md) and be recorded in [`DECISIONS.md`](DECISIONS.md).
 
 > **Decisions D-020–D-038 are LOCKED.** Do not reopen them without an explicit instruction.
 
@@ -82,7 +80,7 @@ build-tools `37.0.0`, Gradle 9.9.3, then `./gradlew :app:assembleDebug`. Run the
 - [ ] Read the relevant file(s) fully before editing.
 - [ ] Keep the layering (don't call `JsonStore` from `ui/`; go through `SleepRepository`).
 - [ ] If you change the model, update `SCIENCE.md` **and** `ScienceContent.kt`, and update or
-      add a unit test in `app/src/test/`. (The reframe itself is governed by `SCIENCE_PLAN.md`.)
+      add a unit test in `app/src/test/`.
 - [ ] If you make an architectural choice, add a `D-0xx` entry to [`DECISIONS.md`](DECISIONS.md).
 - [ ] Update [`STATE.md`](STATE.md) (status + changelog) and [`CHANGELOG.md`](../CHANGELOG.md).
 - [ ] Build **and test** it. If you can't run it, say so honestly — don't claim it works.
@@ -128,17 +126,15 @@ bug — fix it. Precedence, highest first:
 1. **`DECISIONS.md`** — the *why*; locked once numbered. Authoritative for **intent**.
 2. **`SCIENCE.md`** — the model **as shipped in code**. Authoritative for **formulas/constants**.
 3. **`STATE.md`** — current status + next task. Authoritative for **"where we are."**
-4. **`SCIENCE_PLAN.md`** — **forward-looking only** (phases that have *not* shipped).
-5. **`CITATIONS.md`** — the single **provenance ledger** (claim → source → confidence).
-6. **`PURPOSE.md`** — philosophy, guardrails (G1–G10), anti-features.
-7. **`ARCHITECTURE.md`** — layers, data flow, values.
-8. **`README.md`** / **`CHANGELOG.md`** / **`ROADMAP.md`** — outward-facing summaries.
+4. **`CITATIONS.md`** — the single **provenance ledger** (claim → source → confidence).
+5. **`PURPOSE.md`** — philosophy, guardrails (G1–G10), anti-features.
+6. **`ARCHITECTURE.md`** — layers, data flow, values.
+7. **`README.md`** / **`CHANGELOG.md`** / **`ROADMAP.md`** — outward-facing summaries.
 
 | Doc | Authoritative for | Do NOT use it for |
 |---|---|---|
 | `DECISIONS.md` | intent, locked decisions | current status |
 | `SCIENCE.md` | shipped formulas & constants | future plans |
-| `SCIENCE_PLAN.md` | unshipped phases only | what the code does today |
 | `STATE.md` | status, next task, changelog | the model |
 | `CITATIONS.md` | sources + confidence | code layout |
 | `PURPOSE.md` | philosophy, guardrails | formulas |

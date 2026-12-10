@@ -3,6 +3,10 @@
 Short, dated records of *why* the project is the way it is. New decisions should be appended
 here. Format: **Context -> Decision -> Consequences**.
 
+> **Note on `SCIENCE_PLAN.md` references below.** That plan was **folded into `SCIENCE.md`** during
+> the docs-hygiene pass; section references to it in these entries are **historical** (the plan as
+> it existed at the time). The shipped model is `SCIENCE.md`.
+
 ---
 
 ## D-001: Clean-room reimplementation of public sleep science
