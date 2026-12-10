@@ -14,7 +14,7 @@ of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
 |---|---|
 | Core sleep math (need, debt, melatonin) | Done, documented, **unit-tested** |
 | Energy model + interactive curve | Done, documented, **unit-tested** |
-| Science framing & model | **v2 core shipped** — TPMA **`A = S + C`**; debt→**homeostatic alertness**, energy%→**energy index**, need→**range**. Shipped in [`SCIENCE.md`](SCIENCE.md); plan in [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) (D-020–D-038) |
+| Science framing & model | **v2 core shipped** — TPMA **`A = S + C`**; debt→**homeostatic alertness**, energy%→**energy index**, need→**range**. Shipped in [`SCIENCE.md`](SCIENCE.md) (D-020–D-038) |
 | **Honesty UI (confidence, nuances)** | **Shipped (Phase 3)** — confidence tags + `NuanceNote` on Today; peak as an approximate window; caffeine spread; circadian copy corrected to the shipped model (D-021) |
 | **Gap handling (un-logged nights)** | **Shipped (Phase 5)** — wake gaps beyond 20 h are capped so S is carried, and the reading is flagged **estimated** (derived, not stored) (D-038) |
 | Purpose & philosophy | **Plan written** — acceptance reframe (mirror, not scoreboard); guardrails + anti-features. See [`PURPOSE.md`](PURPOSE.md) (D-024–D-027) |
@@ -38,8 +38,8 @@ of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
 confirmed (**D-033**); the Today surface de-scored (**D-034**, 0.5b); the **TPMA core** implemented —
 debt→**homeostatic alertness**, energy%→**energy index**, need→**range**, model **`A = S + C`**
 (**D-036** drops Process W as unvalidated and wrong-signed on an alertness scale; **D-037** drops the
-12 h harmonic — C is a plain 24 h cosine). **The `SCIENCE_PLAN` → `SCIENCE.md` merge is done:**
-`SCIENCE.md` now documents the shipped model. Full plan: `SCIENCE_PLAN.md` §9.
+12 h harmonic — C is a plain 24 h cosine). **The plan is fully folded:** `SCIENCE.md` documents the
+shipped model; `SCIENCE_PLAN.md` has been **merged in and deleted** (docs hygiene).
 
 **All planned phases have shipped.** Phase 3 shipped confidence tags + `NuanceNote` (D-021);
 Phase 4 added the 3-way **chronotype** (±1 h, D-022); Phase 5 handles un-logged gaps by
@@ -90,11 +90,11 @@ Do **not** silently fix these without reading the linked decision. Listed honest
 - **[partly done] Research now live-verified (2026-12-09).** Load-bearing citations in
   `SCIENCE.md` were confirmed against live sources; some page ranges still need pinning, and the
   app-invented constants (0.9 recency decay, 14-night window) must be tagged "design choice, not
-  literature." Plan in [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) §7. (D-017)
+  literature." See [`CITATIONS.md`](CITATIONS.md). (D-017)
 - **[known] Model simplifications.** Naps are stored but not modelled; the day curve assumes you
   stay awake. The fixed circadian template is superseded by the **chronotype** setting (D-022);
   un-logged nights are handled by capping the wake decay + an **estimated** flag (D-038). The TPMA
-  core is specified in [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) (D-020–D-023). See also [`SCIENCE.md`](SCIENCE.md#known-simplifications--caveats).
+  core is specified in [`SCIENCE.md`](SCIENCE.md) (D-020–D-023). See also its **known simplifications & caveats**.
 
 ## Environment notes (the machine this was built on)
 
@@ -118,6 +118,10 @@ Do **not** silently fix these without reading the linked decision. Listed honest
   `SCIENCE_PLAN.md` §12, `PURPOSE.md` §8) and `PURPOSE.md` §6.4's verification log now **link to
   [`CITATIONS.md`](CITATIONS.md)** (the single source) — ~107 lines of restated references removed.
   No verbatim duplicate lines remain across the docs.
+- **Folded `SCIENCE_PLAN.md` into `SCIENCE.md`.** With every planned phase shipped: the plan's
+  **constants table + verbatim equation extract** moved into `SCIENCE.md` (§ "Model constants &
+  equations"), its **values scorecard** into `PURPOSE.md` §4.3, and the file was **deleted** — all
+  references rewired.
 
 ### Phase 5 — gap handling (un-logged nights) — 2026-12-09
 - `Homeostat.snapshotAt` treats a wake period longer than **`MAX_RELIABLE_WAKE_HOURS` (20 h, design)**
@@ -148,8 +152,8 @@ Do **not** silently fix these without reading the linked decision. Listed honest
 - **`SCIENCE.md` rewritten** to describe the shipped TPMA core (**`A = S + C`**): homeostatic
   alertness (S, recomputed from history), circadian (C, plain 24 h cosine), the energy index +
   bands, and the retired terms (debt ledger, Process W, 12 h harmonic). The `SCIENCE_PLAN` →
-  `SCIENCE.md` merge is **complete**; `SCIENCE_PLAN` retains the forward-looking phases
-  (D-020–D-037).
+  `SCIENCE.md` merge is **complete**; `SCIENCE_PLAN.md` was later **folded in and deleted**
+  (docs hygiene).
 
 ### Phase 0 — safety & transparency shipped — 2026-12-09
 - Non-diagnostic **disclaimer** + **CBT-I signpost**, single-sourced in `ScienceContent.kt`
@@ -159,7 +163,7 @@ Do **not** silently fix these without reading the linked decision. Listed honest
 - No new permissions/deps; `domain/` stays pure; **no model changes** (still v1.0 debt/2-process).
 
 ### Documentation alignment pass — 2026-12-09
-- Audited every doc for stale framing. Aligned `SCIENCE.md` (shipped-v1.0 banner → `SCIENCE_PLAN.md`),
+- Audited every doc for stale framing. Aligned `SCIENCE.md` (shipped-v1.0 banner → the shipped model),
   `README.md` (added plan/purpose/ledger to the doc table), `ROADMAP.md` (score→range, debt→pressure,
   cut the "debt repayment planner", chronotype → Phase 4), `CONTRIBUTING.md` (provenance +
   no-scoreboard ground rules). `ARCHITECTURE/BUILD/RELEASE/FDROID` were already clean. (D-031)
@@ -209,11 +213,11 @@ Do **not** silently fix these without reading the linked decision. Listed honest
 - **Adopted the three-process model (TPMA):** Processes S (homeostatic) and C (circadian, 24 h cosine); alertness = S + C. Debt ledger removed. **W (sleep inertia) dropped — D-036; S
   renamed to a homeostatic *alertness level* (not "sleep pressure").**
 - **TPMA constants pulled from the primary source** (Åkerstedt, Folkard & Portin 2004,
-  *Aviat Space Environ Med* 75(3 Suppl):A75–A83) — see `SCIENCE_PLAN.md` §2. Machine-extracted;
+  *Aviat Space Environ Med* 75(3 Suppl):A75–A83) — see `SCIENCE.md` (constants appendix). Machine-extracted;
   re-verify signs/subscripts against the printed table before coding.
 - **Decisions logged:** D-020 (reframe + TPMA), D-021 (honest uncertainty: bands + confidence),
   D-022 (chronotype toggle), D-023 (sleep inertia shown contextually).
-- **New doc:** [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) — premise fix, TPMA spec, concept map,
+- **New doc:** `SCIENCE_PLAN.md` (since folded into `SCIENCE.md`) — premise fix, TPMA spec, concept map,
   nuance policy, implementation phases, values scorecard, references.
 - **Committed & pushed:** `a41ffda` on `main`.
 

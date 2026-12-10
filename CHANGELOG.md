@@ -14,6 +14,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); this project use
   banner. Provenance stays single-sourced in `CITATIONS.md`; a **de-dup pass** collapsed the
   repeated bibliographies in `SCIENCE.md`, `SCIENCE_PLAN.md`, and `PURPOSE.md` to links to the
   ledger.
+- **Folded `SCIENCE_PLAN.md` into `SCIENCE.md`.** With every phase shipped, the plan's constants
+  table + verbatim equation extract moved into `SCIENCE.md`, its values scorecard into `PURPOSE.md`
+  §4.3, and the file was **removed**; all references rewired.
 
 ### Added
 - **Gap handling (Phase 5).** Un-logged nights no longer silently vanish: a wake gap longer than

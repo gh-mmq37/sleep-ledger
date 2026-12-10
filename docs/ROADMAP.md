@@ -8,8 +8,8 @@ Legend: **[S]** small, **[M]** medium, **[L]** large.
 > **⚠ Re-baselined to the reframe (D-020–D-038).** The TPMA model is **shipped** (`A = S + C` —
 > [`SCIENCE.md`](SCIENCE.md)), along with the **honesty UI** (Phase 3), **chronotype** (Phase 4),
 > and **gap handling** (Phase 5). Anything that implies a **score, streak, grade, or target** is
-> **out of scope** (guardrails G1–G10, [`PURPOSE.md`](PURPOSE.md) §4). Only the ongoing **docs
-> hygiene** pass remains — plan in [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md).
+> **out of scope** (guardrails G1–G10, [`PURPOSE.md`](PURPOSE.md) §4). The **docs hygiene** pass is
+> now complete.
 
 ---
 

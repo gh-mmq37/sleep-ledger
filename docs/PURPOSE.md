@@ -1,8 +1,8 @@
 # Purpose, Philosophy & Evidence
 
 **Status:** Plan for review — decisions **D-024 … D-027**.
-**Companion docs:** [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) (the model), [`SCIENCE.md`](SCIENCE.md)
-(formulas), [`ARCHITECTURE.md`](ARCHITECTURE.md) (engineering values),
+**Companion docs:** [`SCIENCE.md`](SCIENCE.md) (the model & formulas),
+[`ARCHITECTURE.md`](ARCHITECTURE.md) (engineering values),
 [`DECISIONS.md`](DECISIONS.md) (rationale).
 
 > **Premise.** A sleep app can help people *or* quietly harm them — the same data supports both.
@@ -66,7 +66,7 @@ for insomnia. It is **harmful** when it becomes a *score to optimise* — drivin
 
 The old star was already observational, which is good. The new one adds the two things the
 research demanded: **acceptance** of the night (no verdict) and **restraint** in action (change
-only what helps). "Energy" stays as one honest, relative readout — see `SCIENCE_PLAN.md` §3, §5.
+only what helps). "Energy" stays as one honest, relative readout — see [`SCIENCE.md`](SCIENCE.md) §4.
 
 ---
 
@@ -145,11 +145,22 @@ only works when the user keeps chasing their data, it does not belong.
 ### 4.2 Defaults audit ("initial values")
 
 Some defaults silently encode **targets**. Reassess each so the *first-run* experience is already
-acceptance-shaped (details in `SCIENCE_PLAN.md` §3.1):
+acceptance-shaped:
 
 - Default **"sleep need" → a range (7–9 h), presented as a reference band**, not "your target."
 - Default **"target wake time" → a gentle intention**, phrased as an aim you set, not a rule.
 - Default **caffeine lead (8 h) → shown with its real spread** (mean ~5–6 h; range 1.5–9.5 h).
+
+### 4.3 What the reframe changed (values scorecard)
+
+| Value | Before | After |
+|---|---|---|
+| Research over assumption | Partial (right papers, wrong model) | ✅ correct model (TPMA), honest lineage |
+| Explainability | Strong | ✅ stronger (physiology, not bookkeeping) |
+| Honest uncertainty | Weak | ✅ bands + confidence |
+| Mental-health safety | Unaddressed | ✅ pressure framing + nuance notes |
+| **Acceptance over optimisation** (D-024) | Absent (debt/score frame) | ✅ mirror, not scoreboard — guardrails G1–G10 |
+| KISS (end user) | ✅ | ✅ preserved — complexity lives in `domain/` |
 
 ---
 
@@ -257,4 +268,4 @@ only the **evidence → design mapping** (§6.1), which is *its* job.
 
 ---
 
-*End of purpose document. Implementation is gated on this plan + `SCIENCE_PLAN.md`.*
+*End of purpose document. Implementation is gated on this plan + `SCIENCE.md`.*
