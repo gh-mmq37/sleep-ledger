@@ -114,6 +114,10 @@ Do **not** silently fix these without reading the linked decision. Listed honest
   single-sourced in `CITATIONS.md` and linked, not restated.
 - Refreshed **`README.md`** (test count **36 → 47**; status through Phase 5),
   **`ROADMAP.md`** (header + chronotype item + recently-completed), and the **`SCIENCE.md`** banner.
+- **De-duplicated provenance:** the three repeated bibliographies (`SCIENCE.md` §References,
+  `SCIENCE_PLAN.md` §12, `PURPOSE.md` §8) and `PURPOSE.md` §6.4's verification log now **link to
+  [`CITATIONS.md`](CITATIONS.md)** (the single source) — ~107 lines of restated references removed.
+  No verbatim duplicate lines remain across the docs.
 
 ### Phase 5 — gap handling (un-logged nights) — 2026-12-09
 - `Homeostat.snapshotAt` treats a wake period longer than **`MAX_RELIABLE_WAKE_HOURS` (20 h, design)**
