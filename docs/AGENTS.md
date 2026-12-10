@@ -27,7 +27,8 @@ the **TPMA core** (`A = S + C`), the **honesty UI**, the **chronotype** phase-sh
   (D-036, D-037). The **chronotype** setting phase-shifts C by ±1 h (D-022).
 - **Un-logged nights are handled**, not skipped: a wake gap is carried and the reading is flagged
   *estimated* (D-038). Naps are stored but not modelled.
-- **No scores, streaks, grades, or social comparison; ranges not targets.** **(D-024–D-027)**
+- **No scoreboard** — a *safety* constraint, not style (ground rule 9; canonical list: guardrails
+  **G1–G10**, [`PURPOSE.md`](PURPOSE.md) §4).
 - Provenance discipline: every claim = claim → source → confidence; the ledger is
   [`CITATIONS.md`](CITATIONS.md). **(D-027, D-030)**
 
@@ -67,7 +68,8 @@ Do **not** reintroduce the debt/score framing. Model changes must update
    rather than quietly breaking it.
 9. **No scoreboard.** Never add scores, streaks, grades, badges, or social comparison, and never
    frame sleep as a target to hit — **ranges, not targets.** This is a *safety* constraint, not a
-   style preference (orthosomnia). If a feature would let a user "fail," it's wrong. (D-024–D-026)
+   style preference (orthosomnia). If a feature would let a user "fail," it's wrong. **(D-024–D-026;
+   canonical list: guardrails G1–G10, [`PURPOSE.md`](PURPOSE.md) §4.)**
 
 ## How to build
 

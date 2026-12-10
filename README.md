@@ -38,7 +38,8 @@ see the reasoning rather than trust a black box.
 
 ## Project values
 
-These shape every decision — see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and
+These shape every decision — see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (values),
+[`docs/PURPOSE.md`](docs/PURPOSE.md) §4 (guardrails G1–G10), and
 [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 - **Offline & private by construction** — no network, no permissions, no silent backup.
