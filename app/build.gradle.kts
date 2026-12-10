@@ -30,8 +30,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // Bump BOTH on every public release. versionCode must increase monotonically.
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.01"
         resourceConfigurations += listOf("en")
     }
 

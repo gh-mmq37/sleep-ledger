@@ -67,6 +67,12 @@ git push origin main --tags
 
 ## Release history
 
+### 1.01 — 2026-12-09
+- Artifact: `app-release.apk`, `versionCode=2`, `versionName=1.01`, `minSdk 26`.
+- Signed with the **same keystore** as 1.0 (same certificate fingerprints — verify against the 1.0
+  block below).
+- Checks: 47/47 JVM tests passed; release APK carries `allowBackup="false"` and no `INTERNET`.
+
 ### 1.0 — 2026-12-08
 - Artifact: `app-release.apk` (1.4 MB), `versionCode=1`, `versionName=1.0`, `minSdk 26`.
 - Signed with **APK Signature Scheme v2** (v1 off — v2 covers API 24+, and `minSdk 26`, so all

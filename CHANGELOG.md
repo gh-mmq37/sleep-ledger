@@ -6,23 +6,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); this project use
 
 ## [Unreleased]
 
-### Changed
-- **Docs hygiene (Phase H).** `AGENTS.md` was materially stale (it still claimed the model was
-  "planned, not yet implemented" and locked "D-020–D-031"); it now reflects the shipped model and
-  carries a **documentation map + precedence block** (which doc wins on conflict). Refreshed
-  `README.md` (test count **36 → 47**; status through Phase 5), `ROADMAP.md`, and the `SCIENCE.md`
-  banner. Provenance stays single-sourced in `CITATIONS.md`; a **de-dup pass** collapsed the
-  repeated bibliographies in `SCIENCE.md`, `SCIENCE_PLAN.md`, and `PURPOSE.md` to links to the
-  ledger.
-- **Folded `SCIENCE_PLAN.md` into `SCIENCE.md`.** With every phase shipped, the plan's constants
-  table + verbatim equation extract moved into `SCIENCE.md`, its values scorecard into `PURPOSE.md`
-  §4.3, and the file was **removed**; all references rewired.
-- **Value echoes collapsed.** The **no-scoreboard** rule is single-sourced to
-  `PURPOSE.md` §4 (guardrails G1–G10): `AGENTS.md`'s status bullet (which duplicated its own ground
-  rule 9) and `README.md`'s values intro now **link** the canonical list instead of restating it,
-  and rule 9 points at the same canonical list.
+## [1.01] - 2026-12-09
 
 ### Added
+
 - **Gap handling (Phase 5).** Un-logged nights no longer silently vanish: a wake gap longer than
   **20 h** is treated as implausible, so the homeostatic level **S is carried at that cap** (not
   decayed toward the floor) and the reading is flagged **estimated** on Today. Removes the bias that
@@ -50,6 +37,21 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); this project use
   anti-features, and the evidence base (studies + confidence + caveats). (D-024–D-027)
 
 ### Changed
+
+- **Docs hygiene (Phase H).** `AGENTS.md` was materially stale (it still claimed the model was
+  "planned, not yet implemented" and locked "D-020–D-031"); it now reflects the shipped model and
+  carries a **documentation map + precedence block** (which doc wins on conflict). Refreshed
+  `README.md` (test count **36 → 47**; status through Phase 5), `ROADMAP.md`, and the `SCIENCE.md`
+  banner. Provenance stays single-sourced in `CITATIONS.md`; a **de-dup pass** collapsed the
+  repeated bibliographies in `SCIENCE.md`, `SCIENCE_PLAN.md`, and `PURPOSE.md` to links to the
+  ledger.
+- **Folded `SCIENCE_PLAN.md` into `SCIENCE.md`.** With every phase shipped, the plan's constants
+  table + verbatim equation extract moved into `SCIENCE.md`, its values scorecard into `PURPOSE.md`
+  §4.3, and the file was **removed**; all references rewired.
+- **Value echoes collapsed.** The **no-scoreboard** rule is single-sourced to
+  `PURPOSE.md` §4 (guardrails G1–G10): `AGENTS.md`'s status bullet (which duplicated its own ground
+  rule 9) and `README.md`'s values intro now **link** the canonical list instead of restating it,
+  and rule 9 points at the same canonical list.
 - **Fixed the circadian Learn copy.** The topics no longer claim a "late-morning peak" / "second
   wind" (the shipped C peaks mid-afternoon, D-037) or present the post-lunch dip as modelled.
 - **Citation verification pass 2.** New `docs/CITATIONS.md` provenance ledger; fixed the
@@ -84,6 +86,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); this project use
   Phase 4) and added provenance + no-scoreboard rules to `CONTRIBUTING.md`. (D-031)
 
 ### Fixed
+
 - **Citations verified and corrected** against primary sources: Etkin 2016 pages (967–984),
   Fjell & Walhovd 2024 (8(3):422–430), and the DLMO-marker misattribution (now Lewy & Sack 1989).
   Added Jahrami 2024 + Ingre 2014. Verification log in `docs/PURPOSE.md` §6.4. (D-028)

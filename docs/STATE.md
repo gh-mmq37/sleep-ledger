@@ -1,7 +1,7 @@
 # Project State
 
 **Last updated:** 2026-12-09
-**Version:** 1.0 (versionCode 1) — **signed release built & verified** (2026-12-08); tagged `v1.0` and pushed to `origin`.
+**Version:** 1.01 (versionCode 2) — **signed release built & verified** (2026-12-09); tagged `v1.01` and pushed to `origin`.
 
 This is the "where are we right now" file. Update it whenever you finish a meaningful chunk
 of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
@@ -105,6 +105,11 @@ Do **not** silently fix these without reading the linked decision. Listed honest
 ---
 
 ## Changelog
+
+### 1.01 release — 2026-12-09
+- Cut **1.01 (versionCode 2)**: the full post-1.0 reframe now ships — TPMA `A = S + C` (D-036, D-037),
+  the honesty UI (D-021), chronotype (D-022), gap handling (D-038), and the docs-hygiene pass
+  (D-020–D-038 docs). Signed with the **same keystore** as 1.0; `versionCode` bumped **1 → 2**.
 
 ### Phase H — docs hygiene — 2026-12-09
 - **`AGENTS.md` was materially stale** (it still said the model was "planned, not yet implemented"
