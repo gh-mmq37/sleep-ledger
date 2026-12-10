@@ -117,6 +117,7 @@ AI agent or a new maintainer picking this up, start with
 | [`docs/CITATIONS.md`](docs/CITATIONS.md) | **Master provenance ledger** — every source, claim → citation → confidence |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Why things are the way they are (decision log) |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Planned features, guardrails, ideas beyond the baseline |
+| [`docs/BUGS.md`](docs/BUGS.md) | 2026-12-09 audit — defects & improvements, filed as GitHub issues (frozen report) |
 | [`docs/BUILD.md`](docs/BUILD.md) | Exact toolchain + build/release instructions |
 | [`docs/RELEASE.md`](docs/RELEASE.md) | Step-by-step signed-release checklist |
 | [`docs/STATE.md`](docs/STATE.md) | Current status, value alignment, known issues, changelog |
