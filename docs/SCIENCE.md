@@ -3,9 +3,10 @@
 > **Documents the *shipped* model (v2 core).** This file describes **exactly what the app computes
 > today**: the **three-process model of alertness (TPMA)**, reduced to its two-process core
 > **`A = S + C`**. The v1.0 **sleep-debt ledger** and the old two-process energy curve are **gone**
-> — replaced in Phase 1+2 (decisions **D-020–D-037**). The **honesty UI** (Phase 3, D-021) and the
-> **chronotype** phase-shift (Phase 4, D-022) have since shipped on top. Forward-looking work (gap
-> handling, hygiene) lives in [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md).
+> — replaced in Phase 1+2. The **honesty UI** (Phase 3, D-021), the **chronotype** phase-shift
+> (Phase 4, D-022), and **gap handling** (Phase 5, D-038) have since shipped on top (decisions
+> **D-020–D-038**). Forward-looking work (docs hygiene) lives in
+> [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md).
 
 This document describes **exactly** what Sleep Ledger computes, so the numbers are never a black
 box. Everything here is implemented in `domain/Homeostat.kt`, `domain/EnergyModel.kt` and

@@ -14,7 +14,7 @@ of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
 |---|---|
 | Core sleep math (need, debt, melatonin) | Done, documented, **unit-tested** |
 | Energy model + interactive curve | Done, documented, **unit-tested** |
-| Science framing & model | **v2 core shipped** — TPMA **`A = S + C`**; debt→**homeostatic alertness**, energy%→**energy index**, need→**range**. Shipped in [`SCIENCE.md`](SCIENCE.md); plan in [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) (D-020–D-037) |
+| Science framing & model | **v2 core shipped** — TPMA **`A = S + C`**; debt→**homeostatic alertness**, energy%→**energy index**, need→**range**. Shipped in [`SCIENCE.md`](SCIENCE.md); plan in [`SCIENCE_PLAN.md`](SCIENCE_PLAN.md) (D-020–D-038) |
 | **Honesty UI (confidence, nuances)** | **Shipped (Phase 3)** — confidence tags + `NuanceNote` on Today; peak as an approximate window; caffeine spread; circadian copy corrected to the shipped model (D-021) |
 | **Gap handling (un-logged nights)** | **Shipped (Phase 5)** — wake gaps beyond 20 h are capped so S is carried, and the reading is flagged **estimated** (derived, not stored) (D-038) |
 | Purpose & philosophy | **Plan written** — acceptance reframe (mirror, not scoreboard); guardrails + anti-features. See [`PURPOSE.md`](PURPOSE.md) (D-024–D-027) |
@@ -34,17 +34,19 @@ of work. New agents: read this second, after [`AGENTS.md`](AGENTS.md).
 
 ## Next task
 
-**Phases −1, 0.5a, 0.5b, 1+2, 3, 4 have shipped** (PRs #1–#6; Phase 5 in review). TPM constants
+**Phases −1, 0.5a, 0.5b, 1+2, 3, 4, 5 have shipped** (PRs #1–#7; hygiene pass in review). TPM constants
 confirmed (**D-033**); the Today surface de-scored (**D-034**, 0.5b); the **TPMA core** implemented —
 debt→**homeostatic alertness**, energy%→**energy index**, need→**range**, model **`A = S + C`**
 (**D-036** drops Process W as unvalidated and wrong-signed on an alertness scale; **D-037** drops the
 12 h harmonic — C is a plain 24 h cosine). **The `SCIENCE_PLAN` → `SCIENCE.md` merge is done:**
 `SCIENCE.md` now documents the shipped model. Full plan: `SCIENCE_PLAN.md` §9.
 
-**Next: Phase H (hygiene).** Phase 3 shipped confidence tags + `NuanceNote` on Today (D-021);
-Phase 4 added the 3-way **chronotype** that phase-shifts C by ±1 h (D-022); Phase 5 handles
-un-logged gaps by capping the wake decay and flagging an **estimated** reading (D-038). The
-transient `scratch/` draft is gone. Decisions **D-020–D-038 are locked.**
+**All planned phases have shipped.** Phase 3 shipped confidence tags + `NuanceNote` (D-021);
+Phase 4 added the 3-way **chronotype** (±1 h, D-022); Phase 5 handles un-logged gaps by
+capping the wake decay and flagging an **estimated** reading (D-038); **Phase H** (this pass)
+refreshed the orientation docs and added a doc-map + precedence block to
+[`AGENTS.md`](AGENTS.md). The transient `scratch/` draft is gone. Decisions **D-020–D-038 are
+locked.** No model phases remain — future work is the menu in [`ROADMAP.md`](ROADMAP.md).
 
 ---
 
@@ -103,6 +105,15 @@ Do **not** silently fix these without reading the linked decision. Listed honest
 ---
 
 ## Changelog
+
+### Phase H — docs hygiene — 2026-12-09
+- **`AGENTS.md` was materially stale** (it still said the model was "planned, not yet implemented"
+  and locked "D-020–D-031"). Rewrote the status section to the **shipped** reframe; fixed the mental
+  model, the "easy to get wrong" S bullet, and the "where to look" table. Added a **documentation
+  map & precedence block** (which doc wins on conflict) + a de-duplication rule. **Provenance** is
+  single-sourced in `CITATIONS.md` and linked, not restated.
+- Refreshed **`README.md`** (test count **36 → 47**; status through Phase 5),
+  **`ROADMAP.md`** (header + chronotype item + recently-completed), and the **`SCIENCE.md`** banner.
 
 ### Phase 5 — gap handling (un-logged nights) — 2026-12-09
 - `Homeostat.snapshotAt` treats a wake period longer than **`MAX_RELIABLE_WAKE_HOURS` (20 h, design)**
