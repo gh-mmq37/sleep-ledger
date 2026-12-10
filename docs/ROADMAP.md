@@ -43,6 +43,21 @@ Effort/impact sense: **[S]** small.
 
 ---
 
+## Requested features (filed 2026-12-10)
+
+User-requested items (not from an audit), filed as GitHub issues. Brief index here.
+
+- **[M] Sources & citations page.** An in-app page to browse the app's references and open the
+  studies via links. Content drawn from [`CITATIONS.md`](CITATIONS.md); reached from the Learn tab.
+  — [GitHub #29](https://github.com/gh-mmq37/sleep-ledger/issues/29)
+- **[S] GitHub repository link in-app.** Tappable repo link in the Settings → About card.
+  — [GitHub #30](https://github.com/gh-mmq37/sleep-ledger/issues/30)
+- **[S] Optional "Support development" link.** A quiet donate link (placeholder URL for now) in
+  About only — no dark patterns; policy to be recorded in [`DECISIONS.md`](DECISIONS.md).
+  — [GitHub #31](https://github.com/gh-mmq37/sleep-ledger/issues/31)
+
+---
+
 ## Engineering health (do these first)
 
 - **[S] Screenshots** in `docs/screenshots/` for the README. *(Directory exists; still empty.)*
