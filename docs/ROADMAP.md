@@ -13,6 +13,36 @@ Legend: **[S]** small, **[M]** medium, **[L]** large.
 
 ---
 
+## Tracked defects & improvements
+
+Brief index of open items from the **2026-12-09 audit**. **Full reports: [`BUGS.md`](BUGS.md)**;
+each is filed as a GitHub issue (`#12`–`#27`; filed via [`tools/file_issues.py`](../tools/file_issues.py)).
+Effort/impact sense: **[S]** small.
+
+**[S] High**
+- **SL-B01** — Destructive actions unguarded (erase / import-replace / delete) · `bug` `area:functionality` `severity:high` — [GitHub #12](https://github.com/gh-mmq37/sleep-ledger/issues/12)
+
+**[S] Medium**
+- **SL-B02** — "Estimated from your history" shown before 7 nights logged · `bug` `area:functionality` — [GitHub #13](https://github.com/gh-mmq37/sleep-ledger/issues/13)
+- **SL-B03** — Energy chart is invisible to screen readers · `improvement` `area:accessibility` — [GitHub #14](https://github.com/gh-mmq37/sleep-ledger/issues/14)
+- **SL-B04** — Today screen density vs. progressive-disclosure value · `improvement` `area:ux` — [GitHub #15](https://github.com/gh-mmq37/sleep-ledger/issues/15)
+- **SL-B05** — Scrub bubble shows a raw 0–100 number (score-adjacent) · `improvement` `area:ux` — [GitHub #16](https://github.com/gh-mmq37/sleep-ledger/issues/16)
+- **SL-B06** — Logged naps are inert (stored but unused) · `improvement` `area:feature` — [GitHub #17](https://github.com/gh-mmq37/sleep-ledger/issues/17)
+- **SL-B16** — No first-run onboarding · `improvement` `area:feature` — [GitHub #27](https://github.com/gh-mmq37/sleep-ledger/issues/27)
+
+**[S] Low**
+- **SL-B07** — Two sleep ranges shown side by side, unexplained · `improvement` `area:ux` — [GitHub #18](https://github.com/gh-mmq37/sleep-ledger/issues/18)
+- **SL-B08** — Implausible sleep durations accepted · `bug` `area:functionality` — [GitHub #19](https://github.com/gh-mmq37/sleep-ledger/issues/19)
+- **SL-B09** — Invalid target-wake input fails silently · `bug` `area:ux` — [GitHub #20](https://github.com/gh-mmq37/sleep-ledger/issues/20)
+- **SL-B10** — Time forced to 12-hour regardless of locale · `improvement` `area:ux` `area:i18n` — [GitHub #21](https://github.com/gh-mmq37/sleep-ledger/issues/21)
+- **SL-B11** — "Now" energy reading does not refresh over time · `improvement` `area:ux` — [GitHub #22](https://github.com/gh-mmq37/sleep-ledger/issues/22)
+- **SL-B12** — Duplicate "Why?" snippet for sleep need on Today · `improvement` `area:ux` — [GitHub #23](https://github.com/gh-mmq37/sleep-ledger/issues/23)
+- **SL-B13** — English-only; UI copy hardcoded, build restricted to `en` · `improvement` `area:i18n` — [GitHub #24](https://github.com/gh-mmq37/sleep-ledger/issues/24)
+- **SL-B14** — Dead code (`hoursAwake`, `formatHours`, `buildSession`) · `improvement` `area:code-health` — [GitHub #25](https://github.com/gh-mmq37/sleep-ledger/issues/25)
+- **SL-B15** — Two build warnings (unused `runCatching`; deprecated Slider) · `improvement` `area:code-health` — [GitHub #26](https://github.com/gh-mmq37/sleep-ledger/issues/26)
+
+---
+
 ## Engineering health (do these first)
 
 - **[S] Screenshots** in `docs/screenshots/` for the README. *(Directory exists; still empty.)*
@@ -20,9 +50,9 @@ Legend: **[S]** small, **[M]** medium, **[L]** large.
 ## Near-term features (fit the current architecture)
 
 - **[S] Edit/delete polish.** Currently edit is reachable from Home ("Last night") and History.
-  Consider swipe-to-delete and an undo snackbar.
+  Consider swipe-to-delete and an undo snackbar. *(Also tracked as **SL-B01**.)*
 - **[M] Naps that count.** Naps are stored but not modeled. Decide a policy: do naps reduce
-  **homeostatic alertness**? Boost the energy curve? (Likely: a small alertness credit + a short energy bump.)
+  **homeostatic alertness**? Boost the energy curve? (Likely: a small alertness credit + a short energy bump.) *(Tracked as **SL-B06**.)*
 - **[M] Weekly trends.** A simple chart of **homeostatic alertness** and average sleep over the last 7/30 days.
 - **[M] Wind-down reminder.** A local notification before the melatonin window opens.
   *Requires* `POST_NOTIFICATIONS` (API 33+) — a deliberate departure from "zero permissions";

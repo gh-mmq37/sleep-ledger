@@ -27,3 +27,7 @@ keystore.properties
 
 # OS
 Thumbs.db
+
+# Python (issue-filing tooling)
+__pycache__/
+*.pyc
